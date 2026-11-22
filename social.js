@@ -15,25 +15,34 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-21T15:34:02Z",
+  "fetchedAt": "2026-11-22T15:03:00Z",
   "source": "bluesky",
   "posts": [
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2taabbvsc2y",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2vcaqa36k27",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "The Pipe-Smoking Alien\nCherhill White Horse,\nWiltshire, England.\n27th July 2011\n\n#ChristOnAWhiteHorse\n#TheCrownOfLife #Halo #TheCeremonialPipe #VesicaPiscis #GoldenRatioCircles #SacredSmoke  \n\ntemporarytemples.co.uk/crop-circles...",
-      "postedAt": "2026-11-21T13:43:41.365000Z",
+      "text": "@timesofisrael.com @thejerusalempost.bsky.social\n\nCoscinomancy\n(separating the wheat from the chaff)\n\n#CropCircles #Logos #Divination\n#Discernment #Coscinomancy \n#TheWheatAndTheChaff\n\nen.wikipedia.org/wiki/Coscino...",
+      "postedAt": "2026-11-22T09:25:03.988000Z",
       "likes": 0
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2ta4f47ls2y",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2v3awllnk2r",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "The Pipe-Smoking Alien\nCherhill White Horse,\nWiltshire, England.\n27th July 2011\n\n(Note the presence of the white horse)\n\n#CropCircles #Logos\n#Jesus #TheSecondComing #Sanctification #Kingship #DivineLaw #SpecialRevelation\n\ntemporarytemples.co.uk/crop-circles...",
-      "postedAt": "2026-11-21T13:41:31.154000Z",
+      "text": "@timesofisrael.com @thejerusalempost.bsky.social \n\nThe Pipe-Smoking Alien\nCherhill White Horse,\nWiltshire, England.\n27th July 2011\n\n#ChristOnAWhiteHorse\n#TheCrownOfLife\n#TheCeremonialPipe #VesicaPiscis\n#GoldenRatio #SacredSmoke\n\ntemporarytemples.co.uk/crop-circles...",
+      "postedAt": "2026-11-22T07:19:54.468000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/rooker.bsky.social/post/3n2uuelomp224",
+      "author": "Rooker",
+      "handle": "@rooker.bsky.social",
+      "text": "Crop circles really are caused by UFOs, but the aliens are just pranking us",
+      "postedAt": "2026-11-22T05:16:41.061000Z",
       "likes": 0
     },
     {
@@ -43,15 +52,6 @@ window.SOCIAL_FEED = {
       "handle": "@nyeug.com",
       "text": "Crop circles convey sacred geometry, linked to frequency and energy, requiring conversion to decipher their hidden message. Tune in live at http://www.nyeug.com",
       "postedAt": "2026-11-21T11:27:04.114903Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/nyeug.com/post/3n2swemdpmh25",
-      "author": "NYE Underground",
-      "handle": "@nyeug.com",
-      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Crop Circles - Doug Ruby - 1997-06-12 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
-      "postedAt": "2026-11-21T10:47:09.340625Z",
       "likes": 0
     },
     {
@@ -83,11 +83,11 @@ window.SOCIAL_FEED = {
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/eksopolitiikka.bsky.social/post/3n2ewzpe3ra2m",
+      "url": "https://bsky.app/profile/eksopolitiikka.bsky.social/post/3mzl2gxltxb2p",
       "author": "Eksopolitiikka",
       "handle": "@eksopolitiikka.bsky.social",
-      "text": "Crop Circles - Messages to Humanity?\n\nhttps://www.youtube.com/shorts/ZBC2dEk8wVs\n\n #UFObluesky #UFO #UFOs #UAP #EndUAPsecrecy #UAPtransparency",
-      "postedAt": "2026-11-15T21:21:40.805152Z",
+      "text": "WILTSHIRE UFO CRATER AND CROPCIRCLE: 1963\n\nhttps://podcasters.spotify.com/pod/show/ufo-warning/episodes/WILTSHIRE-UFO-CRATER-AND-CROPCIRCLE-1963-e3ro9h6\n\n #UFObluesky #UFO #UFOs #UAP #EndUAPsecrecy #UAPtransparency",
+      "postedAt": "2026-11-05T14:13:33.681817Z",
       "likes": 0
     }
   ]
