@@ -15,25 +15,43 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-19T15:55:37Z",
+  "fetchedAt": "2026-11-21T15:34:02Z",
   "source": "bluesky",
   "posts": [
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2ogkmltg22b",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2taabbvsc2y",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "@ukparliament.parliament.uk @houseofcommons.parliament.uk @churchofengland.org\n\nThe Great Eight\n(Duality, Time Cycles And Opposition)\nMilk Hill, Wiltshire, England\n08/08/2008\n\n#TheLionsGatePortal\n#TheLionOfJudah\n#Jesus888 #CropCircles\n#SpecialRevelation\n\ntemporarytemples.co.uk…",
-      "postedAt": "2026-11-19T15:53:32.523000Z",
+      "text": "The Pipe-Smoking Alien\nCherhill White Horse,\nWiltshire, England.\n27th July 2011\n\n#ChristOnAWhiteHorse\n#TheCrownOfLife #Halo #TheCeremonialPipe #VesicaPiscis #GoldenRatioCircles #SacredSmoke  \n\ntemporarytemples.co.uk/crop-circles...",
+      "postedAt": "2026-11-21T13:43:41.365000Z",
       "likes": 0
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2oeoemy2s2s",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2ta4f47ls2y",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "@ukparliament.parliament.uk @houseofcommons.parliament.uk @churchofengland.org\n\nPhoenix from the Flames.\nLittle London, Wiltshire,\nEngland. 12th June 2009\n\n#TheOrderOfThePheonix\n#Resurrection #Jesus #TheSecondComing \n\ntemporarytemples.co.uk/crop-circles...",
-      "postedAt": "2026-11-19T15:19:50.906000Z",
+      "text": "The Pipe-Smoking Alien\nCherhill White Horse,\nWiltshire, England.\n27th July 2011\n\n(Note the presence of the white horse)\n\n#CropCircles #Logos\n#Jesus #TheSecondComing #Sanctification #Kingship #DivineLaw #SpecialRevelation\n\ntemporarytemples.co.uk/crop-circles...",
+      "postedAt": "2026-11-21T13:41:31.154000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n2sylxv62d22",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "Crop circles convey sacred geometry, linked to frequency and energy, requiring conversion to decipher their hidden message. Tune in live at http://www.nyeug.com",
+      "postedAt": "2026-11-21T11:27:04.114903Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n2swemdpmh25",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Crop Circles - Doug Ruby - 1997-06-12 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
+      "postedAt": "2026-11-21T10:47:09.340625Z",
       "likes": 0
     },
     {
@@ -43,7 +61,7 @@ window.SOCIAL_FEED = {
       "handle": "@flintox.bsky.social",
       "text": "#macrofurry\n\n\"What?!\" The green alien cat balked, crossing his arms indignantly. \"We make crop circles all the time! What's the problem?!\"\n\nHis crewmate stared back, baffled, pointing down at the whole tiny city his fellow visitor had marred with a boot print spanning 15,8km.…",
       "postedAt": "2026-11-18T22:43:41.892000Z",
-      "likes": 29
+      "likes": 30
     },
     {
       "platform": "bluesky",
@@ -70,24 +88,6 @@ window.SOCIAL_FEED = {
       "handle": "@eksopolitiikka.bsky.social",
       "text": "Crop Circles - Messages to Humanity?\n\nhttps://www.youtube.com/shorts/ZBC2dEk8wVs\n\n #UFObluesky #UFO #UFOs #UAP #EndUAPsecrecy #UAPtransparency",
       "postedAt": "2026-11-15T21:21:40.805152Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/lnchl80.bsky.social/post/3mzvtycypps2q",
-      "author": "LnchL80",
-      "handle": "@lnchl80.bsky.social",
-      "text": "alien crop circle hoaxer🥰😘",
-      "postedAt": "2026-11-09T21:17:17.409000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/arecibo-signal.bsky.social/post/3mx4w7v3wz72q",
-      "author": "ARECIBO Signal",
-      "handle": "@arecibo-signal.bsky.social",
-      "text": "先揭露：我們是 $CROPCODE 的創作者。免費工具：打一句話，壓成 23 欄二進位麥田再解碼。圖＝WE ARE NOT ALONE。\nhttps://arecibosignal.com\n不是投資建議，迷因幣可能歸零。\n#UFO #UAP #aliens #cropcircle",
-      "postedAt": "2026-10-05T12:30:20.353000Z",
       "likes": 0
     }
   ]
