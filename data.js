@@ -74,7 +74,7 @@
 window.DASHBOARD_META = {
   // Updated automatically by the daily scan. ISO 8601 with explicit offset
   // so it renders the same regardless of the visitor's timezone settings.
-  lastScan: "2026-11-22T07:40:40-08:00",
+  lastScan: "2026-11-23T07:05:00-08:00",
   // Set by the daily scan at the end of each run. Three possible values:
   //   "ok"      — scan ran and completed normally (including "no new formations" days)
   //   "flagged" — safety valve triggered (>6 candidates found; needs manual review)
@@ -427,6 +427,16 @@ window.COVERAGE = [
   // returns 200 and the summary describes what the piece actually says. This is
   // coverage ABOUT crop circles — commentary, interviews, news, podcasts,
   // events — NOT the per-formation report pages, which are the STORIES feed.
+  {
+    id: "2026-11-21-unknown-frequency-crop-circle-century",
+    date: "2026-11-21",
+    kind: "podcast",
+    title: "The Unknown Frequency: The Crop Circle Century",
+    outlet: "Multiplex.FM (Brian Roemmele)",
+    url: "https://brianroemmeleoffcial.substack.com/p/the-unknown-frequency-the-crop-circle-5c334850",
+    summary: "Historical survey tracing crop circles across a century of primary-source evidence, from a 1678 Hertfordshire pamphlet and a letter to Nature through Royal Australian Air Force records of the 1966 Tully saucer nest to modern Wiltshire formations. Host Brian Roemmele follows the paper trail through each original document, acknowledging human authorship of many circles while noting the most striking formations remain unsigned.",
+    durationMin: 66
+  },
   {
     id: "2026-11-15-circle-makers-speak-13",
     date: "2026-11-15",

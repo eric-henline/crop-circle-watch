@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-22T15:03:00Z",
+  "fetchedAt": "2026-11-23T14:58:17Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/gabetz.bsky.social/post/3n2xg7detg22b",
+      "author": "Gabriel Tzagkarakis",
+      "handle": "@gabetz.bsky.social",
+      "text": "It's definitely crop circles made by disoriented infinitesimally small aliens",
+      "postedAt": "2026-11-23T05:41:11.404000Z",
+      "likes": 8
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/caseyexplosion.bsky.social/post/3n2xcss5gkc2z",
+      "author": "Casey Explosion",
+      "handle": "@caseyexplosion.bsky.social",
+      "text": "*Nods sagely*\n\nMini aliens crop circles",
+      "postedAt": "2026-11-23T04:40:29.462000Z",
+      "likes": 1
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n2vcaqa36k27",
@@ -25,7 +43,7 @@ window.SOCIAL_FEED = {
       "handle": "@sirius2368.bsky.social",
       "text": "@timesofisrael.com @thejerusalempost.bsky.social\n\nCoscinomancy\n(separating the wheat from the chaff)\n\n#CropCircles #Logos #Divination\n#Discernment #Coscinomancy \n#TheWheatAndTheChaff\n\nen.wikipedia.org/wiki/Coscino...",
       "postedAt": "2026-11-22T09:25:03.988000Z",
-      "likes": 0
+      "likes": 1
     },
     {
       "platform": "bluesky",
@@ -43,7 +61,7 @@ window.SOCIAL_FEED = {
       "handle": "@rooker.bsky.social",
       "text": "Crop circles really are caused by UFOs, but the aliens are just pranking us",
       "postedAt": "2026-11-22T05:16:41.061000Z",
-      "likes": 0
+      "likes": 1
     },
     {
       "platform": "bluesky",
@@ -61,16 +79,7 @@ window.SOCIAL_FEED = {
       "handle": "@flintox.bsky.social",
       "text": "#macrofurry\n\n\"What?!\" The green alien cat balked, crossing his arms indignantly. \"We make crop circles all the time! What's the problem?!\"\n\nHis crewmate stared back, baffled, pointing down at the whole tiny city his fellow visitor had marred with a boot print spanning 15,8km.…",
       "postedAt": "2026-11-18T22:43:41.892000Z",
-      "likes": 30
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/eksopolitiikka.bsky.social/post/3n2jw36r7ii27",
-      "author": "Eksopolitiikka",
-      "handle": "@eksopolitiikka.bsky.social",
-      "text": "Crop Circles: Crossovers From Another Dimension\n\nhttps://www.youtube.com/watch?v=tliT0CBdJDM\n\n #UFObluesky #UFO #UFOs #UAP #EndUAPsecrecy #UAPtransparency",
-      "postedAt": "2026-11-17T20:47:55.582229Z",
-      "likes": 0
+      "likes": 38
     },
     {
       "platform": "bluesky",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "crop circles are warnings to UFO pilots to not land here.",
       "postedAt": "2026-11-16T21:27:43.455000Z",
       "likes": 2
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/eksopolitiikka.bsky.social/post/3mzl2gxltxb2p",
-      "author": "Eksopolitiikka",
-      "handle": "@eksopolitiikka.bsky.social",
-      "text": "WILTSHIRE UFO CRATER AND CROPCIRCLE: 1963\n\nhttps://podcasters.spotify.com/pod/show/ufo-warning/episodes/WILTSHIRE-UFO-CRATER-AND-CROPCIRCLE-1963-e3ro9h6\n\n #UFObluesky #UFO #UFOs #UAP #EndUAPsecrecy #UAPtransparency",
-      "postedAt": "2026-11-05T14:13:33.681817Z",
-      "likes": 0
     }
   ]
 };
