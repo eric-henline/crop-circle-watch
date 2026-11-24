@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-23T14:58:17Z",
+  "fetchedAt": "2026-11-24T15:05:00Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n2z7jyfcsi2s",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Freddy Silva - The Meaning of Crop Circles - 2006-08-20 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
+      "postedAt": "2026-11-23T22:47:11.872552Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n2ysb2dj7b2t",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "Crop circles remain a mystery, with some claiming man-made or alien origins, despite inconsistent evidence and unexplained phenomena. Tune in live at http://www.nyeug.com",
+      "postedAt": "2026-11-23T18:49:34.146669Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/gabetz.bsky.social/post/3n2xg7detg22b",
@@ -25,7 +43,7 @@ window.SOCIAL_FEED = {
       "handle": "@gabetz.bsky.social",
       "text": "It's definitely crop circles made by disoriented infinitesimally small aliens",
       "postedAt": "2026-11-23T05:41:11.404000Z",
-      "likes": 8
+      "likes": 9
     },
     {
       "platform": "bluesky",
@@ -65,30 +83,12 @@ window.SOCIAL_FEED = {
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/nyeug.com/post/3n2sylxv62d22",
-      "author": "NYE Underground",
-      "handle": "@nyeug.com",
-      "text": "Crop circles convey sacred geometry, linked to frequency and energy, requiring conversion to decipher their hidden message. Tune in live at http://www.nyeug.com",
-      "postedAt": "2026-11-21T11:27:04.114903Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
       "url": "https://bsky.app/profile/flintox.bsky.social/post/3n2mmz4hahs2d",
       "author": "Flint",
       "handle": "@flintox.bsky.social",
       "text": "#macrofurry\n\n\"What?!\" The green alien cat balked, crossing his arms indignantly. \"We make crop circles all the time! What's the problem?!\"\n\nHis crewmate stared back, baffled, pointing down at the whole tiny city his fellow visitor had marred with a boot print spanning 15,8km.…",
       "postedAt": "2026-11-18T22:43:41.892000Z",
       "likes": 38
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/timharbert.bsky.social/post/3n2hhtgbcss2f",
-      "author": "Tim",
-      "handle": "@timharbert.bsky.social",
-      "text": "crop circles are warnings to UFO pilots to not land here.",
-      "postedAt": "2026-11-16T21:27:43.455000Z",
-      "likes": 2
     }
   ]
 };
