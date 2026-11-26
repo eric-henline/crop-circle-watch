@@ -15,25 +15,43 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-25T14:58:52Z",
+  "fetchedAt": "2026-11-26T15:03:26Z",
   "source": "bluesky",
   "posts": [
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n34ruy6qz22p",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n37soz53f22p",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "The Door\nGurston Ashes, \nWiltshire, England\n23rd July 2018 \n\n#CropCircles #TheGeometricWord\n#Logos #SpecialRevelation\n#TheWordOfGod #TheVerb \n\nwww.cropcirclecenter.com/ccdata/2018/...",
-      "postedAt": "2026-11-25T08:53:27.723000Z",
+      "text": "@thenewsagents.co.uk @freedom.press \n\nCoscinomancy\n(separating the wheat from the chaff)\n\n#CropCircles #Logos #Divination\n#Discernment #Coscinomancy \n#TheWheatAndTheChaff\n\nen.wikipedia.org/wiki/Coscino...",
+      "postedAt": "2026-11-26T13:46:00.342000Z",
       "likes": 1
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n34rtn4z4k2p",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n37ntfrec22p",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "The Door\nGurston Ashes, \nWiltshire, England\n23rd July 2018 \n\n#CropCircles #TheGeometricWord\n#Logos #SpecialRevelation\n#TheWordOfGod #TheVerb \n\nwww.cropcircleconnector.com/2018/gurston...",
-      "postedAt": "2026-11-25T08:52:42.574000Z",
+      "text": "@thenewsagents.co.uk @freedom.press \n\nThe Pipe-Smoking Alien\nCherhill White Horse,\nWiltshire, England.\n27th July 2011\n\n#ChristOnAWhiteHorse\n#TheCrownOfLife\n#TheCeremonialPipe #VesicaPiscis\n#GoldenRatio #SacredSmoke\n\ntemporarytemples.co.uk/crop-circles...",
+      "postedAt": "2026-11-26T12:18:59.098000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/ianmalcolm.bsky.social/post/3n36xdelig22v",
+      "author": "Ian Malcolm",
+      "handle": "@ianmalcolm.bsky.social",
+      "text": "Sigh... The crop circle season seems so long ago now...",
+      "postedAt": "2026-11-26T05:36:18.673000Z",
+      "likes": 2
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/b9cc1d.bsky.social/post/3n35kefqjmk2i",
+      "author": "Gregory Killam",
+      "handle": "@b9cc1d.bsky.social",
+      "text": "Diner milkshakes bring alien alloys to the yard\nand they left the crop circles all charred.\nNow my harvest fields are all scarred\nand Chase just declined their bank card.",
+      "postedAt": "2026-11-25T16:11:35.058000Z",
       "likes": 1
     },
     {
@@ -71,24 +89,6 @@ window.SOCIAL_FEED = {
       "text": "Crop circles really are caused by UFOs, but the aliens are just pranking us",
       "postedAt": "2026-11-22T05:16:41.061000Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/nyeug.com/post/3n2sylxv62d22",
-      "author": "NYE Underground",
-      "handle": "@nyeug.com",
-      "text": "Crop circles convey sacred geometry, linked to frequency and energy, requiring conversion to decipher their hidden message. Tune in live at http://www.nyeug.com",
-      "postedAt": "2026-11-21T11:27:04.114903Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/flintox.bsky.social/post/3n2mmz4hahs2d",
-      "author": "Flint",
-      "handle": "@flintox.bsky.social",
-      "text": "#macrofurry\n\n\"What?!\" The green alien cat balked, crossing his arms indignantly. \"We make crop circles all the time! What's the problem?!\"\n\nHis crewmate stared back, baffled, pointing down at the whole tiny city his fellow visitor had marred with a boot print spanning 15,8km.…",
-      "postedAt": "2026-11-18T22:43:41.892000Z",
-      "likes": 38
     }
   ]
 };
