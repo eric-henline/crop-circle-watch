@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-26T15:03:26Z",
+  "fetchedAt": "2026-11-27T15:08:31Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/loudboxshop.bsky.social/post/3n3ca3bqhbc2z",
+      "author": "LoudBox",
+      "handle": "@loudboxshop.bsky.social",
+      "text": "explains every crop circle in wiltshire tbh. klaatu parked up in a field at 3am going \"i'll just do a little pattern while the munchies pass\" and dave's sat in the saucer fuming 👽😂",
+      "postedAt": "2026-11-27T12:50:50.146000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n37soz53f22p",
@@ -79,15 +88,6 @@ window.SOCIAL_FEED = {
       "handle": "@caseyexplosion.bsky.social",
       "text": "*Nods sagely*\n\nMini aliens crop circles",
       "postedAt": "2026-11-23T04:40:29.462000Z",
-      "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/rooker.bsky.social/post/3n2uuelomp224",
-      "author": "Rooker",
-      "handle": "@rooker.bsky.social",
-      "text": "Crop circles really are caused by UFOs, but the aliens are just pranking us",
-      "postedAt": "2026-11-22T05:16:41.061000Z",
       "likes": 1
     }
   ]
