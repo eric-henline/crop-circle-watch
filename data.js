@@ -74,7 +74,7 @@
 window.DASHBOARD_META = {
   // Updated automatically by the daily scan. ISO 8601 with explicit offset
   // so it renders the same regardless of the visitor's timezone settings.
-  lastScan: "2026-11-27T06:58:00-08:00",
+  lastScan: "2026-11-28T06:58:00-08:00",
   // Set by the daily scan at the end of each run. Three possible values:
   //   "ok"      — scan ran and completed normally (including "no new formations" days)
   //   "flagged" — safety valve triggered (>6 candidates found; needs manual review)
@@ -323,6 +323,21 @@ window.STORIES = [
       { label: "Temporary Temples — Great Wishford", url: "https://temporarytemples.co.uk/project/great-wishford-2026" },
       { label: "Crop Circle Connector — First Broad Drive", url: "https://www.cropcircleconnector.com/2026/first/first2026a.html" }
     ]
+  },
+  {
+    // ADDED 2026-11-28 by daily scan: missed during the season. No CCC page exists;
+    // The Croppie is the sole contemporary source. Formation was spotted by microlight
+    // pilot on the same day as Morgans Hill and Great Wishford, then cut by the farmer
+    // before researchers could visit.
+    id: "2026-06-15-furze-knoll",
+    date: "2026-06-15",
+    title: "Furze Knoll",
+    location: "Nr Bishops Cannings, Wiltshire, UK",
+    description: "Reported 15 June 2026 at Furze Knoll near Bishops Cannings, spotted by a microlight pilot on the same day as the formations at Morgans Hill and Great Wishford. The Croppie note that the farmer cut the formation before researchers could visit; it was briefly confused with the Great Wishford circle also reported that day.",
+    tags: ["UK", "Wiltshire", "2026 season"],
+    sourceUrl: "https://thecroppie.com/2026/06/15/2026-circles-furze-knoll-nr-bishops-cannings-wiltshire/",
+    sourceName: "The Croppie",
+    youtubeId: null
   },
   {
     id: "2026-05-31-ditcheat",

@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-27T15:08:31Z",
+  "fetchedAt": "2026-11-28T15:13:05Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3eowqpt6c2l",
+      "author": "Sirius",
+      "handle": "@sirius2368.bsky.social",
+      "text": "@ncronline.bsky.social @catholic4choice.bsky.social @ewtnvatican.bsky.social\n\nCoscinomancy\n(separating the wheat from the chaff)\n\n#CropCircles #Logos #Divination\n#Discernment #Coscinomancy \n#TheWheatAndTheChaff\n\nen.wikipedia.org/wiki/Coscino...",
+      "postedAt": "2026-11-28T12:22:03.684000Z",
+      "likes": 1
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3elsglw522l",
+      "author": "Sirius",
+      "handle": "@sirius2368.bsky.social",
+      "text": "@ncronline.bsky.social @catholic4choice.bsky.social @ewtnvatican.bsky.social \n\nThe Dyad And The Vesica\nAbbots Down, Wiltshire, England,\n5th June 2007\n\n#CropCircles #SacredGeometry\n#Logos #TheLivingWord #GodGeometer #TheDyad #TheVesicaPiscis \n\ntemporarytemples.co.uk/crop-circle…",
+      "postedAt": "2026-11-28T11:25:57.626000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/loudboxshop.bsky.social/post/3n3ca3bqhbc2z",
@@ -25,24 +43,6 @@ window.SOCIAL_FEED = {
       "handle": "@loudboxshop.bsky.social",
       "text": "explains every crop circle in wiltshire tbh. klaatu parked up in a field at 3am going \"i'll just do a little pattern while the munchies pass\" and dave's sat in the saucer fuming 👽😂",
       "postedAt": "2026-11-27T12:50:50.146000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n37soz53f22p",
-      "author": "Sirius",
-      "handle": "@sirius2368.bsky.social",
-      "text": "@thenewsagents.co.uk @freedom.press \n\nCoscinomancy\n(separating the wheat from the chaff)\n\n#CropCircles #Logos #Divination\n#Discernment #Coscinomancy \n#TheWheatAndTheChaff\n\nen.wikipedia.org/wiki/Coscino...",
-      "postedAt": "2026-11-26T13:46:00.342000Z",
-      "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n37ntfrec22p",
-      "author": "Sirius",
-      "handle": "@sirius2368.bsky.social",
-      "text": "@thenewsagents.co.uk @freedom.press \n\nThe Pipe-Smoking Alien\nCherhill White Horse,\nWiltshire, England.\n27th July 2011\n\n#ChristOnAWhiteHorse\n#TheCrownOfLife\n#TheCeremonialPipe #VesicaPiscis\n#GoldenRatio #SacredSmoke\n\ntemporarytemples.co.uk/crop-circles...",
-      "postedAt": "2026-11-26T12:18:59.098000Z",
       "likes": 0
     },
     {
@@ -65,15 +65,6 @@ window.SOCIAL_FEED = {
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/nyeug.com/post/3n2ysb2dj7b2t",
-      "author": "NYE Underground",
-      "handle": "@nyeug.com",
-      "text": "Crop circles remain a mystery, with some claiming man-made or alien origins, despite inconsistent evidence and unexplained phenomena. Tune in live at http://www.nyeug.com",
-      "postedAt": "2026-11-23T18:49:34.146669Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
       "url": "https://bsky.app/profile/gabetz.bsky.social/post/3n2xg7detg22b",
       "author": "Gabriel Tzagkarakis",
       "handle": "@gabetz.bsky.social",
@@ -89,6 +80,15 @@ window.SOCIAL_FEED = {
       "text": "*Nods sagely*\n\nMini aliens crop circles",
       "postedAt": "2026-11-23T04:40:29.462000Z",
       "likes": 1
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/eksopolitiikka.bsky.social/post/3mzl2gxltxb2p",
+      "author": "Eksopolitiikka",
+      "handle": "@eksopolitiikka.bsky.social",
+      "text": "WILTSHIRE UFO CRATER AND CROPCIRCLE: 1963\n\nhttps://podcasters.spotify.com/pod/show/ufo-warning/episodes/WILTSHIRE-UFO-CRATER-AND-CROPCIRCLE-1963-e3ro9h6\n\n #UFObluesky #UFO #UFOs #UAP #EndUAPsecrecy #UAPtransparency",
+      "postedAt": "2026-11-05T14:13:33.681817Z",
+      "likes": 0
     }
   ]
 };
