@@ -15,26 +15,35 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-29T15:13:52Z",
+  "fetchedAt": "2026-11-30T14:58:04Z",
   "source": "bluesky",
   "posts": [
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3gxipvkas2l",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3jdvmqbrs23",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "Mixed Media And The Free Flowering Form\nEtchilhampton Hill,\nWiltshire, England.\n25th June 2026\n\n#CropCircles #Logos\n#TheGeometricWord\n#Culture #Religion #Heritage\n\ncropcircleconnector.com/2026/Etchilh...",
-      "postedAt": "2026-11-29T10:00:36.212000Z",
-      "likes": 1
+      "text": "@timesofisrael.com @thejerusalempost.bsky.social\n\nThe Great Eight\n(Duality, Time Cycles and Opposition)\nMilk Hill, Wiltshire, England\n08/08/2008\n\n#TheLion’sGatePortal\n#TheLionOfJudah #Jesus888\n#TheNewJerusalem \n#CropCircles\n#TheWordOfGod\n#SpecialRevelation\n\ntemporarytemples.co…",
+      "postedAt": "2026-11-30T08:47:53.482000Z",
+      "likes": 0
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3eowqpt6c2l",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3jdseawi223",
       "author": "Sirius",
       "handle": "@sirius2368.bsky.social",
-      "text": "@ncronline.bsky.social @catholic4choice.bsky.social @ewtnvatican.bsky.social\n\nCoscinomancy\n(separating the wheat from the chaff)\n\n#CropCircles #Logos #Divination\n#Discernment #Coscinomancy \n#TheWheatAndTheChaff\n\nen.wikipedia.org/wiki/Coscino...",
-      "postedAt": "2026-11-28T12:22:03.684000Z",
-      "likes": 1
+      "text": "@timesofisrael.com @thejerusalempost.bsky.social\n\nThe Great Eight\n(Duality, Time Cycles and Opposition)\nMilk Hill, Wiltshire, England\n08/08/2008\n\n#TheLion’sGatePortal\n#TheLionOfJudah #Jesus888\n#TheNewJerusalem \n#CropCircles\n#TheWordOfGod\n#SpecialRevelation\n\ntemporarytemples.co…",
+      "postedAt": "2026-11-30T08:46:03.918000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n3isbxp22cip",
+      "author": "Creative Native Threads",
+      "handle": "@kr8vn8v.bsky.social",
+      "text": "Support small businesses this season — art you can wear, made with intention. 🌾✨\n\nhttps://creativenativethreads.com/product/crop-circle-70421-sunset-fusion-unisex-t-shirt/\n\n#CropCircles #WornWorldwide",
+      "postedAt": "2026-11-30T03:32:40.345000Z",
+      "likes": 0
     },
     {
       "platform": "bluesky",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "*Nods sagely*\n\nMini aliens crop circles",
       "postedAt": "2026-11-23T04:40:29.462000Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/eksopolitiikka.bsky.social/post/3mzl2gxltxb2p",
-      "author": "Eksopolitiikka",
-      "handle": "@eksopolitiikka.bsky.social",
-      "text": "WILTSHIRE UFO CRATER AND CROPCIRCLE: 1963\n\nhttps://podcasters.spotify.com/pod/show/ufo-warning/episodes/WILTSHIRE-UFO-CRATER-AND-CROPCIRCLE-1963-e3ro9h6\n\n #UFObluesky #UFO #UFOs #UAP #EndUAPsecrecy #UAPtransparency",
-      "postedAt": "2026-11-05T14:13:33.681817Z",
-      "likes": 0
     }
   ]
 };
