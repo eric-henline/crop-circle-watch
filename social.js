@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-28T15:13:05Z",
+  "fetchedAt": "2026-11-29T15:13:52Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3gxipvkas2l",
+      "author": "Sirius",
+      "handle": "@sirius2368.bsky.social",
+      "text": "Mixed Media And The Free Flowering Form\nEtchilhampton Hill,\nWiltshire, England.\n25th June 2026\n\n#CropCircles #Logos\n#TheGeometricWord\n#Culture #Religion #Heritage\n\ncropcircleconnector.com/2026/Etchilh...",
+      "postedAt": "2026-11-29T10:00:36.212000Z",
+      "likes": 1
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3eowqpt6c2l",
@@ -26,15 +35,6 @@ window.SOCIAL_FEED = {
       "text": "@ncronline.bsky.social @catholic4choice.bsky.social @ewtnvatican.bsky.social\n\nCoscinomancy\n(separating the wheat from the chaff)\n\n#CropCircles #Logos #Divination\n#Discernment #Coscinomancy \n#TheWheatAndTheChaff\n\nen.wikipedia.org/wiki/Coscino...",
       "postedAt": "2026-11-28T12:22:03.684000Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3elsglw522l",
-      "author": "Sirius",
-      "handle": "@sirius2368.bsky.social",
-      "text": "@ncronline.bsky.social @catholic4choice.bsky.social @ewtnvatican.bsky.social \n\nThe Dyad And The Vesica\nAbbots Down, Wiltshire, England,\n5th June 2007\n\n#CropCircles #SacredGeometry\n#Logos #TheLivingWord #GodGeometer #TheDyad #TheVesicaPiscis \n\ntemporarytemples.co.uk/crop-circle…",
-      "postedAt": "2026-11-28T11:25:57.626000Z",
-      "likes": 0
     },
     {
       "platform": "bluesky",
