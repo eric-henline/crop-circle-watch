@@ -15,26 +15,35 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-11-30T14:58:04Z",
+  "fetchedAt": "2026-12-02T15:11:41Z",
   "source": "bluesky",
   "posts": [
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3jdvmqbrs23",
-      "author": "Sirius",
-      "handle": "@sirius2368.bsky.social",
-      "text": "@timesofisrael.com @thejerusalempost.bsky.social\n\nThe Great Eight\n(Duality, Time Cycles and Opposition)\nMilk Hill, Wiltshire, England\n08/08/2008\n\n#TheLion’sGatePortal\n#TheLionOfJudah #Jesus888\n#TheNewJerusalem \n#CropCircles\n#TheWordOfGod\n#SpecialRevelation\n\ntemporarytemples.co…",
-      "postedAt": "2026-11-30T08:47:53.482000Z",
+      "url": "https://bsky.app/profile/justwallpapers.homieshouse.net/post/3n3npeacfxp2u",
+      "author": "JustWallpapers",
+      "handle": "@justwallpapers.homieshouse.net",
+      "text": "JustWallpapers x HomiesHouse · 1920x1080 · #landscape #field #circle #ufo #cropcircles #wallpapers #art #aesthetic",
+      "postedAt": "2026-12-02T02:23:33.866379Z",
+      "likes": 1
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/animationworld.bsky.social/post/3n3l4rsug7p2b",
+      "author": "Animation World Network",
+      "handle": "@animationworld.bsky.social",
+      "text": "Aliens, crop circles and train wrecks: production #VFX supervisor Matthew Butler talks Steven Spielberg's 'Disclosure Day' in Digital Domain's new behind-the-scenes episode. bit.ly/4jlLq53 #VFXWorld",
+      "postedAt": "2026-12-01T01:45:48.497000Z",
       "likes": 0
     },
     {
       "platform": "bluesky",
-      "url": "https://bsky.app/profile/sirius2368.bsky.social/post/3n3jdseawi223",
-      "author": "Sirius",
-      "handle": "@sirius2368.bsky.social",
-      "text": "@timesofisrael.com @thejerusalempost.bsky.social\n\nThe Great Eight\n(Duality, Time Cycles and Opposition)\nMilk Hill, Wiltshire, England\n08/08/2008\n\n#TheLion’sGatePortal\n#TheLionOfJudah #Jesus888\n#TheNewJerusalem \n#CropCircles\n#TheWordOfGod\n#SpecialRevelation\n\ntemporarytemples.co…",
-      "postedAt": "2026-11-30T08:46:03.918000Z",
-      "likes": 0
+      "url": "https://bsky.app/profile/nyeug.com/post/3n3kj4qxvuw2l",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Open Lines - Nick Pope - UK Disclosure - Crop Circles - 2006-11-10 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
+      "postedAt": "2026-11-30T19:54:00.848862Z",
+      "likes": 1
     },
     {
       "platform": "bluesky",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "It's definitely crop circles made by disoriented infinitesimally small aliens",
       "postedAt": "2026-11-23T05:41:11.404000Z",
       "likes": 9
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/caseyexplosion.bsky.social/post/3n2xcss5gkc2z",
-      "author": "Casey Explosion",
-      "handle": "@caseyexplosion.bsky.social",
-      "text": "*Nods sagely*\n\nMini aliens crop circles",
-      "postedAt": "2026-11-23T04:40:29.462000Z",
-      "likes": 1
     }
   ]
 };
