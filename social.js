@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-02T15:11:41Z",
+  "fetchedAt": "2026-12-04T16:04:18Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/tacimur.bsky.social/post/3n3rnswlzfs2b",
+      "author": "tacimur.bsky.social",
+      "handle": "@tacimur.bsky.social",
+      "text": "Funnily enough, in the day, the RAF stationed nearby liked to fly their black helicopters over the UFO and crop circle believers, as they have for years, and get really low. It was quite terrifying in the moment. I'm a sceptic but the memories are still amazing.",
+      "postedAt": "2026-12-03T16:06:36.599000Z",
+      "likes": 1
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/justwallpapers.homieshouse.net/post/3n3npeacfxp2u",
@@ -75,20 +84,11 @@ window.SOCIAL_FEED = {
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/b9cc1d.bsky.social/post/3n35kefqjmk2i",
-      "author": "Gregory Killam",
+      "author": "Gregory R Killam",
       "handle": "@b9cc1d.bsky.social",
       "text": "Diner milkshakes bring alien alloys to the yard\nand they left the crop circles all charred.\nNow my harvest fields are all scarred\nand Chase just declined their bank card.",
       "postedAt": "2026-11-25T16:11:35.058000Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/gabetz.bsky.social/post/3n2xg7detg22b",
-      "author": "Gabriel Tzagkarakis",
-      "handle": "@gabetz.bsky.social",
-      "text": "It's definitely crop circles made by disoriented infinitesimally small aliens",
-      "postedAt": "2026-11-23T05:41:11.404000Z",
-      "likes": 9
     }
   ]
 };
