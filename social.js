@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-04T16:04:18Z",
+  "fetchedAt": "2026-12-05T07:45:46Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/jsfrankel123.bsky.social/post/3n3upc3zmoc2w",
+      "author": "J.S. Frankel",
+      "handle": "@jsfrankel123.bsky.social",
+      "text": "\"A great holiday read!\"\n\nCarl, a lonely teen stargazer.\nGrace, the new girl in town.\nRachel, Nevada, UFO central.\nShapeshifters, crop circles, and the mystery of Area 51.\n\nFor Carl, the truth is out there.\nSort of.\n\n#yafantasy #humor #romance #area51 #booklovers\n\nwww.amazon.co…",
+      "postedAt": "2026-12-04T21:11:00.452000Z",
+      "likes": 5
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/tacimur.bsky.social/post/3n3rnswlzfs2b",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "Sigh... The crop circle season seems so long ago now...",
       "postedAt": "2026-11-26T05:36:18.673000Z",
       "likes": 2
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/b9cc1d.bsky.social/post/3n35kefqjmk2i",
-      "author": "Gregory R Killam",
-      "handle": "@b9cc1d.bsky.social",
-      "text": "Diner milkshakes bring alien alloys to the yard\nand they left the crop circles all charred.\nNow my harvest fields are all scarred\nand Chase just declined their bank card.",
-      "postedAt": "2026-11-25T16:11:35.058000Z",
-      "likes": 1
     }
   ]
 };
