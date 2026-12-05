@@ -301,6 +301,9 @@ authoritative field reference):
   //   confirmed" and the like tell the reader nothing they can use and read
   //   as filler — the absence of a detail is the default, so it does not
   //   need stating. If a source later publishes the detail, add the detail.
+  //   No em dashes (—) in description, summary or title text. Use a comma,
+  //   colon, parentheses or a new sentence. Readers take them as a sign the
+  //   copy was machine-written, and the site's own text avoids them.
   tags: ["Country", "Region-or-County", "<year> season", "video" /* only if a real video was found */],
   sourceUrl: "https://...",        // the page you verified the date on
   sourceName: "Short source label",

@@ -238,7 +238,34 @@ It never touches anything outside this `dashboard/` folder. One-time setup: `bas
 
 **If a run fails** (non-zero exit — auth expired, out of credit, timeout, etc.), `scan_dashboard.sh` fires a native macOS notification via `notify_failure.sh`, with a specific reason pattern-matched from the log (e.g. "Auth expired — run: claude login") rather than a generic "something broke." This exists because a failure at authentication happens *before* the script ever touches `data.js`, so the dashboard's own amber scan-status indicator (`DASHBOARD_META.lastScanStatus`) never gets a chance to fire — that only works once a run gets far enough to write it. The notification is the only place this class of failure is caught, and it's what alerted us to a multi-day OAuth-expiry outage in July 2026 that otherwise went unnoticed.
 
-This replaces an earlier version that ran as a Cowork scheduled task — that approach only fired while the Cowork app happened to be open, and couldn't push to GitHub (the sandbox can't reach `github.com`), so it relied on a separate Mac-side push job running later. The Cowork task has been disabled. The 7:10 AM push job below is a safety net for the case where the 6:58 AM scan's own push fails (e.g. no network yet right at wake) — it re-pushes whatever's already committed, it doesn't re-run the scan.
+This replaces an earlier version that ran as a Cowork scheduled task — that approach only fired while the Cowork app happened to be open, and couldn't push to GitHub (the sandbox can't reach `github.com`), so it relied on a separate Mac-side push job running later. The Cowork task has been disabled.
+
+> **Correction (2026-11-25): it has not.** A Cowork scheduled task named
+> `crop-circle-dashboard-scan` (prompt at
+> `~/Documents/Claude/Scheduled/crop-circle-dashboard-scan/SKILL.md`) still runs
+> every day, usually minutes after the 6:58 launchd scan. It commits locally with
+> a UTC timestamp (the `+0000` commits in `git log`) and cannot push, so its
+> commit waits on GitHub until the next morning's launchd push. It also writes a
+> second rejected-log line per day ("second run of the day"). It is the most
+> likely source of the git lock files the launchd pre-flight sweeps every
+> morning. Disable it in the Claude desktop app's scheduled tasks if one scan a
+> day is enough.
+>
+> **Since 2026-12-04** `scan_dashboard.sh` pushes any commits already waiting
+> (the Cowork task's included) as a pre-flight step, before claude runs. Before
+> that, a failed Mac-side run meant nothing was published at all: Dec 1-4 the
+> live site sat at Nov 30 while two local commits waited.
+>
+> **Since 2026-12-04 (later the same day) the launchd job is push-only by
+> default.** The Cowork task does the daily research and commits locally; the
+> 06:58 job refreshes the Bluesky feed (`social.js`), commits it, and pushes
+> everything waiting. It no longer runs `claude -p`, so it finishes in seconds
+> and survives the Mac dropping back to sleep. If anything is still unpublished
+> afterwards it fires a "push failed" notification, and if `lastScan` in
+> `data.js` is over 36h old (the same line as the site's "Monitoring stalled"
+> badge) it fires "no scan in Nd": the Cowork research task has stopped. To run the old full scan,
+> set `SCAN_MODE=full` (in the plist's `EnvironmentVariables`, or
+> `SCAN_MODE=full ./scan_dashboard.sh` by hand). The 7:10 AM push job below is a safety net for the case where the 6:58 AM scan's own push fails (e.g. no network yet right at wake) — it re-pushes whatever's already committed, it doesn't re-run the scan.
 
 > **It is not currently installed.** `launchctl list` shows only `com.cropcircles.download` and `com.cropcircles.dashboardscan`, and `push_log.txt` has never been created. This is worth knowing because it is not hypothetical: on 2026-08-01 the scan researched the whole morning, staged its three files, and then failed to commit them (stale `.git/HEAD.lock`). The push job's `git add -A` fallback would have committed and pushed that work at 7:10 and nobody would have had to notice. Install it with step 4 below if you want that recovery. The scan's own post-run commit check (added 2026-08-02) will at least *tell* you when this happens either way.
 

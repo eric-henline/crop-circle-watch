@@ -12,8 +12,9 @@
 # Replaces the old Cowork-sandbox version of this scan, which could
 # search the web but couldn't push (no network egress to github.com
 # from that sandbox) — it just committed locally and left the 7:10 AM
-# push job to catch up later. That Cowork scheduled task has been
-# disabled; this script now owns the daily scan end to end.
+# push job to catch up later. (Correction: that Cowork task was never
+# disabled, and since 2026-12-04 it owns the research; this job defaults to
+# push-only — see SCAN_MODE below.)
 #
 # Requires the `claude` CLI to be installed AND already authenticated
 # on this Mac — run `claude login` once interactively first (or set
@@ -65,6 +66,18 @@ PROMPT_FILE="$REPO_DIR/dashboard_scan_prompt.md"
 LOG="$REPO_DIR/scan_log.txt"
 ERRLOG="$REPO_DIR/scan_errors.txt"
 
+# ---- Mode: push-only by default (since 2026-12-04) ---------------------------
+# The Mac sleeps through most 06:58 runs (no 6:55 wake: the single pmset slot
+# belongs to com.nightly.runner), so the full `claude -p` scan failed 4 days in
+# 5 while the Cowork scheduled task scanned reliably every day but cannot push.
+# So the jobs are split: Cowork does the research and commits locally; this job
+# refreshes the Bluesky feed, commits social.js, and pushes whatever is waiting.
+# That takes seconds, so it finishes inside a dark-wake slice.
+#
+# SCAN_MODE=full brings back the old end-to-end claude scan (set it in the
+# launchd plist's EnvironmentVariables, or on the command line to run one by hand).
+SCAN_MODE="${SCAN_MODE:-push}"
+
 # Wall-clock cap on the whole headless run. Without this, a hung or looping
 # `claude -p` call (waiting on something that never resolves, stuck in a
 # retry loop, etc.) would block indefinitely and could still be running when
@@ -73,15 +86,17 @@ ERRLOG="$REPO_DIR/scan_errors.txt"
 TIMEOUT_SECONDS=900
 
 echo "" >> "$LOG"
-echo "=== Scan runner started: $(date) ===" >> "$LOG"
+echo "=== Scan runner started: $(date) (mode: $SCAN_MODE) ===" >> "$LOG"
+
+cd "$REPO_DIR" || { echo "ERROR: dashboard directory not found at $REPO_DIR" | tee -a "$LOG" "$ERRLOG" >/dev/null; exit 1; }
+
+if [ "$SCAN_MODE" = "full" ]; then
 
 if ! command -v claude &>/dev/null; then
   echo "ERROR: 'claude' CLI not found in PATH ($PATH)" | tee -a "$LOG" "$ERRLOG" >/dev/null
   exit 1
 fi
 echo "Using claude: $(command -v claude)" >> "$LOG"
-
-cd "$REPO_DIR" || { echo "ERROR: dashboard directory not found at $REPO_DIR" | tee -a "$LOG" "$ERRLOG" >/dev/null; exit 1; }
 
 # ---- Pre-flight: is authentication actually alive? --------------------------
 # The 2026-07-19 outage burned 8 consecutive runs on calls that could only ever
@@ -144,6 +159,7 @@ if [ ! -f "$PROMPT_FILE" ]; then
   exit 1
 fi
 PROMPT="$(cat "$PROMPT_FILE")"
+fi  # end full-mode checks
 
 # macOS doesn't ship GNU `timeout` — Homebrew's coreutils installs it as
 # `gtimeout` by default to avoid clashing with anything else named timeout.
@@ -173,7 +189,7 @@ if command -v timeout &>/dev/null; then
 elif command -v gtimeout &>/dev/null; then
   TIMEOUT_BIN="gtimeout"
 else
-  echo "NOTE: no 'timeout'/'gtimeout' on PATH — using the built-in watchdog instead. 'brew install coreutils' would provide the sturdier GNU version." >> "$LOG"
+  [ "$SCAN_MODE" = "full" ] && echo "NOTE: no 'timeout'/'gtimeout' on PATH — using the built-in watchdog instead. 'brew install coreutils' would provide the sturdier GNU version." >> "$LOG"
 fi
 
 # ---- Hold the Mac awake for the duration of the run -------------------------
@@ -247,10 +263,90 @@ if ! pgrep -x git >/dev/null 2>&1; then
   done < <(find "$REPO_DIR/.git" -name "*.lock" -type f 2>/dev/null)
 fi
 
+# ---- Push mode: save the refreshed Bluesky feed -----------------------------
+# Commit by pathspec, so nothing else a human has staged is swept in. The
+# pre-commit hook allows social.js in unattended commits.
+if [ "$SCAN_MODE" != "full" ] && ! git diff --quiet -- social.js 2>/dev/null; then
+  if git commit -q -m "Social feed refresh $(date +%Y-%m-%d)" -- social.js >> "$LOG" 2>&1; then
+    echo "Push mode: committed refreshed social.js" >> "$LOG"
+  else
+    echo "WARNING: could not commit social.js" >> "$LOG"
+  fi
+fi
+
+# ---- Pre-flight: publish commits that are already waiting -------------------
+# A second scanner (the Cowork scheduled task) commits here every day but
+# cannot reach github.com, so its commits only go live when THIS job pushes.
+# The push used to happen only at the end of a successful claude run, so on
+# days the Mac sleeps through the run (Dec 1-4, 2026) nothing was published and
+# the live site froze at Nov 30 while the local log kept moving. Pushing first
+# takes seconds, before the Mac can drop back to sleep, and does not depend on
+# claude succeeding. It pushes only what is already committed; the working tree
+# is never touched. Low-speed limits make a dead network fail in ~30s instead
+# of hanging the run. Failure is logged and the scan continues (fail open).
+AHEAD="$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)"
+if [ "${AHEAD:-0}" -gt 0 ]; then
+  if GIT_HTTP_LOW_SPEED_LIMIT=1000 GIT_HTTP_LOW_SPEED_TIME=30 \
+       git push origin HEAD:master >> "$LOG" 2>&1; then
+    echo "Pre-flight: pushed ${AHEAD} waiting commit(s)" >> "$LOG"
+  else
+    echo "WARNING: pre-flight push of ${AHEAD} waiting commit(s) failed; the scan will push again at the end (full mode only)" >> "$LOG"
+  fi
+fi
+
+if [ "$SCAN_MODE" != "full" ]; then
+  # Check the world, not the push's exit code: is anything still unpublished?
+  LEFT="$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)"
+  if [ "${LEFT:-0}" -gt 0 ]; then
+    echo "ERROR: ${LEFT} commit(s) still unpublished after push" | tee -a "$LOG" "$ERRLOG" >/dev/null
+    "$REPO_DIR/notify_failure.sh" "Crop Circle Watch: push failed" \
+      "${LEFT} scan commit(s) not published — see scan_log.txt"
+    PUSH_EXIT=1
+  else
+    [ "${AHEAD:-0}" -gt 0 ] || echo "Push mode: nothing waiting to publish" >> "$LOG"
+    PUSH_EXIT=0
+  fi
+
+  # Push-only means this job no longer does the research, so its own success
+  # says nothing about whether anyone is scanning. Check the world instead:
+  # how old is the lastScan the Cowork task writes into data.js? Same 36h line
+  # as the site's "Monitoring stalled" badge (app.js), so the alert and the
+  # badge flip together. Fails open: an unreadable date is logged, not alerted.
+  SCAN_AGE_H="$(python3 - "$REPO_DIR/data.js" <<'PY' 2>/dev/null
+import re, sys, datetime as dt
+m = re.search(r'lastScan:\s*"([^"]+)"', open(sys.argv[1]).read())
+t = dt.datetime.fromisoformat(m.group(1))
+print(int((dt.datetime.now(dt.timezone.utc) - t).total_seconds() // 3600))
+PY
+)"
+  if [ -z "$SCAN_AGE_H" ]; then
+    echo "WARNING: could not read lastScan from data.js" >> "$LOG"
+  elif [ "$SCAN_AGE_H" -gt 36 ]; then
+    echo "ERROR: last research scan was ${SCAN_AGE_H}h ago (Cowork task not running?)" | tee -a "$LOG" "$ERRLOG" >/dev/null
+    "$REPO_DIR/notify_failure.sh" "Crop Circle Watch: no scan in $(( SCAN_AGE_H / 24 ))d" \
+      "Last research scan ${SCAN_AGE_H}h ago — is the Cowork task running?"
+    PUSH_EXIT=1
+  else
+    echo "Push mode: last research scan ${SCAN_AGE_H}h ago" >> "$LOG"
+  fi
+  echo "=== Scan runner finished: $(date) (exit $PUSH_EXIT, push-only) ===" >> "$LOG"
+  for f in "$LOG" "$ERRLOG"; do
+    if [ -f "$f" ] && [ "$(wc -l < "$f")" -gt 2000 ]; then
+      tail -n 2000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    fi
+  done
+  exit $PUSH_EXIT
+fi
+
 # HEAD before the run. The agent commits on every run, including "no new
 # formations" days, so a HEAD that has not moved afterwards means the day's work
 # was not saved — see the verification block below.
 HEAD_BEFORE="$(git rev-parse HEAD 2>/dev/null)"
+# Wall-clock start, for reporting only. The watchdog's `sleep` counts AWAKE
+# seconds — macOS stops that clock while the machine sleeps — so a "900s" cap
+# can take hours of real time when the Mac keeps dropping back to sleep. The
+# log should say which clock it means.
+RUN_START_EPOCH="$(date +%s)"
 
 # ${CAFFEINATE_BIN:+...} expands to the caffeinate call only when the binary was
 # found, and to nothing at all when it wasn't — so the uncaffeinated fallback
@@ -299,8 +395,24 @@ else
   fi
 fi
 
+TIMED_OUT_AFTER_COMMIT=0
 if [ $EXIT_CODE -eq 124 ]; then
-  echo "ERROR: scan timed out after ${TIMEOUT_SECONDS}s and was killed" >> "$LOG"
+  WALL_MIN=$(( ( $(date +%s) - RUN_START_EPOCH ) / 60 ))
+  echo "ERROR: scan killed after ${TIMEOUT_SECONDS}s of awake time (${WALL_MIN} min wall clock)" >> "$LOG"
+
+  # A timeout is not the same as a failed scan. Through late September the Mac
+  # kept falling back asleep ~90s into each run, so the agent advanced in short
+  # dark-wake slices: it usually COMMITTED AND PUSHED within the first hour, then
+  # lingered finishing its summary until the awake-time cap killed it hours
+  # later. Every one of those runs fired "scan failed" — five false alarms in
+  # seven days, for runs whose results were already live. An alert that fires on
+  # success teaches the reader to dismiss it, so check the world (did HEAD
+  # move?) exactly as the exit-0 path below does.
+  if [ -n "$HEAD_BEFORE" ] && [ "$(git rev-parse HEAD 2>/dev/null)" != "$HEAD_BEFORE" ]; then
+    echo "Post-flight: commit landed before the timeout — $HEAD_BEFORE -> $(git rev-parse HEAD 2>/dev/null). Treating as a successful scan." >> "$LOG"
+    TIMED_OUT_AFTER_COMMIT=1
+    EXIT_CODE=0
+  fi
 fi
 
 # ---- Did the work actually get saved? ---------------------------------------
@@ -319,7 +431,7 @@ fi
 #
 # Fails OPEN in the sense that matters: if HEAD_BEFORE could not be read, the
 # check is skipped rather than guessed at.
-if [ $EXIT_CODE -eq 0 ] && [ -n "$HEAD_BEFORE" ]; then
+if [ $EXIT_CODE -eq 0 ] && [ -n "$HEAD_BEFORE" ] && [ "$TIMED_OUT_AFTER_COMMIT" -eq 0 ]; then
   HEAD_AFTER="$(git rev-parse HEAD 2>/dev/null)"
   if [ "$HEAD_AFTER" = "$HEAD_BEFORE" ]; then
     echo "ERROR: scan reported success but HEAD did not move — nothing was committed" >> "$LOG"
@@ -375,7 +487,7 @@ if [ $EXIT_CODE -ne 0 ]; then
   elif echo "$TAIL_TEXT" | grep -qi "Invalid authentication credentials"; then
     REASON="Invalid credentials — check claude login / ANTHROPIC_API_KEY"
   elif [ "$EXIT_CODE" -eq 124 ]; then
-    REASON="Timed out after ${TIMEOUT_SECONDS}s"
+    REASON="Timed out with nothing committed (${TIMEOUT_SECONDS}s awake, ${WALL_MIN:-?} min wall) — was the Mac asleep?"
   elif echo "$TAIL_TEXT" | grep -qi "'claude' CLI not found"; then
     REASON="claude CLI missing from PATH"
   else

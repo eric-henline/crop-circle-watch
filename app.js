@@ -733,59 +733,52 @@
     });
   }
 
-  // -- compact header once the hero scrolls past ---------------------------
-  // Toggling `body.compact` shrinks the sticky site header (less padding,
-  // smaller logo/h1, tagline hidden), which changes the header's height and
-  // therefore shifts every later element's position in the viewport —
-  // including #heroSentinel itself, a 1px marker placed right after the
-  // hero. An IntersectionObserver watching that sentinel with a zero
-  // rootMargin sits exactly on the boundary where the layout shift happens:
-  // compacting the header moves the page content (and the sentinel) up by
-  // the header's height delta, which can flip the sentinel back across the
-  // observer's threshold line, immediately un-compacting it — which
-  // un-shrinks the header and pushes the sentinel across the line again.
-  // That's an infinite toggle loop every frame (the scroll glitch/flicker).
-  //
-  // Fix: don't drive this off element intersection at all near the
-  // boundary — drive it off a plain scrollY reading with hysteresis: two
-  // distinct thresholds, ON well past the hero and OFF only once scrolled
-  // back much closer to the top, with a gap between them far wider than the
-  // header's compact/expanded height delta (a few tens of px). Since the
-  // gap can't be closed by the height change alone, the state can only flip
-  // in response to genuine user scrolling, never as feedback from its own
-  // last toggle. A scroll listener (rAF-throttled) is the reliable way to
-  // read scrollY on every frame; IntersectionObserver isn't needed here.
-  function setupHeroSentinel() {
-    var sentinel = document.getElementById('heroSentinel');
-    if (!sentinel) return;
+  // Compact-header-on-scroll moved to shared-chrome.js so every page gets it.
 
-    var ON_AT = 320;   // scrollY past which compact turns ON
-    var OFF_AT = 80;    // scrollY below which compact turns OFF
-    // Gap (ON_AT - OFF_AT = 240px) is far larger than the header's
-    // expanded/compact height delta, so toggling compact can never itself
-    // push scrollY's *effective* position across the opposite threshold.
-
-    var ticking = false;
-
-    function apply() {
-      ticking = false;
-      var y = window.scrollY || window.pageYOffset || 0;
-      var isCompact = document.body.classList.contains('compact');
-      if (!isCompact && y > ON_AT) {
-        document.body.classList.add('compact');
-      } else if (isCompact && y < OFF_AT) {
-        document.body.classList.remove('compact');
+  // -- "signal decode" on the hero title --------------------------------------
+  // The title resolves out of noise left to right, like a transmission locking
+  // on. Purely decorative: the real text is set first (so it is what screen
+  // readers, search and copy-paste see) and the scramble only paints over it
+  // with aria-hidden glyphs for ~0.9s. Skipped entirely for reduced motion.
+  // Only characters the display face (Syne, latin + latin-ext) actually has.
+  // Symbols like ◎ fall back to a system font at nearly twice the width, so
+  // the line jumped about while it decoded.
+  var DECODE_GLYPHS = 'oO0ø°•·+:*';
+  function decodeText(el) {
+    if (!el || !window.requestAnimationFrame) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var finalText = el.textContent;
+    if (!finalText) return;
+    var DURATION = 900;
+    var t0 = null;
+    el.setAttribute('aria-label', finalText);
+    el.classList.add('is-decoding');
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min(1, (now - t0) / DURATION);
+      var locked = Math.floor(p * finalText.length);
+      var out = finalText.slice(0, locked);
+      for (var i = locked; i < finalText.length; i++) {
+        var ch = finalText.charAt(i);
+        out += (ch === ' ') ? ' ' : DECODE_GLYPHS.charAt(Math.floor(Math.random() * DECODE_GLYPHS.length));
       }
+      if (done) return;
+      el.textContent = out;
+      if (p < 1) requestAnimationFrame(frame);
+      else finish();
     }
-
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(apply);
+    // rAF does not run in a background tab, so a page opened behind another
+    // would sit mid-scramble until focused. The timer guarantees it settles.
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      el.textContent = finalText;
+      el.classList.remove('is-decoding');
+      el.removeAttribute('aria-label');
     }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    apply(); // set correct initial state (e.g. on reload mid-page)
+    setTimeout(finish, DURATION + 300);
+    requestAnimationFrame(frame);
   }
 
   // -- hero: last confirmed formation banner --------------------------------
@@ -799,7 +792,18 @@
       return;
     }
     var latest = stories[0];
-    els.lfValue.textContent = latest.title + ' — ' + formatShort(latest.date);
+    // Title and date are separate pieces of type now: the date sat behind an
+    // em dash in the same 44px display line, which wrapped badly on phones.
+    els.lfValue.textContent = '';
+    var lfTitle = document.createElement('span');
+    lfTitle.className = 'lf-title';
+    lfTitle.textContent = latest.title;
+    var lfDate = document.createElement('span');
+    lfDate.className = 'lf-date';
+    lfDate.textContent = formatShort(latest.date);
+    els.lfValue.appendChild(lfTitle);
+    els.lfValue.appendChild(lfDate);
+    decodeText(lfTitle);
     els.lfDays.textContent = formatDaysAgo(daysAgo(latest.date));
 
     if (els.lfLocation) {
@@ -1078,6 +1082,9 @@
         holder.innerHTML = data.html;
         var blockquote = holder.querySelector('blockquote.bluesky-embed');
         if (!blockquote) throw new Error('oEmbed response missing blockquote');
+        // Bluesky's embed defaults to light mode; on this near-black page each
+        // post was a glaring white slab. embed.js reads this attribute.
+        blockquote.setAttribute('data-bluesky-embed-color-mode', 'dark');
         slot.classList.remove('social-skeleton');
         slot.classList.add('social-embed-wrap');
         slot.innerHTML = '';
@@ -1154,7 +1161,7 @@
       empty.className = 'social-empty';
       empty.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-rss"/></svg>' +
-        '<p><strong>Nothing to show yet.</strong> The daily scan checks again tomorrow — try a keyword search below in the meantime.</p>';
+        '<p><strong>Nothing to show yet.</strong> The daily scan checks again tomorrow. Try a keyword search below in the meantime.</p>';
       els.socialPosts.appendChild(empty);
       return;
     }
@@ -1396,6 +1403,26 @@
       return parseYMD(s.date).getFullYear() === seasonYear;
     }).length;
     els.statSeason.textContent = String(seasonCount);
+    // While every logged formation is from the current season the two stats
+    // read "22 logged / 22 this year": the same number twice. Until they
+    // diverge, the second slot shows how many counties the log spans instead.
+    if (seasonCount === stories.length && stories.length) {
+      var counties = {};
+      var allUK = true;
+      stories.forEach(function (s) {
+        var parts = String(s.location || '').split('·')[0].split(',').map(function (x) { return x.trim(); });
+        var ix = parts.indexOf('UK');
+        if (ix <= 0) allUK = false;
+        var county = ix > 0 ? parts[ix - 1] : parts[parts.length - 1];
+        if (county) counties[county] = true;
+      });
+      var nCounties = Object.keys(counties).length;
+      if (nCounties) {
+        els.statSeason.textContent = String(nCounties);
+        var dt = els.statSeason.parentNode && els.statSeason.parentNode.querySelector('dt');
+        if (dt) dt.textContent = allUK ? (nCounties === 1 ? 'County' : 'Counties') : 'Regions';
+      }
+    }
 
     var scanStamp = formatScanStamp(meta.lastScan);
     var scanStatus = meta.lastScanStatus || 'ok';
@@ -1562,7 +1589,6 @@
   renderDiscussionForums();
   wireKeywordForm();
   wireControls();
-  setupHeroSentinel();
   render();
   resolveMergedHash();
 })();

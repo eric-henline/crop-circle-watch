@@ -118,10 +118,55 @@
   // app.js only painted it as a side effect of renderStats(), which that page
   // has no markup for. Page scripts may still refine it afterwards (index.html
   // appends a staleness note to the footer copy).
+  // -- compact header on scroll ----------------------------------------------
+  // Lives here, not in app.js, so every page shrinks its header the same way.
+  // It used to run only where app.js loaded (Dashboard, Timeline), so Research,
+  // Resources and About kept the full-height bar while scrolling.
+  //
+  // Driven off scrollY with hysteresis, never an IntersectionObserver near the
+  // boundary: compacting changes the header height, which shifts the content,
+  // which can flip an observer straight back. A 240px gap between ON and OFF is
+  // far wider than that height change, so the state only flips on real scrolls.
+  var COMPACT_ON_AT = 320;
+  var COMPACT_OFF_AT = 80;
+
+  // Publishes the header's live height as --header-h, so anything else that
+  // sticks (Research tabs, Timeline rail) can sit just under it instead of
+  // behind it. The height changes with compact mode and with wrapping, so a
+  // fixed number in CSS is wrong at most widths.
+  function trackHeaderHeight(header) {
+    function set() {
+      document.documentElement.style.setProperty(
+        '--header-h', Math.round(header.getBoundingClientRect().height) + 'px');
+    }
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(header);
+    else window.addEventListener('resize', set);
+  }
+
+  function setupCompactHeader() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    trackHeaderHeight(header);
+    // Called straight from the scroll event, not via a requestAnimationFrame
+    // throttle: it is one scrollY read and one class check, and a rAF-gated
+    // flag sticks "busy" forever if a frame is ever withheld (a background
+    // tab, a hidden webview), after which the header never compacts again.
+    function apply() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      var on = document.body.classList.contains('compact');
+      if (!on && y > COMPACT_ON_AT) document.body.classList.add('compact');
+      else if (on && y < COMPACT_OFF_AT) document.body.classList.remove('compact');
+    }
+    window.addEventListener('scroll', apply, { passive: true });
+    apply();
+  }
+
   function start() {
     var meta = window.DASHBOARD_META || {};
     if (meta.lastScan) paintScanStamp(meta.lastScan);
     resumeBrandSpin();
+    setupCompactHeader();
   }
 
   if (document.readyState === 'loading') {

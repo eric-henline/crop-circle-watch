@@ -613,6 +613,19 @@ body.compact .brand-text h1,
 .lf-value{
   font-family:var(--font-display); font-size:clamp(30px,4.4vw,44px);
   font-weight:600; color:var(--text-0);
+  display:flex; flex-direction:column; gap:4px;
+  line-height:1.15;
+}
+.lf-date{
+  font-family:var(--font-mono); font-size:15px; font-weight:400;
+  letter-spacing:0.14em; text-transform:uppercase; color:var(--accent);
+}
+/* While the title is resolving out of noise it glows in the carrier colour,
+   then settles to normal text. See decodeText() in app.js. */
+.lf-title{ transition:color .5s ease, text-shadow .5s ease; }
+.lf-title.is-decoding{
+  color:var(--accent);
+  text-shadow:0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 .lf-location{
   display:flex; align-items:center; gap:7px;
@@ -802,7 +815,7 @@ body.compact .brand-text h1,
 }
 .video-thumb{
   position:relative; width:100%; height:150px;
-  border:1px solid var(--border); border-radius:5px;
+  border:1px solid var(--border); border-radius:var(--radius);
   padding:0; cursor:pointer; overflow:hidden; background:var(--panel-soft);
 }
 .video-thumb img{
@@ -810,9 +823,18 @@ body.compact .brand-text h1,
   filter:saturate(0.8) brightness(0.75); transition:filter .15s;
 }
 .video-thumb:hover img{ filter:saturate(1) brightness(0.92); }
+/* Carrier-colour glow on the things you can open: footage, resource cards.
+   Same token everywhere, so a theme swap re-colours it. */
+.video-thumb, .res-card{ transition:border-color .18s ease, box-shadow .25s ease, transform .18s ease; }
+.video-thumb:hover, .video-thumb:focus-visible,
+.res-card:hover, .res-card:focus-within{
+  border-color:var(--accent-dim);
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+             0 0 24px color-mix(in srgb, var(--accent) 18%, transparent);
+}
 .video-thumb-overlay{
   position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  background:rgba(7,11,18,0.18);
+  background:color-mix(in srgb, var(--bg-0) 18%, transparent);
 }
 .video-thumb-overlay svg{ width:32px; height:32px; color:var(--text-0); opacity:0.85; }
 .video-thumb-label{
@@ -847,7 +869,7 @@ body.compact .brand-text h1,
 .social-card-head{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
 .social-platform{
   font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.06em;
-  color:var(--accent-dim); border:1px solid var(--border); border-radius:3px;
+  color:var(--accent-dim); border:1px solid var(--border); border-radius:var(--radius-sm);
   padding:1px 5px; flex-shrink:0; text-transform:uppercase;
 }
 .social-live-tag, .social-curated-tag{
@@ -1053,7 +1075,7 @@ body.compact .brand-text h1,
   background:var(--panel);
   border:1px solid var(--border);
   color:var(--text-1);
-  border-radius:var(--radius);
+  border-radius:var(--radius-pill);
   padding:9px 14px;
   cursor:pointer;
   white-space:nowrap;
@@ -1077,8 +1099,10 @@ body.compact .brand-text h1,
 
 .timeline-rail{
   position:sticky;
-  top:calc(var(--s-4) + 70px);
-  max-height:calc(100vh - 2 * var(--s-4) - 70px);
+  /* --header-h is the sticky header's live height, set by shared-chrome.js;
+     70px is the fallback if that script has not run. */
+  top:calc(var(--header-h, 70px) + var(--s-4));
+  max-height:calc(100vh - 2 * var(--s-4) - var(--header-h, 70px));
   overflow-y:auto;
   padding-right:var(--s-2);
   border-right:1px solid var(--border);
@@ -1123,7 +1147,7 @@ body.compact .brand-text h1,
   justify-content:space-between;
   gap:8px;
   padding:4px 8px;
-  border-radius:4px;
+  border-radius:var(--radius-sm);
   cursor:pointer;
   font-family:var(--font-mono);
   font-size:12.5px;
@@ -1229,7 +1253,7 @@ body.compact .brand-text h1,
 .media-thumb-btn .play-overlay{
   position:absolute; inset:0;
   display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(180deg, rgba(7,11,18,0.05), rgba(7,11,18,0.35));
+  background:linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 5%, transparent), color-mix(in srgb, var(--bg-0) 35%, transparent));
 }
 .media-thumb-btn .play-overlay svg{
   width:46px; height:46px;
@@ -1255,7 +1279,7 @@ body.compact .brand-text h1,
   letter-spacing:0.06em;
   color:var(--text-2);
   border:1px solid var(--border);
-  border-radius:4px;
+  border-radius:var(--radius-sm);
   padding:2px 7px;
 }
 
@@ -1270,7 +1294,7 @@ body.compact .brand-text h1,
 }
 .auth-badge.auth-hoax{ color:var(--signal); background:color-mix(in srgb, var(--signal) 8%, transparent); }
 .auth-badge.auth-anomaly{ color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, transparent); }
-.auth-badge.auth-contested{ color:var(--text-1); background:rgba(169,186,200,0.06); }
+.auth-badge.auth-contested{ color:var(--text-1); background:color-mix(in srgb, var(--text-1) 6%, transparent); }
 
 /* Provenance / "read more" links — the trail back into the research sources. */
 /* Expandable detail panel — the extra reports behind a merged formation's "+".
@@ -1303,9 +1327,9 @@ body.compact .brand-text h1,
   position:absolute; top:10px; right:10px;
   width:26px; height:26px;
   display:flex; align-items:center; justify-content:center;
-  border-radius:8px;
+  border-radius:var(--radius);
   border:1px solid transparent;
-  background:rgba(7,11,18,0.55);
+  background:color-mix(in srgb, var(--bg-0) 55%, transparent);
   color:var(--text-2);
   cursor:pointer;
   transition:background .15s ease, border-color .15s ease, color .15s ease;
@@ -1313,7 +1337,7 @@ body.compact .brand-text h1,
 }
 .card-expand:hover,
 .card-expand:focus-visible{
-  background:rgba(7,11,18,0.85);
+  background:color-mix(in srgb, var(--bg-0) 85%, transparent);
   border-color:var(--accent-dim);
   color:var(--accent);
 }
@@ -1424,31 +1448,20 @@ body.compact .brand-text h1,
 /* No max-width: fills the page, matching the Research page's intro block.
    Used to be capped at 70ch, leaving the right half of the page empty. */
 .res-intro{ margin-bottom:var(--s-6); }
-.res-eyebrow{
-  margin:0 0 var(--s-2);
-  font-family:var(--font-mono);
-  font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
-  color:var(--accent-dim);
-}
-.res-title{
-  font-family:var(--font-display);
-  font-size:clamp(26px, 3.4vw, 36px);
-  font-weight:700; letter-spacing:0.01em;
-  margin:0 0 var(--s-3); color:var(--text-0);
-}
 .res-lede{
   margin:0; font-family:var(--font-body);
-  font-size:16px; line-height:1.7; color:var(--text-1);
+  font-size:17px; line-height:1.7; color:var(--text-1);
 }
 .res-lede + .res-lede{ margin-top:var(--s-3); }
 
 .res-section{ margin-top:var(--s-6); }
 .res-section-head{ margin-bottom:var(--s-4); }
 .res-section-head h3{
-  margin:0 0 6px;
-  font-family:var(--font-mono);
-  font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
-  color:var(--accent);
+  margin:0 0 8px;
+  font-family:var(--font-display);
+  font-size:clamp(20px, 2.2vw, 24px); font-weight:700;
+  letter-spacing:var(--display-tracking);
+  color:var(--text-0);
   display:flex; align-items:center; gap:var(--s-3);
 }
 /* Hairline that runs from the heading to the right edge — the same device the
@@ -1473,9 +1486,9 @@ body.compact .brand-text h1,
   display:flex; flex-direction:column;
   padding:var(--s-4);
   border:1px solid var(--border);
-  border-radius:14px;
-  background:linear-gradient(180deg, rgba(14,22,36,0.72), rgba(9,14,24,0.72));
-  transition:border-color .18s ease, transform .18s ease;
+  border-radius:var(--radius);
+  background:linear-gradient(180deg, color-mix(in srgb, var(--panel) 72%, transparent), color-mix(in srgb, var(--bg-1) 72%, transparent));
+  transition:border-color .18s ease, box-shadow .25s ease, transform .18s ease;
 }
 .res-card:hover{ border-color:var(--accent-dim); transform:translateY(-2px); }
 
@@ -1518,7 +1531,7 @@ body.compact .brand-text h1,
 }
 .res-offers li{
   font-family:var(--font-mono); font-size:10.5px;
-  padding:3px 8px; border-radius:6px;
+  padding:3px 8px; border-radius:var(--radius);
   background:color-mix(in srgb, var(--accent) 6%, transparent);
   border:1px solid color-mix(in srgb, var(--accent) 10%, transparent);
   color:var(--text-2);
@@ -1540,7 +1553,7 @@ body.compact .brand-text h1,
   margin-top:auto; align-self:flex-start;
   font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.06em;
   color:var(--accent);
-  padding:7px 14px; border-radius:8px;
+  padding:7px 14px; border-radius:var(--radius-pill);
   border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 .res-link::after{ content:" ↗"; opacity:0.7; }
@@ -1570,35 +1583,26 @@ body.compact .brand-text h1,
 /* About page                                                             */
 /* ---------------------------------------------------------------------- */
 
-.about-body{ max-width:720px; margin:0 auto; padding:var(--s-6) var(--s-4) var(--s-7); }
-
-/* Centered brand header for the article: a large static ring-logo (with a
-   soft accent glow) above the title. Static — no spin — so it reads as a
-   crest, not the busy header mark. */
-.about-header{
-  display:flex; flex-direction:column; align-items:center; text-align:center;
-  margin-bottom:var(--s-6);
-}
-.about-logo{
-  width:clamp(96px, 16vw, 132px);
-  height:clamp(96px, 16vw, 132px);
-  color:var(--accent);
-  filter:drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 28%, transparent));
-  margin-bottom:var(--s-4);
-}
+.about-body{ max-width:var(--max-width); margin:0 auto; padding:var(--s-6) var(--s-4) var(--s-7); }
+/* The page container matches every other page, so the text starts on the
+   same left edge as Research and Resources; only the reading column is
+   narrowed. It used to be a centred 720px box, 230px in from everything else. */
+.about-article{ max-width:720px; }
+.about-header{ margin-bottom:var(--s-5); }
 .about-article h1{
   font-family:var(--font-display); font-size:clamp(26px,4vw,36px);
   font-weight:700; margin:0;
 }
 .about-article h2{
-  font-family:var(--font-display); font-size:18px; font-weight:600;
-  margin:var(--s-6) 0 var(--s-2); color:var(--accent);
+  /* Same as the Resources section heads. */
+  font-family:var(--font-display); font-size:clamp(20px, 2.2vw, 24px); font-weight:700;
+  letter-spacing:var(--display-tracking);
+  margin:var(--s-6) 0 var(--s-2); color:var(--text-0);
 }
 .about-article p{
-  font-family:var(--font-body); font-size:16.5px; line-height:1.75;
+  font-family:var(--font-body); font-size:17px; line-height:1.7;
   color:var(--text-1); margin:0 0 var(--s-3);
 }
-.about-article p:first-of-type{ color:var(--text-0); }
 .about-meta{
   margin-top:var(--s-6); font-family:var(--font-mono) !important;
   font-size:12px !important; color:var(--text-2) !important; line-height:1.6 !important;
@@ -1817,6 +1821,34 @@ template{ display:none; }
   .brand-text .cereology-note .cer-def{ flex-basis:100%; }
 }
 
+/* Phone header. The bar is sticky, and stacked as on desktop it stood 318px
+   tall at 375px wide (241px even compacted): 39% of the screen spent on
+   chrome on every page. Here the nav keeps to one row (scrolling sideways
+   if a font ever makes it wider), and once compact only the brand line and
+   the nav stay. The stamp and search are still at the top of every page. */
+@media (max-width:600px){
+  .site-header-inner{ padding-top:var(--s-3); padding-bottom:var(--s-3); gap:var(--s-2); }
+  .brand-mark{ width:44px; height:44px; }
+  .header-end, .header-controls{ min-width:0; }
+  /* nowrap matters: a wrapping column sizes its line to the widest child's
+     max-content, so "stretch" stretched the nav past the viewport. */
+  .header-controls{ flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:var(--s-2); }
+  .site-nav{
+    flex-wrap:nowrap; gap:10px; min-width:0; justify-content:space-between;
+    overflow-x:auto; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .site-nav::-webkit-scrollbar{ display:none; }
+  /* Sized so all five links fit 343px (375 minus gutters); the sideways
+     scroll above is only the fallback, since a hidden "About" reads as gone. */
+  .nav-link{ font-size:11.5px; letter-spacing:0.03em; white-space:nowrap; }
+  .header-search .search-box{ flex:1 1 auto; }
+  body.compact .header-scan,
+  body.compact .header-search{ display:none; }
+  body.compact .site-header-inner{ gap:4px; }
+  body.compact .brand-mark{ width:28px; height:28px; }
+}
+
 
 /* ---------------------------------------------------------------------- */
 /* Timeline page head                                                     */
@@ -1830,9 +1862,20 @@ template{ display:none; }
 .tl-head{
   max-width:var(--max-width);
   margin:0 auto;
-  padding:var(--s-4) var(--s-4) 0;
+  /* 48px (--s-6) below the header in total, like every other page, so the
+     title lands at the same height when you switch tabs. .timeline-section
+     already contributes --s-2 of it. */
+  padding:calc(var(--s-6) - var(--s-2)) var(--s-4) 0;
 }
-.tl-eyebrow{
+
+/* ---------------------------------------------------------------------- */
+/* Page heads: one look on every page                                     */
+/* Timeline, Research, Resources and About each grew their own eyebrow and */
+/* title rules, so the same element was 10px dim on one page and 11px      */
+/* bright on the next, and titles ran 36px to 52px. They share these now.  */
+/* ---------------------------------------------------------------------- */
+/* .about-article .about-eyebrow: needs the extra class to beat .about-article p. */
+.tl-eyebrow, .res-eyebrow, .research-eyebrow, .about-article .about-eyebrow{
   margin:0 0 var(--s-2);
   font-family:var(--font-mono);
   font-size:11px;
@@ -1840,12 +1883,61 @@ template{ display:none; }
   text-transform:uppercase;
   color:var(--accent);
 }
-.tl-title{
-  margin:0;
+.tl-title, .res-title, .research-title, .about-article h1{
+  margin:0 0 var(--s-3);
   font-family:var(--font-display);
   font-weight:800;
-  font-size:clamp(26px, 3.4vw, 38px);
-  line-height:1.1;
+  font-size:clamp(30px, 4.2vw, 46px);
+  line-height:1.08;
   letter-spacing:var(--display-tracking);
   color:var(--text-0);
 }
+.tl-title{ margin-bottom:0; }
+
+/* ---------------------------------------------------------------------- */
+/* Shared control styles                                                   */
+/* The same kind of element had drifted page by page: badges ran 9.5-10.5px */
+/* with three different trackings and mixed case; outline buttons were a    */
+/* mix of pills and 8px boxes at 11.5-12.5px. One look for each family.     */
+/* (research.css carries the same values for .r-play and .r-table-toggle.)  */
+/* ---------------------------------------------------------------------- */
+.social-live-tag, .social-curated-tag, .social-platform,
+.news-kind, .res-kind, .auth-badge, .tag{
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  line-height:1.5;
+}
+.search-launch, .res-link, .scroll-cue, .jump-btn{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.04em;
+  border-radius:var(--radius-pill);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Keyboard focus                                                          */
+/* Both search inputs set outline:none for the mouse, with nothing in its  */
+/* place, so a keyboard user could not see where they were typing. One     */
+/* carrier-colour ring for every focusable thing, keyboard only.           */
+/* ---------------------------------------------------------------------- */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.search-box:focus-within,
+.keyword-form input:focus{
+  border-color:var(--accent-dim);
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.search-box input:focus-visible{ outline:none; } /* the box carries the ring */
+
+.skip-link{
+  position:absolute; left:var(--s-3); top:-60px; z-index:100;
+  padding:8px 14px; border-radius:var(--radius-pill);
+  background:var(--accent); color:var(--bg-0);
+  font-family:var(--font-mono); font-size:12px; letter-spacing:0.04em;
+  transition:top .15s ease;
+}
+.skip-link:focus{ top:var(--s-2); text-decoration:none; }

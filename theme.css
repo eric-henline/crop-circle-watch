@@ -158,7 +158,9 @@
      5. SPACING & SHAPE
      ======================================================================= */
   --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:64px;
-  --radius:6px;
+  --radius:6px;      /* panels, cards, thumbnails, inputs */
+  --radius-sm:4px;   /* small square tags */
+  --radius-pill:999px; /* badges and outline buttons */
   --max-width:1180px;
 }
 

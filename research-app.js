@@ -1532,13 +1532,13 @@
       var n = map.render(filterFor());
       readout.textContent = mode === 'all' ? '—' : String(year);
       caption.textContent = mode === 'all'
-        ? 'Showing the whole archive at once — every geolocated formation in ' +
+        ? 'Showing the whole archive at once: every geolocated formation in ' +
           'Wiltshire and the country around it, regardless of date.'
         : mode === 'upto'
           ? 'The archive as it stood at the end of ' + year + ': ' + fmt(n) +
             ' formation' + (n === 1 ? '' : 's') + ' recorded up to that point.'
           : 'Formations recorded in ' + year + ' alone' +
-            (n === 0 ? ' — none in this frame.' : ': ' + fmt(n) + '.');
+            (n === 0 ? ', none in this frame.' : ': ' + fmt(n) + '.');
     }
 
     function setMode(m) {
@@ -1943,7 +1943,7 @@
     var svg = el('svg', {
       'class': 'r-chart', viewBox: '0 0 ' + W + ' ' + Hgt,
       role: 'img',
-      'aria-label': (opts.ariaLabel || 'Unit chart') + ' — one square per record, ' +
+      'aria-label': (opts.ariaLabel || 'Unit chart') + ': one square per record, ' +
         fmt(total) + ' in total'
     });
 
@@ -2236,7 +2236,7 @@
           'The phenomenon is reported on five continents, but the map makes the ' +
           'real shape of the record obvious: almost everything worth looking at ' +
           'is inside the amber box, and the box is smaller than the dot marking ' +
-          'it. Outside southern England the archive thins to a scatter — a few ' +
+          'it. Outside southern England the archive thins to a scatter: a few ' +
           'dozen formations spread across the Netherlands, Germany, Italy, ' +
           'Canada and Australia, most of them isolated single events rather than ' +
           'the repeat seasons that define the English record. The engine ' +
@@ -2355,8 +2355,8 @@
           format: function (v) { return fmt(v) + (v === 1 ? ' formation' : ' formations'); }
         }),
         reading: 'Only ' + pct(s.namedSitePct) + ' of records name the monument they ' +
-          'sit beside, so this is a ranking within a small, self-selected slice — ' +
-          'the records that name a site are disproportionately the famous ones. ' +
+          'sit beside, so this is a ranking within a small, self-selected slice. ' +
+          'The records that name a site are disproportionately the famous ones. ' +
           'Read it as "which sites researchers write down", not as a league table ' +
           'of monument attraction. The Avebury complex (Silbury Hill, Avebury ' +
           'itself, the West Kennett barrow, the Hackpen horse) accounts for most ' +
@@ -2558,8 +2558,8 @@
         unit: 'formations'
       }),
       reading: 'Simple circles outnumber every other form several times over. ' +
-        'The named categories below them — pictograms, fractal spirals, ' +
-        'triangular constructions — are where the archive\'s more structurally ' +
+        'The named categories below them (pictograms, fractal spirals, ' +
+        'triangular constructions) are where the archive\'s more structurally ' +
         'interesting cases sit.',
       table: tableView(['Geometric type', 'Formations'],
         g.types.map(function (d) { return [d.label, d.value]; }))
@@ -2633,12 +2633,12 @@
               unit: 'formations',
               fill: 'var(--seq-3)'
             }),
-        reading: 'Every formation that reports a size, plotted as its own dot — ' +
-          'bands would tell you how many fall between 100 and 200 m, but the ' +
+        reading: 'Every formation that reports a size, plotted as its own dot. ' +
+          'Bands would tell you how many fall between 100 and 200 m, but the ' +
           'question a reader actually has is what the spread looks like, and only ' +
           'this shows it. A crop formation is a large object: the median is ' +
           fmt(sc.medianDiameterM, 0) + ' metres across and the largest on record ' +
-          'runs to ' + fmt(sc.maxDiameterM, 0) + ' m — roughly five football pitches ' +
+          'runs to ' + fmt(sc.maxDiameterM, 0) + ' m, roughly five football pitches ' +
           'end to end. The shape is a dense bank under 150 m with a long thin ' +
           'tail to the right, and the two rules make the consequence visible: the ' +
           'mean (' + fmt(sc.meanDiameterM, 1) + ' m) sits well above the median ' +
@@ -2675,7 +2675,7 @@
           valueFormat: function (v) { return fmt(v, 0) + ' m'; }
         }),
         reading: 'Mean diameter within each complexity band. Size and complexity do ' +
-          'rise together across the low end, which is close to a tautology — you ' +
+          'rise together across the low end, which is close to a tautology: you ' +
           'cannot fit a fifty-element fractal into a twelve-metre circle. The ' +
           'more interesting part is the top: the most elaborate formations are ' +
           'not the largest ones. Whatever the elaborate designs cost to produce, ' +
@@ -2698,7 +2698,7 @@
           };
         }), { colorByIndex: true, format: function (v) { return fmt(v, 0) + ' m'; } }),
         reading: 'The eight biggest by stated diameter. These are the formations ' +
-          'that carry the argument in both directions — big enough that the ' +
+          'that carry the argument in both directions: big enough that the ' +
           'overnight-construction claim gets genuinely demanding, and famous ' +
           'enough that they are also the ones most likely to have had their ' +
           'dimensions inflated in the retelling. Every figure here is as-reported; ' +
@@ -2738,7 +2738,7 @@
         return { label: d.label, value: d.value, color: COLORS[i] };
       }), { ariaLabel: 'Every formation as one square, coloured by authenticity verdict' }),
       legend: legend(a.counts.map(function (d, i) {
-        return { label: d.label + ' — ' + fmt(d.value), color: COLORS[i] };
+        return { label: d.label + ': ' + fmt(d.value), color: COLORS[i] };
       })),
       reading: 'One square per formation, so the picture is a count rather than a ' +
         'proportion, which matters here, because the proportion is the ' +
@@ -2747,9 +2747,9 @@
         'found. The honest headline is the grey field: ' + fmt(a.counts[3].value) + ' records ' +
         'are still unassessed, so every ratio drawn from this chart is a ratio ' +
         'over the ' + fmt(a.assessed) + ' that have been looked at. Within that ' +
-        'assessed set, ' + fmt(a.humanMade) + ' are confirmed human-made — a ' +
+        'assessed set, ' + fmt(a.humanMade) + ' are confirmed human-made (a ' +
         'hoaxer confession, a documented competition, or an admitted marketing ' +
-        'stunt — against ' + fmt(a.unexplained) + ' with physical anomaly evidence ' +
+        'stunt), against ' + fmt(a.unexplained) + ' with physical anomaly evidence ' +
         'and no claimant, and ' + fmt(a.contested) + ' where credible people ' +
         'disagree. Note which way the selection bias runs: a formation gets ' +
         'assessed because something about it drew attention, so the assessed set ' +
@@ -2839,7 +2839,7 @@
       chart: confidenceBars(hy.current, hy.scaleMax),
       reading: 'These are the analytics engine\'s confidence ratings for each ' +
         'candidate explanation, scored from the evidence currently in the ' +
-        'archive. The leading position — ' + (leading.name || '—') + ' — is not a ' +
+        'archive. The leading position, ' + (leading.name || 'none') + ', is not a ' +
         'claim that the question is settled; it reflects that a record containing ' +
         'both documented human-made formations and unexplained cases is better ' +
         'described by a mixed model than by any single cause. Confidence here ' +
@@ -2905,7 +2905,7 @@
         })),
         reading: 'Each line tracks one hypothesis across the weekly analysis runs. ' +
           'The large step change corresponds to the dataset roughly quadrupling ' +
-          'in size — when the archive grew from the seed set to the full research ' +
+          'in size. When the archive grew from the seed set to the full research ' +
           'record, several ratings moved at once. Stability since then reflects a ' +
           'settled dataset, not a settled question.',
         table: tableView(['Week'].concat(hy.current.map(function (x) { return x.id; })),
