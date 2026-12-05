@@ -15,7 +15,7 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-05T07:45:46Z",
+  "fetchedAt": "2026-12-05T15:10:42Z",
   "source": "bluesky",
   "posts": [
     {
@@ -25,7 +25,7 @@ window.SOCIAL_FEED = {
       "handle": "@jsfrankel123.bsky.social",
       "text": "\"A great holiday read!\"\n\nCarl, a lonely teen stargazer.\nGrace, the new girl in town.\nRachel, Nevada, UFO central.\nShapeshifters, crop circles, and the mystery of Area 51.\n\nFor Carl, the truth is out there.\nSort of.\n\n#yafantasy #humor #romance #area51 #booklovers\n\nwww.amazon.co…",
       "postedAt": "2026-12-04T21:11:00.452000Z",
-      "likes": 5
+      "likes": 8
     },
     {
       "platform": "bluesky",
