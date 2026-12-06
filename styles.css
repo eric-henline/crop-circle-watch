@@ -1417,6 +1417,15 @@ body.compact .brand-text h1,
 .card-date svg{ width:12px; height:12px; }
 .card-source{ display:flex; align-items:center; gap:5px; font-family:var(--font-mono); color:var(--accent); }
 .card-source svg{ width:12px; height:12px; }
+.card-actions{ display:flex; align-items:center; gap:var(--s-3); margin-left:auto; }
+/* Items wrap whole rather than breaking mid-label ("Jul 21, / 2026") on phones. */
+.card-footer{ flex-wrap:wrap; row-gap:var(--s-2); column-gap:var(--s-3); }
+.card-date, .card-source, .card-share{ white-space:nowrap; }
+.card-share{
+  font:inherit; font-family:var(--font-mono); font-size:12px;
+  color:var(--text-2); background:none; border:0; padding:0; cursor:pointer;
+}
+.card-share:hover{ color:var(--accent); }
 
 /* ---------------------------------------------------------------------- */
 /* Empty state                                                            */

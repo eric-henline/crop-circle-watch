@@ -510,6 +510,15 @@
       srcLink.remove();
     }
 
+    // Share: every card already has a working deep link (#card-<id>, see
+    // resolveMergedHash), but nothing on the page handed it to a reader, so the
+    // only way to send someone one formation was to send the whole feed.
+    var actions = document.createElement('span');
+    actions.className = 'card-actions';
+    if (srcLink.parentNode) actions.appendChild(srcLink);
+    actions.appendChild(buildShareButton(story));
+    node.querySelector('.card-footer').appendChild(actions);
+
     // Extra sources (a merged formation's other reports, plus any social posts)
     // live in a collapsed panel behind the "+" rather than always-on inline
     // links — see buildDetailPanel.
@@ -522,6 +531,37 @@
     }
 
     return node;
+  }
+
+  // Native share sheet where the browser has one (phones), otherwise copy the
+  // link. The label confirms in place for two seconds; aria-live announces it.
+  function buildShareButton(story) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'card-share';
+    btn.textContent = 'Share';
+    btn.setAttribute('aria-label', 'Share a link to ' + story.title);
+    btn.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', function () {
+      var url = window.location.origin + window.location.pathname + '#card-' + encodeURIComponent(story.id);
+      function confirm(text) {
+        btn.textContent = text;
+        clearTimeout(btn._reset);
+        btn._reset = setTimeout(function () { btn.textContent = 'Share'; }, 2000);
+      }
+      if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: story.title + ' | Crop Circle Watch', url: url })
+          .catch(function () { /* dismissed: nothing to report */ });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          function () { confirm('Link copied'); },
+          function () { window.location.hash = 'card-' + story.id; confirm('Link in address bar'); });
+      } else {
+        window.location.hash = 'card-' + story.id;
+        confirm('Link in address bar');
+      }
+    });
+    return btn;
   }
 
   function withClass(el, cls) { el.className = cls; return el; }
@@ -804,7 +844,14 @@
     els.lfValue.appendChild(lfTitle);
     els.lfValue.appendChild(lfDate);
     decodeText(lfTitle);
-    els.lfDays.textContent = formatDaysAgo(daysAgo(latest.date));
+    var lfAge = daysAgo(latest.date);
+    var month = new Date().getMonth(); // 0 = Jan
+    // UK formations appear April to August. Through the winter a bare
+    // "138 days ago" reads as a dead site; say why it is quiet instead.
+    var offSeason = lfAge > 30 && (month >= 9 || month <= 2);
+    els.lfDays.textContent = formatDaysAgo(lfAge) + (offSeason ? ' · off-season' : '');
+    if (offSeason) els.lfDays.title = 'Most formations appear between April and August';
+    else els.lfDays.removeAttribute('title');
 
     if (els.lfLocation) {
       var locSpan = els.lfLocation.querySelector('span');
@@ -1387,10 +1434,42 @@
     if (!m) return;
     var requested = decodeURIComponent(m[1]);
     var target = resolveStoryId(requested);
-    if (target === requested) return;
-    window.history.replaceState(
-      null, '', window.location.pathname + window.location.search + '#card-' + target);
+    // A shared link to an archive formation lands on the default "This season"
+    // view, which has no such card. Switch to "All history" first, through the
+    // toggle's own button so its state and the rail stay in step.
+    if (els.scopeToggle && state.scope !== 'all' && !document.getElementById('card-' + target) &&
+        allStories.some(function (st) { return st.id === target; })) {
+      var allBtn = els.scopeToggle.querySelector('.scope-btn[data-scope="all"]');
+      if (allBtn) allBtn.click();
+    }
+    if (target !== requested) {
+      window.history.replaceState(
+        null, '', window.location.pathname + window.location.search + '#card-' + target);
+    }
+    // Always jump, not only for merged ids: the cards are built by script, so
+    // the browser's own fragment jump ran before this card existed and the page
+    // opened at the top. Every shared formation link did that.
     jumpToStory(target);
+    // Media above the card finish loading after the smooth scroll was aimed
+    // and push the card out of view. Re-centre (instantly) once things settle,
+    // only if it has actually drifted, so a reader who already scrolled on is
+    // left alone.
+    var settled = false;
+    function recentre() {
+      if (settled) return;
+      var card = document.getElementById('card-' + target);
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) {
+        card.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+    }
+    setTimeout(recentre, 1200);
+    window.addEventListener('load', function () { setTimeout(recentre, 50); }, { once: true });
+    // Stop correcting once the reader takes over.
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { settled = true; }, { once: true, passive: true });
+    });
   }
 
   // -- hero stats + footer ------------------------------------------------------------
