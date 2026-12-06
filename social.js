@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-05T15:10:42Z",
+  "fetchedAt": "2026-12-06T14:58:02Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/wyllw0rt.bsky.social/post/3n3y532hpfc2k",
+      "author": "(Comms Open) Wyllwort 🔞",
+      "handle": "@wyllw0rt.bsky.social",
+      "text": "I can't think of wallabys without thinking of the one that got brain fucked by the opium plants he ate and made crop circles to blame the aliens.",
+      "postedAt": "2026-12-06T05:55:35.533000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/jsfrankel123.bsky.social/post/3n3upc3zmoc2w",
@@ -25,7 +34,7 @@ window.SOCIAL_FEED = {
       "handle": "@jsfrankel123.bsky.social",
       "text": "\"A great holiday read!\"\n\nCarl, a lonely teen stargazer.\nGrace, the new girl in town.\nRachel, Nevada, UFO central.\nShapeshifters, crop circles, and the mystery of Area 51.\n\nFor Carl, the truth is out there.\nSort of.\n\n#yafantasy #humor #romance #area51 #booklovers\n\nwww.amazon.co…",
       "postedAt": "2026-12-04T21:11:00.452000Z",
-      "likes": 8
+      "likes": 10
     },
     {
       "platform": "bluesky",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "explains every crop circle in wiltshire tbh. klaatu parked up in a field at 3am going \"i'll just do a little pattern while the munchies pass\" and dave's sat in the saucer fuming 👽😂",
       "postedAt": "2026-11-27T12:50:50.146000Z",
       "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/ianmalcolm.bsky.social/post/3n36xdelig22v",
-      "author": "Ian Malcolm",
-      "handle": "@ianmalcolm.bsky.social",
-      "text": "Sigh... The crop circle season seems so long ago now...",
-      "postedAt": "2026-11-26T05:36:18.673000Z",
-      "likes": 2
     }
   ]
 };
