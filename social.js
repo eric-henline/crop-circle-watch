@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-06T14:58:02Z",
+  "fetchedAt": "2026-12-07T15:01:12Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/numberfree.bsky.social/post/3n43dchfkic2w",
+      "author": "Number_Free",
+      "handle": "@numberfree.bsky.social",
+      "text": "#Science \n\nCrop Circles! \n\nWhy do so many so-called scientists ignore these phenomena? \n\nSome patterns persist for years, after the crop has been harvested, the field ploughed and then resown with a different crop.\n\nBest guess: microwaves.\n\nAny answers, please?",
+      "postedAt": "2026-12-07T12:25:05.644000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/wyllw0rt.bsky.social/post/3n3y532hpfc2k",
@@ -34,7 +43,7 @@ window.SOCIAL_FEED = {
       "handle": "@jsfrankel123.bsky.social",
       "text": "\"A great holiday read!\"\n\nCarl, a lonely teen stargazer.\nGrace, the new girl in town.\nRachel, Nevada, UFO central.\nShapeshifters, crop circles, and the mystery of Area 51.\n\nFor Carl, the truth is out there.\nSort of.\n\n#yafantasy #humor #romance #area51 #booklovers\n\nwww.amazon.co…",
       "postedAt": "2026-12-04T21:11:00.452000Z",
-      "likes": 10
+      "likes": 12
     },
     {
       "platform": "bluesky",
@@ -79,15 +88,6 @@ window.SOCIAL_FEED = {
       "handle": "@kr8vn8v.bsky.social",
       "text": "Support small businesses this season — art you can wear, made with intention. 🌾✨\n\nhttps://creativenativethreads.com/product/crop-circle-70421-sunset-fusion-unisex-t-shirt/\n\n#CropCircles #WornWorldwide",
       "postedAt": "2026-11-30T03:32:40.345000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/loudboxshop.bsky.social/post/3n3ca3bqhbc2z",
-      "author": "LoudBox",
-      "handle": "@loudboxshop.bsky.social",
-      "text": "explains every crop circle in wiltshire tbh. klaatu parked up in a field at 3am going \"i'll just do a little pattern while the munchies pass\" and dave's sat in the saucer fuming 👽😂",
-      "postedAt": "2026-11-27T12:50:50.146000Z",
       "likes": 0
     }
   ]
