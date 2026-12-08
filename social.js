@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-07T15:01:12Z",
+  "fetchedAt": "2026-12-08T14:58:01Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/reignhurricane.bsky.social/post/3n44vyvdq4k2l",
+      "author": "🐩",
+      "handle": "@reignhurricane.bsky.social",
+      "text": "What’s with all these crop circles on the field?",
+      "postedAt": "2026-12-08T03:32:25.555000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/numberfree.bsky.social/post/3n43dchfkic2w",
@@ -43,7 +52,7 @@ window.SOCIAL_FEED = {
       "handle": "@jsfrankel123.bsky.social",
       "text": "\"A great holiday read!\"\n\nCarl, a lonely teen stargazer.\nGrace, the new girl in town.\nRachel, Nevada, UFO central.\nShapeshifters, crop circles, and the mystery of Area 51.\n\nFor Carl, the truth is out there.\nSort of.\n\n#yafantasy #humor #romance #area51 #booklovers\n\nwww.amazon.co…",
       "postedAt": "2026-12-04T21:11:00.452000Z",
-      "likes": 12
+      "likes": 14
     },
     {
       "platform": "bluesky",
@@ -62,15 +71,6 @@ window.SOCIAL_FEED = {
       "text": "JustWallpapers x HomiesHouse · 1920x1080 · #landscape #field #circle #ufo #cropcircles #wallpapers #art #aesthetic",
       "postedAt": "2026-12-02T02:23:33.866379Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/animationworld.bsky.social/post/3n3l4rsug7p2b",
-      "author": "Animation World Network",
-      "handle": "@animationworld.bsky.social",
-      "text": "Aliens, crop circles and train wrecks: production #VFX supervisor Matthew Butler talks Steven Spielberg's 'Disclosure Day' in Digital Domain's new behind-the-scenes episode. bit.ly/4jlLq53 #VFXWorld",
-      "postedAt": "2026-12-01T01:45:48.497000Z",
-      "likes": 0
     },
     {
       "platform": "bluesky",
