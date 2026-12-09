@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-08T14:58:01Z",
+  "fetchedAt": "2026-12-09T15:09:45Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/subteron.bsky.social/post/3n47svuv3hu2h",
+      "author": "Subteron",
+      "handle": "@subteron.bsky.social",
+      "text": "The Truth Behind Crop Circles - Hoax, UFOs or Hidden Messages?\n\nThis video investigates the truth behind crop circles, exploring their origins, famous hoaxer claims, mysterious balls of light, and the spiritual and scientific theories…\n\nWatch Now #Subteron #AnomalousPhenomena…",
+      "postedAt": "2026-12-09T07:15:02.346000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/reignhurricane.bsky.social/post/3n44vyvdq4k2l",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Open Lines - Nick Pope - UK Disclosure - Crop Circles - 2006-11-10 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
       "postedAt": "2026-11-30T19:54:00.848862Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n3isbxp22cip",
-      "author": "Creative Native Threads",
-      "handle": "@kr8vn8v.bsky.social",
-      "text": "Support small businesses this season — art you can wear, made with intention. 🌾✨\n\nhttps://creativenativethreads.com/product/crop-circle-70421-sunset-fusion-unisex-t-shirt/\n\n#CropCircles #WornWorldwide",
-      "postedAt": "2026-11-30T03:32:40.345000Z",
-      "likes": 0
     }
   ]
 };
