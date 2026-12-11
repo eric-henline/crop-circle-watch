@@ -15,9 +15,36 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-10T15:23:46Z",
+  "fetchedAt": "2026-12-11T15:10:43Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n4ebxn2ebg2a",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "Crop circles convey complex, sacred geometry-based information through harmonic patterns, potentially holding secrets to propulsion systems. Tune in live at http://www.nyeug.com",
+      "postedAt": "2026-12-11T01:55:07.180332Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n4e7qxrr472r",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Crop Circles - Doug Ruby - 1997-06-12 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
+      "postedAt": "2026-12-11T01:15:34.875623Z",
+      "likes": 1
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/origamifan.bsky.social/post/3n4dazfbs4k2a",
+      "author": "origamifan.bsky.social",
+      "handle": "@origamifan.bsky.social",
+      "text": "maybe they draw crop circle to make the field less of an eyesore to ship flying over it?",
+      "postedAt": "2026-12-10T16:05:31.859000Z",
+      "likes": 2
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/subteron.bsky.social/post/3n47svuv3hu2h",
@@ -62,33 +89,6 @@ window.SOCIAL_FEED = {
       "text": "\"A great holiday read!\"\n\nCarl, a lonely teen stargazer.\nGrace, the new girl in town.\nRachel, Nevada, UFO central.\nShapeshifters, crop circles, and the mystery of Area 51.\n\nFor Carl, the truth is out there.\nSort of.\n\n#yafantasy #humor #romance #area51 #booklovers\n\nwww.amazon.co…",
       "postedAt": "2026-12-04T21:11:00.452000Z",
       "likes": 14
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/tacimur.bsky.social/post/3n3rnswlzfs2b",
-      "author": "tacimur.bsky.social",
-      "handle": "@tacimur.bsky.social",
-      "text": "Funnily enough, in the day, the RAF stationed nearby liked to fly their black helicopters over the UFO and crop circle believers, as they have for years, and get really low. It was quite terrifying in the moment. I'm a sceptic but the memories are still amazing.",
-      "postedAt": "2026-12-03T16:06:36.599000Z",
-      "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/justwallpapers.homieshouse.net/post/3n3npeacfxp2u",
-      "author": "JustWallpapers",
-      "handle": "@justwallpapers.homieshouse.net",
-      "text": "JustWallpapers x HomiesHouse · 1920x1080 · #landscape #field #circle #ufo #cropcircles #wallpapers #art #aesthetic",
-      "postedAt": "2026-12-02T02:23:33.866379Z",
-      "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/nyeug.com/post/3n3kj4qxvuw2l",
-      "author": "NYE Underground",
-      "handle": "@nyeug.com",
-      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Open Lines - Nick Pope - UK Disclosure - Crop Circles - 2006-11-10 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
-      "postedAt": "2026-11-30T19:54:00.848862Z",
-      "likes": 1
     }
   ]
 };
