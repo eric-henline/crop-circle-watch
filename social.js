@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-11T15:10:43Z",
+  "fetchedAt": "2026-12-12T14:58:02Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/subteron.bsky.social/post/3n4hsbonqmw2n",
+      "author": "Subteron",
+      "handle": "@subteron.bsky.social",
+      "text": "Language of Light: Geometers Above & Below the Quantum Field | Sacred Geometry / Crop Circles\n\nThis episode explores sacred geometry, the influence of cosmic and zodiacal forces on human physiology, and authentic crop circles as encoded…\n\nWatch Now #Subteron #AncientHistory #C…",
+      "postedAt": "2026-12-12T11:25:02.632000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/nyeug.com/post/3n4ebxn2ebg2a",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "I can't think of wallabys without thinking of the one that got brain fucked by the opium plants he ate and made crop circles to blame the aliens.",
       "postedAt": "2026-12-06T05:55:35.533000Z",
       "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/jsfrankel123.bsky.social/post/3n3upc3zmoc2w",
-      "author": "J.S. Frankel",
-      "handle": "@jsfrankel123.bsky.social",
-      "text": "\"A great holiday read!\"\n\nCarl, a lonely teen stargazer.\nGrace, the new girl in town.\nRachel, Nevada, UFO central.\nShapeshifters, crop circles, and the mystery of Area 51.\n\nFor Carl, the truth is out there.\nSort of.\n\n#yafantasy #humor #romance #area51 #booklovers\n\nwww.amazon.co…",
-      "postedAt": "2026-12-04T21:11:00.452000Z",
-      "likes": 14
     }
   ]
 };
