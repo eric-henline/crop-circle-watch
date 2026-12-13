@@ -15,7 +15,7 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-12T14:58:02Z",
+  "fetchedAt": "2026-12-13T14:58:02Z",
   "source": "bluesky",
   "posts": [
     {
@@ -25,7 +25,7 @@ window.SOCIAL_FEED = {
       "handle": "@subteron.bsky.social",
       "text": "Language of Light: Geometers Above & Below the Quantum Field | Sacred Geometry / Crop Circles\n\nThis episode explores sacred geometry, the influence of cosmic and zodiacal forces on human physiology, and authentic crop circles as encoded…\n\nWatch Now #Subteron #AncientHistory #C…",
       "postedAt": "2026-12-12T11:25:02.632000Z",
-      "likes": 0
+      "likes": 1
     },
     {
       "platform": "bluesky",
