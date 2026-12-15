@@ -15,9 +15,36 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-14T14:58:15Z",
+  "fetchedAt": "2026-12-15T15:08:29Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/uapdrop.bsky.social/post/3n4pfljlwow2o",
+      "author": "UAPDrop",
+      "handle": "@uapdrop.bsky.social",
+      "text": "Freddy Silva argues that crop-circle geometry, sound and electromagnetism connect ancient sacred sites, aquifers and human consciousness. Explore his case for how Earth’s water and energy fields may be linked. #CropCircles #SacredGeometry #Consciousness",
+      "postedAt": "2026-12-15T11:59:11.988000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n4p5bkppxkep",
+      "author": "Creative Native Threads",
+      "handle": "@kr8vn8v.bsky.social",
+      "text": "A nearly 250-foot mystery in a Hampshire wheat field, July 4, 2021. We put its outline on a soft Airlume cotton tee. Made to order. ✌️\n\nhttps://creativenativethreads.com/product/crop-circle-70421-t-shirt-unisex-t-shirt/ #CropCircle #RootedInCalifornia",
+      "postedAt": "2026-12-15T09:30:28.102000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/janemoon.bsky.social/post/3n4ouvxydn22d",
+      "author": "lord kinbote",
+      "handle": "@janemoon.bsky.social",
+      "text": "just two guys some rope and a plank\n\nnever actually successfully replicated a real crop circle btw\n\ncrushed plants, sloppy geometry, huffing and puffing making a racket demonstrating for the news. took all day. didn't even try in the dark\n\njust a couple of civilian artists\n\nde…",
+      "postedAt": "2026-12-15T07:00:49.213000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/nyeug.com/post/3n4mxnmkk6u2k",
@@ -43,7 +70,7 @@ window.SOCIAL_FEED = {
       "handle": "@tpodcasttwdie.bsky.social",
       "text": "A quiet farm. Mysterious crop circles. Strange lights in the sky. And a family discovering that the biggest threat may be closer than they imagined. M. Night Shyamalan’s Signs (2002) turns an alien invasion into an intensely personal nightmare. We’re breaking out the tinfoil.…",
       "postedAt": "2026-12-13T22:04:24.845000Z",
-      "likes": 2
+      "likes": 3
     },
     {
       "platform": "bluesky",
@@ -61,33 +88,6 @@ window.SOCIAL_FEED = {
       "handle": "@nyeug.com",
       "text": "Crop circles convey complex, sacred geometry-based information through harmonic patterns, potentially holding secrets to propulsion systems. Tune in live at http://www.nyeug.com",
       "postedAt": "2026-12-11T01:55:07.180332Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/origamifan.bsky.social/post/3n4dazfbs4k2a",
-      "author": "origamifan.bsky.social",
-      "handle": "@origamifan.bsky.social",
-      "text": "maybe they draw crop circle to make the field less of an eyesore to ship flying over it?",
-      "postedAt": "2026-12-10T16:05:31.859000Z",
-      "likes": 2
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/subteron.bsky.social/post/3n47svuv3hu2h",
-      "author": "Subteron",
-      "handle": "@subteron.bsky.social",
-      "text": "The Truth Behind Crop Circles - Hoax, UFOs or Hidden Messages?\n\nThis video investigates the truth behind crop circles, exploring their origins, famous hoaxer claims, mysterious balls of light, and the spiritual and scientific theories…\n\nWatch Now #Subteron #AnomalousPhenomena…",
-      "postedAt": "2026-12-09T07:15:02.346000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/reignhurricane.bsky.social/post/3n44vyvdq4k2l",
-      "author": "🐩",
-      "handle": "@reignhurricane.bsky.social",
-      "text": "What’s with all these crop circles on the field?",
-      "postedAt": "2026-12-08T03:32:25.555000Z",
       "likes": 0
     }
   ]
