@@ -74,7 +74,7 @@
 window.DASHBOARD_META = {
   // Updated automatically by the daily scan. ISO 8601 with explicit offset
   // so it renders the same regardless of the visitor's timezone settings.
-  lastScan: "2026-12-13T07:22:55-08:00",
+  lastScan: "2026-12-15T09:50:00-08:00",
   // Set by the daily scan at the end of each run. Three possible values:
   //   "ok"      — scan ran and completed normally (including "no new formations" days)
   //   "flagged" — safety valve triggered (>6 candidates found; needs manual review)
@@ -262,7 +262,7 @@ window.STORIES = [
     youtubeId: null,
     references: [
       { label: "Temporary Temples — full report", url: "https://temporarytemples.co.uk/project/etchilhampton-2026" },
-      { label: "Crop Circle Connector", url: "https://www.cropcircleconnector.com/2026/etchilhampton/etchilhampton2026a.html" }
+      { label: "Crop Circle Connector", url: "https://www.cropcircleconnector.com/2026/Etchilhampton/Etchilhampton2026a.html" }
     ]
   },
   {
