@@ -15,9 +15,36 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-15T15:08:29Z",
+  "fetchedAt": "2026-12-16T15:06:31Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/improbablemaps.bsky.social/post/3n4r3lqbqbb2h",
+      "author": "Improbable Maps",
+      "handle": "@improbablemaps.bsky.social",
+      "text": "The map's form: crop circle \n It shows: shipping lanes \n Its purpose: sacred",
+      "postedAt": "2026-12-16T04:05:35.820197Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n4qfkaowicep",
+      "author": "Creative Native Threads",
+      "handle": "@kr8vn8v.bsky.social",
+      "text": "Not everything has to be explained to be extraordinary. A real Wiltshire crop circle, outlined clean on a soft cotton tee. Look up. Stay curious.\nhttps://creativenativethreads.com/product/crop-circle-t-shirt-82925-unisex-t-shirt/ #CropCircle #RootedInCalifornia",
+      "postedAt": "2026-12-15T21:31:09.101000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n4prh7s4fcep",
+      "author": "Creative Native Threads",
+      "handle": "@kr8vn8v.bsky.social",
+      "text": "Crop circle geometry, lit from within by a California sunset. 🌞\n\nOtherworldly, but grounded. Soft 100% Airlume cotton, made to order.\n\nTake a look: https://creativenativethreads.com/product/crop-circle-70421-sunset-fusion-unisex-t-shirt/\n\n#CropCircle #RootedInCalifornia",
+      "postedAt": "2026-12-15T15:31:32.702000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/uapdrop.bsky.social/post/3n4pfljlwow2o",
@@ -25,15 +52,6 @@ window.SOCIAL_FEED = {
       "handle": "@uapdrop.bsky.social",
       "text": "Freddy Silva argues that crop-circle geometry, sound and electromagnetism connect ancient sacred sites, aquifers and human consciousness. Explore his case for how Earth’s water and energy fields may be linked. #CropCircles #SacredGeometry #Consciousness",
       "postedAt": "2026-12-15T11:59:11.988000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n4p5bkppxkep",
-      "author": "Creative Native Threads",
-      "handle": "@kr8vn8v.bsky.social",
-      "text": "A nearly 250-foot mystery in a Hampshire wheat field, July 4, 2021. We put its outline on a soft Airlume cotton tee. Made to order. ✌️\n\nhttps://creativenativethreads.com/product/crop-circle-70421-t-shirt-unisex-t-shirt/ #CropCircle #RootedInCalifornia",
-      "postedAt": "2026-12-15T09:30:28.102000Z",
       "likes": 0
     },
     {
@@ -71,24 +89,6 @@ window.SOCIAL_FEED = {
       "text": "A quiet farm. Mysterious crop circles. Strange lights in the sky. And a family discovering that the biggest threat may be closer than they imagined. M. Night Shyamalan’s Signs (2002) turns an alien invasion into an intensely personal nightmare. We’re breaking out the tinfoil.…",
       "postedAt": "2026-12-13T22:04:24.845000Z",
       "likes": 3
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/subteron.bsky.social/post/3n4hsbonqmw2n",
-      "author": "Subteron",
-      "handle": "@subteron.bsky.social",
-      "text": "Language of Light: Geometers Above & Below the Quantum Field | Sacred Geometry / Crop Circles\n\nThis episode explores sacred geometry, the influence of cosmic and zodiacal forces on human physiology, and authentic crop circles as encoded…\n\nWatch Now #Subteron #AncientHistory #C…",
-      "postedAt": "2026-12-12T11:25:02.632000Z",
-      "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/nyeug.com/post/3n4ebxn2ebg2a",
-      "author": "NYE Underground",
-      "handle": "@nyeug.com",
-      "text": "Crop circles convey complex, sacred geometry-based information through harmonic patterns, potentially holding secrets to propulsion systems. Tune in live at http://www.nyeug.com",
-      "postedAt": "2026-12-11T01:55:07.180332Z",
-      "likes": 0
     }
   ]
 };
