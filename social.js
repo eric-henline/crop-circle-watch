@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-16T15:06:31Z",
+  "fetchedAt": "2026-12-17T15:27:03Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/sy-170.bsky.social/post/3n4t6ixahuk2r",
+      "author": "Sy-170 ↜(Ꝋ w Ꝋ)",
+      "handle": "@sy-170.bsky.social",
+      "text": "mannn alot to unpack...\n\n-alien abduction\n-size reverse dominate orgy\n-hypno/mind control\n-being branded/marked with a \"crop-circle\"\n-corralled, captured, tagged, & collared\n-treated like a dumb beast, not on their level of intelligence\n-outmatched by highly advanced technology",
+      "postedAt": "2026-12-17T00:03:08.594000Z",
+      "likes": 11
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/improbablemaps.bsky.social/post/3n4r3lqbqbb2h",
@@ -52,7 +61,7 @@ window.SOCIAL_FEED = {
       "handle": "@uapdrop.bsky.social",
       "text": "Freddy Silva argues that crop-circle geometry, sound and electromagnetism connect ancient sacred sites, aquifers and human consciousness. Explore his case for how Earth’s water and energy fields may be linked. #CropCircles #SacredGeometry #Consciousness",
       "postedAt": "2026-12-15T11:59:11.988000Z",
-      "likes": 0
+      "likes": 1
     },
     {
       "platform": "bluesky",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "ufos documented forming crop circles on vhs camcorder in 1996. a matching formation in the field. there is no conceivable way to have faked this let alone with the technology at the time. you have to start positing a hoax even more absurd like a secret society of vfx gurus nin…",
       "postedAt": "2026-12-14T05:12:02.324000Z",
       "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/tpodcasttwdie.bsky.social/post/3n4lghv4qo225",
-      "author": "The Podcast that wouldn’t Die!",
-      "handle": "@tpodcasttwdie.bsky.social",
-      "text": "A quiet farm. Mysterious crop circles. Strange lights in the sky. And a family discovering that the biggest threat may be closer than they imagined. M. Night Shyamalan’s Signs (2002) turns an alien invasion into an intensely personal nightmare. We’re breaking out the tinfoil.…",
-      "postedAt": "2026-12-13T22:04:24.845000Z",
-      "likes": 3
     }
   ]
 };
