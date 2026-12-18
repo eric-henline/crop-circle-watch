@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-17T15:27:03Z",
+  "fetchedAt": "2026-12-18T15:08:30Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/thebookwyrmshoard2.bsky.social/post/3n4veffpeg224",
+      "author": "Just a girl and her books",
+      "handle": "@thebookwyrmshoard2.bsky.social",
+      "text": "Mmhmm soon all we'll have left is creating crop circles in the hopes the aliens finally come.",
+      "postedAt": "2026-12-17T20:53:51.472000Z",
+      "likes": 1
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/homicidy.bsky.social/post/3n4uw5yyanc2w",
+      "author": "Homicidy 🎄",
+      "handle": "@homicidy.bsky.social",
+      "text": "Alien abductions in a 1980s Australian mining town is a great setting. Congrats on the Steam page! Happy to quote you for crop circle removal.",
+      "postedAt": "2026-12-17T16:39:10.865000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/sy-170.bsky.social/post/3n4t6ixahuk2r",
@@ -25,7 +43,7 @@ window.SOCIAL_FEED = {
       "handle": "@sy-170.bsky.social",
       "text": "mannn alot to unpack...\n\n-alien abduction\n-size reverse dominate orgy\n-hypno/mind control\n-being branded/marked with a \"crop-circle\"\n-corralled, captured, tagged, & collared\n-treated like a dumb beast, not on their level of intelligence\n-outmatched by highly advanced technology",
       "postedAt": "2026-12-17T00:03:08.594000Z",
-      "likes": 11
+      "likes": 12
     },
     {
       "platform": "bluesky",
@@ -70,24 +88,6 @@ window.SOCIAL_FEED = {
       "handle": "@janemoon.bsky.social",
       "text": "just two guys some rope and a plank\n\nnever actually successfully replicated a real crop circle btw\n\ncrushed plants, sloppy geometry, huffing and puffing making a racket demonstrating for the news. took all day. didn't even try in the dark\n\njust a couple of civilian artists\n\nde…",
       "postedAt": "2026-12-15T07:00:49.213000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/nyeug.com/post/3n4mxnmkk6u2k",
-      "author": "NYE Underground",
-      "handle": "@nyeug.com",
-      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Linda Moulton Howe - Crop Circles - Dr. Steven Greer - CSETI - 1996-09-01 - Dreamland with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
-      "postedAt": "2026-12-14T12:44:30.160003Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/janemoon.bsky.social/post/3n4m6ejyqls2u",
-      "author": "lord kinbote",
-      "handle": "@janemoon.bsky.social",
-      "text": "ufos documented forming crop circles on vhs camcorder in 1996. a matching formation in the field. there is no conceivable way to have faked this let alone with the technology at the time. you have to start positing a hoax even more absurd like a secret society of vfx gurus nin…",
-      "postedAt": "2026-12-14T05:12:02.324000Z",
       "likes": 0
     }
   ]
