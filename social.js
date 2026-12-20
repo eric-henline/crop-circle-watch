@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-19T14:58:06Z",
+  "fetchedAt": "2026-12-20T14:58:05Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/spookycoop.bsky.social/post/3n52lh7usa222",
+      "author": "Spooky Coop VideoCast",
+      "handle": "@spookycoop.bsky.social",
+      "text": "August 1997. A remote Kansas wheat field. A sudden vacuum of absolute silence. 🌾\n\nIn EP 83 of The Spooky Coop, we dive into **The Hollow Creek Incident**—one of the strangest physical crop circle encounters on record.\n\nWatch-> youtu.be/7yjIoNqFYv4\n#Paranormal #HighStrangeness…",
+      "postedAt": "2026-12-19T22:43:27.352000Z",
+      "likes": 1
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/thebookwyrmshoard2.bsky.social/post/3n4veffpeg224",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "Freddy Silva argues that crop-circle geometry, sound and electromagnetism connect ancient sacred sites, aquifers and human consciousness. Explore his case for how Earth’s water and energy fields may be linked. #CropCircles #SacredGeometry #Consciousness",
       "postedAt": "2026-12-15T11:59:11.988000Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/janemoon.bsky.social/post/3n4ouvxydn22d",
-      "author": "lord kinbote",
-      "handle": "@janemoon.bsky.social",
-      "text": "just two guys some rope and a plank\n\nnever actually successfully replicated a real crop circle btw\n\ncrushed plants, sloppy geometry, huffing and puffing making a racket demonstrating for the news. took all day. didn't even try in the dark\n\njust a couple of civilian artists\n\nde…",
-      "postedAt": "2026-12-15T07:00:49.213000Z",
-      "likes": 0
     }
   ]
 };
