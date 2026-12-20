@@ -249,7 +249,14 @@ fi
 # objects/maintenance), so enumerating them by name will always be incomplete.
 # The safety conditions below are what make this safe, not the file list.
 LOCK_AGE_MINS=10
-if ! pgrep -x git >/dev/null 2>&1; then
+# A git process doing real work, not the editor's always-on file watcher
+# (`git fsmonitor--daemon`, started by the Claude app and VS Code). With one of
+# those alive a plain `pgrep -x git` is ALWAYS true, so the sweep never ran and
+# a crash-left index.lock blocked the 2026-12-19 social.js commit.
+git_busy() {
+  ps -axo comm=,args= 2>/dev/null | awk '$1 ~ /(^|\/)git$/ && $0 !~ /fsmonitor--daemon/ {f=1} END{exit !f}'
+}
+if ! git_busy; then
   while IFS= read -r lock; do
     [ -n "$lock" ] || continue
     lock_age=$(( ( $(date +%s) - $(stat -f %m "$lock" 2>/dev/null || echo 0) ) / 60 ))
@@ -261,6 +268,8 @@ if ! pgrep -x git >/dev/null 2>&1; then
       echo "Pre-flight: $rel is only ${lock_age}m old — leaving it alone" >> "$LOG"
     fi
   done < <(find "$REPO_DIR/.git" -name "*.lock" -type f 2>/dev/null)
+elif find "$REPO_DIR/.git" -name "*.lock" -type f 2>/dev/null | grep -q .; then
+  echo "Pre-flight: git is running — leaving its lock files alone" >> "$LOG"
 fi
 
 # ---- Push mode: save the refreshed Bluesky feed -----------------------------
@@ -271,6 +280,27 @@ if [ "$SCAN_MODE" != "full" ] && ! git diff --quiet -- social.js 2>/dev/null; th
     echo "Push mode: committed refreshed social.js" >> "$LOG"
   else
     echo "WARNING: could not commit social.js" >> "$LOG"
+  fi
+fi
+
+# ---- Push mode: rebuild the RSS/Atom feed from data.js ----------------------
+# So a formation the Cowork task logged reaches feed readers the same morning.
+# build_feed.js writes only when an entry changed, so most days this is a no-op.
+# Committed only once hooks/pre-commit allows feed.xml in unattended commits
+# (a one-line change the user makes; until then the hook would block it every
+# morning, so the step skips rather than fail).
+if [ "$SCAN_MODE" != "full" ] && command -v node &>/dev/null && [ -f "$REPO_DIR/tools/build_feed.js" ]; then
+  if grep -q 'feed\\.xml' "$REPO_DIR/hooks/pre-commit" 2>/dev/null; then
+    node "$REPO_DIR/tools/build_feed.js" >> "$LOG" 2>&1 || echo "WARNING: build_feed.js failed; feed.xml left as it was" >> "$LOG"
+    if ! git diff --quiet -- feed.xml 2>/dev/null; then
+      if git commit -q -m "Feed refresh $(date +%Y-%m-%d)" -- feed.xml >> "$LOG" 2>&1; then
+        echo "Push mode: committed refreshed feed.xml" >> "$LOG"
+      else
+        echo "WARNING: could not commit feed.xml" >> "$LOG"
+      fi
+    fi
+  elif ! node "$REPO_DIR/tools/build_feed.js" --check >/dev/null 2>&1; then
+    echo "NOTE: feed.xml is behind data.js; allow feed.xml in hooks/pre-commit to auto-update it" >> "$LOG"
   fi
 fi
 

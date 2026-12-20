@@ -239,9 +239,10 @@
   function renderChips() {
     if (!els.chips) return;
     var tags = collectTags(timelineStories()).slice(0, 7);
-    var html = '<button type="button" class="chip' + (state.tag === 'all' ? ' active' : '') + '" data-tag="all">All</button>';
+    // aria-pressed: the active filter was shown by colour alone.
+    var html = '<button type="button" class="chip' + (state.tag === 'all' ? ' active' : '') + '" aria-pressed="' + (state.tag === 'all') + '" data-tag="all">All</button>';
     tags.forEach(function (t) {
-      html += '<button type="button" class="chip' + (state.tag === t ? ' active' : '') + '" data-tag="' + escapeAttr(t) + '">' + escapeHtml(t) + '</button>';
+      html += '<button type="button" class="chip' + (state.tag === t ? ' active' : '') + '" aria-pressed="' + (state.tag === t) + '" data-tag="' + escapeAttr(t) + '">' + escapeHtml(t) + '</button>';
     });
     els.chips.innerHTML = html;
     Array.prototype.forEach.call(els.chips.querySelectorAll('.chip'), function (btn) {
@@ -534,20 +535,27 @@
   }
 
   // Native share sheet where the browser has one (phones), otherwise copy the
-  // link. The label confirms in place for two seconds; aria-live announces it.
+  // link. A tick confirms in place; a status line inside announces it.
   function buildShareButton(story) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'card-share';
-    btn.textContent = 'Share';
+    // The tick replaces the label inside the same width on copy (styles.css,
+    // "Micro-interactions"), so the button never grows past its neighbours.
+    btn.innerHTML = '<span class="share-label">Share</span><span class="share-tick" aria-hidden="true">\u2713</span><span class="share-status" role="status"></span>';
     btn.setAttribute('aria-label', 'Share a link to ' + story.title);
-    btn.setAttribute('aria-live', 'polite');
+    var status = btn.lastChild;
     btn.addEventListener('click', function () {
       var url = window.location.origin + window.location.pathname + '#card-' + encodeURIComponent(story.id);
+      // The tick confirms either outcome; the words go to screen readers.
       function confirm(text) {
-        btn.textContent = text;
         clearTimeout(btn._reset);
-        btn._reset = setTimeout(function () { btn.textContent = 'Share'; }, 2000);
+        status.textContent = text;
+        btn.classList.add('is-done');
+        btn._reset = setTimeout(function () {
+          btn.classList.remove('is-done');
+          status.textContent = '';
+        }, 1400);
       }
       if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
         navigator.share({ title: story.title + ' | Crop Circle Watch', url: url })
@@ -562,6 +570,12 @@
       }
     });
     return btn;
+  }
+
+  // 'auto' (instant) for readers who asked their system for less motion.
+  function scrollMode() {
+    return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      ? 'auto' : 'smooth';
   }
 
   function withClass(el, cls) { el.className = cls; return el; }
@@ -629,8 +643,12 @@
       var yearWrap = document.createElement('div');
       yearWrap.className = 'rail-year';
 
-      var label = document.createElement('div');
+      // A real button (not a div with a click handler) so the collapse works
+      // from the keyboard and screen readers hear "expanded / collapsed".
+      var label = document.createElement('button');
+      label.type = 'button';
       label.className = 'rail-year-label';
+      label.setAttribute('aria-expanded', 'true');
       label.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron"/></svg><span>' + year + '</span>';
       yearWrap.appendChild(label);
 
@@ -653,11 +671,21 @@
         built.tree[year].months[m].forEach(function (ymd) {
           var d = parseYMD(ymd);
           var count = countByDate[ymd].length;
-          var row = document.createElement('div');
+          // A link to the day's section: reachable by Tab, opens in a new tab
+          // on middle-click, and names the full date for screen readers (the
+          // visible "TUE 21 / 1" means little read aloud).
+          var row = document.createElement('a');
           row.className = 'rail-day';
+          row.href = '#day-' + ymd;
           row.setAttribute('data-date', ymd);
+          row.setAttribute('aria-label', d.getDate() + ' ' + MONTHS_FULL[d.getMonth()] + ' ' + d.getFullYear() +
+            ', ' + count + (count === 1 ? ' formation' : ' formations'));
           row.innerHTML = '<span>' + WEEKDAYS[d.getDay()] + ' ' + d.getDate() + '</span><span class="count">' + count + '</span>';
-          row.addEventListener('click', function () { jumpToDate(ymd); });
+          row.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+            e.preventDefault();
+            jumpToDate(ymd);
+          });
           daysHolder.appendChild(row);
           railIndex[ymd] = row;
         });
@@ -670,7 +698,9 @@
 
       label.addEventListener('click', function () {
         label.classList.toggle('collapsed');
-        monthsHolder.style.display = label.classList.contains('collapsed') ? 'none' : '';
+        var collapsed = label.classList.contains('collapsed');
+        label.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        monthsHolder.style.display = collapsed ? 'none' : '';
       });
 
       els.rail.appendChild(yearWrap);
@@ -683,8 +713,21 @@
     if (els.headerSearch) els.headerSearch.value = '';
   }
 
+  // A jump lands far down the page, where the header will be compact. Compact
+  // it FIRST and publish its new height, or it shrinks mid-scroll, the page
+  // shifts up by the difference, and the target heading ends under the header.
+  // (shared-chrome.js drops the class again if the jump ends near the top.)
+  function settleHeaderForJump() {
+    var header = document.querySelector('.site-header');
+    if (!header) return;
+    document.body.classList.add('compact');
+    document.documentElement.style.setProperty(
+      '--header-h', Math.round(header.getBoundingClientRect().height) + 'px');
+  }
+
   function jumpToDate(ymd) {
     if (!els.feed) return;
+    settleHeaderForJump();
     // Clear active filters so the target date is guaranteed to be visible,
     // then scroll its section into view.
     state.query = '';
@@ -693,7 +736,7 @@
     render();
     requestAnimationFrame(function () {
       var target = document.getElementById('day-' + ymd);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) target.scrollIntoView({ behavior: scrollMode(), block: 'start' });
       setActiveRailDay(ymd);
     });
   }
@@ -715,6 +758,7 @@
 
   function jumpToStory(rawId) {
     if (!els.feed) return;
+    settleHeaderForJump();
     var id = resolveStoryId(rawId);
     state.query = '';
     state.tag = 'all';
@@ -724,7 +768,7 @@
       var story = timelineStories().filter(function (s) { return s.id === id; })[0];
       var card = document.getElementById('card-' + id);
       if (card) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.scrollIntoView({ behavior: scrollMode(), block: 'center' });
         card.classList.add('flash');
         card.addEventListener('animationend', function handler() {
           card.classList.remove('flash');
@@ -750,7 +794,7 @@
     var delta = (rowRect.top - railRect.top) - (railRect.height / 2) + (rowRect.height / 2);
     if (Math.abs(delta) < 4) return;
     if (typeof els.rail.scrollTo === 'function') {
-      els.rail.scrollTo({ top: els.rail.scrollTop + delta, behavior: 'smooth' });
+      els.rail.scrollTo({ top: els.rail.scrollTop + delta, behavior: scrollMode() });
     } else {
       els.rail.scrollTop += delta;
     }
@@ -850,8 +894,8 @@
     // "138 days ago" reads as a dead site; say why it is quiet instead.
     var offSeason = lfAge > 30 && (month >= 9 || month <= 2);
     els.lfDays.textContent = formatDaysAgo(lfAge) + (offSeason ? ' · off-season' : '');
-    if (offSeason) els.lfDays.title = 'Most formations appear between April and August';
-    else els.lfDays.removeAttribute('title');
+    // No title tooltip here: on a plain span a title REPLACES the visible text
+    // as the accessible name, so screen readers heard only the tooltip.
 
     if (els.lfLocation) {
       var locSpan = els.lfLocation.querySelector('span');
@@ -1418,7 +1462,7 @@
     if (navDashboard) {
       navDashboard.addEventListener('click', function (e) {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollMode() });
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       });
     }
@@ -1574,7 +1618,7 @@
         e.preventDefault();
         var target = document.getElementById('timeline');
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({ behavior: scrollMode(), block: 'start' });
           return;
         }
         // On the dashboard there is no timeline to scroll to; hand the query
@@ -1593,7 +1637,7 @@
     if (els.scrollCue) {
       els.scrollCue.addEventListener('click', function () {
         var target = document.getElementById('timeline');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) target.scrollIntoView({ behavior: scrollMode(), block: 'start' });
         else window.location.href = 'timeline.html';
       });
     }
@@ -1654,6 +1698,15 @@
   }
 
   if (forwardLegacyTimelineLinks()) return;
+
+  // Thumbnails come from YouTube's image server, which school, office and
+  // some national networks block. A failed image showed the browser's broken-
+  // image icon in an empty box; hide it so the panel and play button remain.
+  // Capture phase: image 'error' events do not bubble.
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') t.classList.add('img-failed');
+  }, true);
 
   setupTopScroll();
   applyQueryParam();

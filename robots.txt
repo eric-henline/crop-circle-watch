@@ -6,6 +6,13 @@
 # method is meant to be auditable, but they are not pages and have no business
 # in a search index.
 
+# NOT IN EFFECT (checked 2026-12-14). Crawlers only read robots.txt at the
+# root of a host: https://eric-henline.github.io/robots.txt, which 404s. This
+# file sits under /crop-circle-watch/, so the Disallow lines below are ignored
+# and those files are indexable. To make them count, publish this file at the
+# host root (a separate eric-henline.github.io repository) with each path
+# prefixed by /crop-circle-watch/.
+
 User-agent: *
 Allow: /
 

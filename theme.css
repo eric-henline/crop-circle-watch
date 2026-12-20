@@ -57,11 +57,14 @@
   /* -- text, stepped down in three stops */
   --paper-0: #ecebf6;
   --paper-1: #a9a7c4;
-  --paper-2: #6f6d90;
+  /* Raised from #6f6d90 (2026-12-14): that failed WCAG AA for small text on
+     every surface (3.5-4.1:1). #8482a6 is 4.7-5.5:1 and still a clear step
+     below --paper-1. */
+  --paper-2: #8482a6;
 
   /* -- carrier (primary): electric cyan */
   --hue-carrier:     #5ce1ff;
-  --hue-carrier-dim: #2b7f96;
+  --hue-carrier-dim: #3a9bb5; /* was #2b7f96: 3.8-4.4:1 as label text; now 5.4-6.3:1 */
 
   /* -- alert (secondary): magenta. Reserved for "look at this", never
         decorative, so it keeps meaning something. */

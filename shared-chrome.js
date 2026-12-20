@@ -93,7 +93,8 @@
     var mark = document.querySelector('.brand-mark');
     if (!mark) return;
     // A reader who asked for less motion gets none; do not hand them a
-    // mid-cycle offset for an animation the stylesheet has already killed.
+    // mid-cycle offset for an animation the stylesheet kills (styles.css,
+    // reduced-motion block near the top; until 2026-12-14 it did not).
     if (window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -162,11 +163,112 @@
     apply();
   }
 
+  // ---------------------------------------------------------------------------
+  // 4. Micro-interactions (styles at the end of styles.css). Chosen on the
+  //    "Make it pop" review page, 2026-12-20. All skipped for reduced motion;
+  //    the tilt and the hover replay only run for a real mouse.
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var RIPPLE_SEL = '.jump-btn, .chip, .search-launch, .res-link, .scope-btn';
+
+  // Ripple from the press point (from the centre for a keyboard press).
+  function ripple(el, x, y) {
+    var r = el.getBoundingClientRect();
+    var d = Math.max(r.width, r.height) * 2.2;
+    var s = document.createElement('span');
+    s.className = 'ccw-ripple';
+    s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + ((x == null ? r.width / 2 : x - r.left) - d / 2) +
+      'px;top:' + ((y == null ? r.height / 2 : y - r.top) - d / 2) + 'px';
+    el.appendChild(s);
+    setTimeout(function () { s.remove(); }, 650);
+  }
+  function setupRipple() {
+    document.addEventListener('pointerdown', function (e) {
+      var el = e.target.closest && e.target.closest(RIPPLE_SEL);
+      if (el && e.button === 0) ripple(el, e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('click', function (e) {
+      var el = e.detail === 0 && e.target.closest && e.target.closest(RIPPLE_SEL);
+      if (el) ripple(el);
+    });
+  }
+
+  // 3D tilt on formation cards: up to 5 degrees toward the pointer.
+  function setupTilt() {
+    var card = null, raf = 0, px = 0, py = 0;
+    function reset(c) { c.style.transform = ''; c.classList.remove('is-tilting'); }
+    function paint() {
+      raf = 0;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var x = (px - r.left) / r.width, y = (py - r.top) / r.height;
+      card.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 10).toFixed(2) +
+        'deg) rotateY(' + ((x - 0.5) * 10).toFixed(2) + 'deg) translateY(-2px)';
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    }
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.story-card');
+      if (c && c.classList.contains('is-expanded')) c = null;
+      if (card && card !== c) reset(card);
+      card = c;
+      if (!c) return;
+      c.classList.add('is-tilting');
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { if (card) { reset(card); card = null; } });
+  }
+
+  // Decode: letters scramble, then settle left to right. The real text stays
+  // in aria-label so screen readers never hear the noise. Only text-only
+  // elements are touched (the heading icons elsewhere would be wiped).
+  var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*';
+  function decode(el) {
+    if (el.children.length) return;
+    var text = el.dataset.decodeText || (el.dataset.decodeText = el.textContent);
+    el.setAttribute('aria-label', text);
+    clearInterval(el._decode);
+    var f = 0;
+    el._decode = setInterval(function () {
+      var out = '';
+      for (var i = 0; i < text.length; i++) {
+        var c = text.charAt(i);
+        out += (c === ' ' || i < f / 3) ? c : GLYPHS.charAt(Math.random() * GLYPHS.length | 0);
+      }
+      el.textContent = out;
+      if (++f > text.length * 3) { clearInterval(el._decode); el.textContent = text; }
+    }, 28);
+  }
+  function setupDecode() {
+    var mark = document.querySelector('.brand-text h1, .brand-text .brand-name');
+    if (mark) {
+      // Once per visit, not on every page change.
+      var seen = false;
+      try { seen = sessionStorage.getItem('ccwDecoded') === '1'; sessionStorage.setItem('ccwDecoded', '1'); } catch (e) { /* private mode */ }
+      if (!seen) decode(mark);
+      if (FINE) mark.addEventListener('pointerenter', function () { decode(mark); });
+    }
+    var labels = document.querySelectorAll('.lf-label');
+    if (labels.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { decode(en.target); io.unobserve(en.target); } });
+      }, { threshold: 0.6 });
+      Array.prototype.forEach.call(labels, function (l) { io.observe(l); });
+    }
+  }
+
   function start() {
     var meta = window.DASHBOARD_META || {};
     if (meta.lastScan) paintScanStamp(meta.lastScan);
     resumeBrandSpin();
     setupCompactHeader();
+    if (!REDUCED) {
+      setupRipple();
+      setupDecode();
+      if (FINE) setupTilt();
+    }
   }
 
   if (document.readyState === 'loading') {

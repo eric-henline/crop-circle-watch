@@ -41,7 +41,7 @@ if [ -t 1 ] || [ "$CCW_ALLOW_ANY" = "1" ]; then
 fi
 
 # Exactly what dashboard_scan_prompt.md Step 7 stages, and nothing more.
-ALLOWED_RE='^(data\.js|social\.js|scan_rejected_log\.md|research\.js)$'
+ALLOWED_RE='^(data\.js|social\.js|scan_rejected_log\.md|research\.js|feed\.xml)$'
 
 BLOCKED="$(git diff --cached --name-only | grep -Ev "$ALLOWED_RE")"
 

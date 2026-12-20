@@ -26,6 +26,7 @@ No framework, no build step, no third-party JavaScript:
 - `basemap.js` — **generated, do not hand-edit.** Coastlines, county boundaries and landmarks for the research maps, baked in by `analytics/basemap/build_basemap.py` because the site makes no runtime network calls.
 - `data.js` — **the content**. Plain JavaScript arrays. This is the file you edit by hand.
 - `research.js` — **generated, do not hand-edit.** Written by `analytics/export_research_json.py`.
+- `play/` — **Fieldcraft**, a crop circle drawing toy (WebGL field in five crops, stake-and-rope circles, polygons and paths with a clockwise/anticlockwise lay, symmetry, mirror, select/drag, replant brush, real sun position with a flowing clock (Freeze to stop it), wildlife, synthesised sound). **3D** (button or D) draws in a three.js view with the same tools, and Reveal flies down onto the design at dawn; three.js r187 is vendored in `play/lab/vendor/three/` (MIT, licence alongside). `play/lab/three-field.*` and `ns.js` are the old standalone trial, no longer used by the game. Optional **Commissions** (`play/js/commissions.js`): formations pegged out on the field with a live match score and stamps; your own design is set aside and comes back when you leave one. Its own smoked-glass look in `play.css` (blurred, dimmed panels; Newsreader headings, Bricolage Grotesque text), not the site theme; and new tools/shapes/effects are one file each via `CC.register*`. Design and extension guide: `play/DESIGN_fieldcraft_2026-12-18.md`.
 - `tools/validate_palette.js` — checks the chart palette for lightness band, chroma floor, CVD separation and contrast. Run it after touching `--cat-*`, `--seq-*` or `--div-*`.
 
 Type is deliberately not a default stack: **Syne** for headings and the wordmark, **Space Grotesk** for prose, **Space Mono** for anything that is data. All three are self-hosted from `fonts/` — nothing contacts Google — and the faces are chosen by the `--font-*` tokens in `theme.css`, not here.
@@ -335,3 +336,17 @@ dashboard/
   install_dashboard_push.sh                  ← one-time installer for the above
   .nojekyll                                  ← tells GitHub Pages not to run Jekyll on this
 ```
+
+
+## RSS / Atom feed (added 2026-12-14)
+
+`feed.xml` lists the newest 30 formations from `data.js` (`STORIES`), linked
+from every page's `<head>` and footer. Rebuild by hand with
+`node tools/build_feed.js` (`--check` reports whether it is stale). It only
+changes when an entry changes: `<updated>` is the newest entry's date, not the
+run time.
+
+The 06:58 push job rebuilds and commits it automatically **once
+`hooks/pre-commit` allows `feed.xml`** in unattended commits (add `|feed\.xml`
+to `ALLOWED_RE`). Until then the job logs a NOTE when the feed is behind and
+commits nothing, so the guard never fails the run.

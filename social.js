@@ -15,7 +15,7 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-18T15:08:30Z",
+  "fetchedAt": "2026-12-19T14:58:06Z",
   "source": "bluesky",
   "posts": [
     {
@@ -43,7 +43,7 @@ window.SOCIAL_FEED = {
       "handle": "@sy-170.bsky.social",
       "text": "mannn alot to unpack...\n\n-alien abduction\n-size reverse dominate orgy\n-hypno/mind control\n-being branded/marked with a \"crop-circle\"\n-corralled, captured, tagged, & collared\n-treated like a dumb beast, not on their level of intelligence\n-outmatched by highly advanced technology",
       "postedAt": "2026-12-17T00:03:08.594000Z",
-      "likes": 12
+      "likes": 13
     },
     {
       "platform": "bluesky",

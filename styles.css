@@ -32,6 +32,16 @@
    watermark layer is `position:fixed` with its own `overflow:hidden`, and the
    hero clips its radar, so nothing overflows the document width. */
 html{ scroll-behavior:smooth; }
+/* Reduced motion, in one place for everything that had no rule of its own:
+   the always-spinning logo, the status pulse, the loading shimmer, the card
+   flash, and CSS smooth scrolling (a jump of thousands of pixels is exactly the
+   motion this setting asks us to drop). Scripted scrolls check the same media
+   query in app.js (scrollMode). */
+@media (prefers-reduced-motion:reduce){
+  html, .timeline-rail{ scroll-behavior:auto; }
+  .brand-mark, .pulse-dot, .social-embed-slot.social-skeleton,
+  .story-card.flash{ animation:none; }
+}
 
 body{
   margin:0;
@@ -893,7 +903,7 @@ body.compact .brand-text h1,
 .social-author-name{ font-family:var(--font-display); font-size:13px; font-weight:600; color:var(--text-0); }
 .social-author-handle{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-2); }
 .social-text{ margin:0; font-family:var(--font-body); font-size:13.5px; color:var(--text-1); line-height:1.55; }
-.social-view-link{ align-self:flex-start; font-family:var(--font-mono); font-size:11.5px; color:var(--accent); }
+.social-view-link{ align-self:flex-start; font-family:var(--font-mono); font-size:11.5px; color:var(--accent); padding:3px 0; margin:-3px 0; }
 
 /* Bluesky live embed: a brief pulsing skeleton while the oEmbed fetch is in
    flight, then the real embed (Bluesky's own <blockquote>, auto-upgraded to
@@ -920,7 +930,12 @@ body.compact .brand-text h1,
   background:var(--panel-soft); border:1px solid var(--border);
   border-radius:999px; padding:4px 5px 4px 11px;
 }
-.keyword-chip button{ background:none; border:0; padding:2px; cursor:pointer; color:var(--text-2); display:flex; }
+/* 24px tap target (WCAG 2.5.8); negative margins keep the chip its old size. */
+.keyword-chip button{
+  background:none; border:0; padding:0; cursor:pointer; color:var(--text-2);
+  display:flex; align-items:center; justify-content:center;
+  width:24px; height:24px; margin:-5px -3px -5px -2px; border-radius:999px;
+}
 .keyword-chip button svg{ width:11px; height:11px; }
 .keyword-chip button:hover svg{ color:var(--signal); }
 
@@ -996,7 +1011,7 @@ body.compact .brand-text h1,
 /* Control bar                                                            */
 /* ---------------------------------------------------------------------- */
 
-.timeline-section{ padding-top:var(--s-2); scroll-margin-top:80px; }
+.timeline-section{ padding-top:var(--s-2); scroll-margin-top:calc(var(--header-h, 70px) + var(--s-2)); }
 
 .control-bar{
   max-width:var(--max-width);
@@ -1114,6 +1129,8 @@ body.compact .brand-text h1,
    day rows (indented furthest, along a subtle guide line). */
 .rail-year{ margin-bottom:var(--s-4); }
 .rail-year-label{
+  /* button reset: it is a <button> now */
+  width:100%; background:none; border:0; text-align:left; border-radius:0; padding:0;
   font-family:var(--font-display);
   font-size:17px;
   font-weight:700;
@@ -1152,8 +1169,10 @@ body.compact .brand-text h1,
   font-family:var(--font-mono);
   font-size:12.5px;
   color:var(--text-1);
+  text-decoration:none;
   transition:background .15s, color .15s;
 }
+.rail-day:hover{ text-decoration:none; }
 .rail-day:hover{ background:var(--panel-soft); color:var(--text-0); }
 .rail-day.active{ color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent); }
 .rail-day .count{ color:var(--text-2); font-size:11px; }
@@ -1161,7 +1180,9 @@ body.compact .brand-text h1,
 
 .feed{ min-width:0; display:flex; flex-direction:column; gap:var(--s-6); }
 
-.day-section{ scroll-margin-top:86px; }
+/* Live header height (shared-chrome.js), not a constant: the header is a
+   different height compact, full, and wrapped on narrow screens. */
+.day-section{ scroll-margin-top:calc(var(--header-h, 70px) + var(--s-3)); }
 
 .day-heading{
   display:flex;
@@ -1423,7 +1444,9 @@ body.compact .brand-text h1,
 .card-date, .card-source, .card-share{ white-space:nowrap; }
 .card-share{
   font:inherit; font-family:var(--font-mono); font-size:12px;
-  color:var(--text-2); background:none; border:0; padding:0; cursor:pointer;
+  color:var(--text-2); background:none; border:0; cursor:pointer;
+  /* Taller hit area than the 12px label, without moving the footer. */
+  padding:6px 2px; margin:-6px -2px;
 }
 .card-share:hover{ color:var(--accent); }
 
@@ -1858,6 +1881,13 @@ template{ display:none; }
   body.compact .brand-mark{ width:28px; height:28px; }
 }
 
+/* Under ~375px the five links cannot share one row at a readable size, and the
+   sideways scroll hid "About" with no cue it was there (measured 2026-12-14:
+   at 320px it sat at x=362). Two rows beat a hidden page. */
+@media (max-width:374px){
+  .site-nav{ flex-wrap:wrap; overflow-x:visible; justify-content:flex-start; gap:6px 16px; }
+}
+
 
 /* ---------------------------------------------------------------------- */
 /* Timeline page head                                                     */
@@ -1942,6 +1972,15 @@ template{ display:none; }
 }
 .search-box input:focus-visible{ outline:none; } /* the box carries the ring */
 
+/* A thumbnail that failed to load (blocked network): hide the broken-image
+   icon; the container's panel colour and play button stay. See app.js. */
+img.img-failed{ visibility:hidden; }
+.lf-media, .video-thumb, .media-thumb-btn{ background-color:var(--panel-soft); }
+.noscript-note{
+  margin:var(--s-4) 0; padding:var(--s-3) var(--s-4);
+  border:1px solid var(--border-strong); border-radius:var(--radius);
+  background:var(--panel); color:var(--text-0); font-size:15px; line-height:1.6;
+}
 .skip-link{
   position:absolute; left:var(--s-3); top:-60px; z-index:100;
   padding:8px 14px; border-radius:var(--radius-pill);
@@ -1950,3 +1989,107 @@ template{ display:none; }
   transition:top .15s ease;
 }
 .skip-link:focus{ top:var(--s-2); text-decoration:none; }
+
+/* Windows High Contrast / forced colours: the system replaces our colours, so
+   any state shown only by tint (active chip, selected tab, current page, the
+   active rail day) would vanish. Give each a system-coloured outline. */
+@media (forced-colors:active){
+  .chip.active, .scope-btn.active, .rail-day.active,
+  .nav-link[aria-current="page"], [role="tab"][aria-selected="true"],
+  [aria-pressed="true"]{
+    outline:2px solid Highlight; outline-offset:2px;
+  }
+  .pulse-dot{ forced-color-adjust:none; }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Micro-interactions (chosen 2026-12-20 on the "Make it pop" review page) */
+/* Lift and glow on hover, squish + ripple on press, a same-size tick on   */
+/* Share, 3D tilt on formation cards, decode + slow shimmer on the         */
+/* wordmark and the "Last confirmed formation" label. Behaviour lives in   */
+/* shared-chrome.js (ripple, tilt, decode) and app.js (Share tick).        */
+/* Everything here is off for reduced motion; hover pieces only apply to   */
+/* a real mouse so touch screens don't get stuck lifted.                   */
+/* ---------------------------------------------------------------------- */
+
+.jump-btn, .chip, .search-launch, .res-link, .scope-btn{
+  position:relative; overflow:hidden;
+  transition:color .15s, background .15s, border-color .15s,
+             transform .45s cubic-bezier(.3,1.6,.5,1), box-shadow .25s;
+}
+@media (hover:hover) and (pointer:fine){
+  .jump-btn:hover, .chip:hover, .search-launch:hover, .res-link:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent);
+    box-shadow:0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+}
+.jump-btn:active, .chip:active, .search-launch:active, .res-link:active, .scope-btn:active{
+  transform:scale(.94); transition-duration:.08s;
+}
+.ccw-ripple{
+  position:absolute; border-radius:50%; pointer-events:none;
+  background:color-mix(in srgb, var(--accent) 35%, transparent);
+  transform:scale(0); animation:ccw-ripple .6s ease-out forwards;
+}
+@keyframes ccw-ripple{ to{ transform:scale(1); opacity:0; } }
+
+/* Share: on copy the label gives way to a tick inside the same width, so
+   the footer never shifts and the button never outgrows its neighbours. */
+.card-share{ position:relative; display:inline-grid; place-items:center; }
+.card-share .share-label{ transition:opacity .15s; }
+.card-share .share-tick{
+  position:absolute; inset:0; display:grid; place-items:center;
+  color:var(--accent); font-weight:700; font-size:13px;
+  opacity:0; transform:scale(.3);
+  transition:opacity .25s .1s, transform .35s .1s cubic-bezier(.3,1.6,.5,1);
+}
+.card-share.is-done .share-label{ opacity:0; }
+.card-share .share-status{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.card-share.is-done .share-tick{ opacity:1; transform:none; }
+
+/* 3D tilt follows the pointer (set inline by shared-chrome.js); a faint
+   sheen sits where the pointer is. */
+.story-card.is-tilting{ transition:border-color .15s, box-shadow .3s, transform .12s ease-out; }
+.story-card.is-tilting::before{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.07), transparent 60%);
+}
+
+/* Slow shimmer: one sweep, then a long rest, so it reads as a glint, not
+   a loop. Colours are explicit because the fill is transparent. */
+.brand-text h1, .brand-text .brand-name, .lf-label{
+  background-size:300% 100%; background-repeat:no-repeat;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:ccw-shimmer 10s linear infinite;
+}
+.brand-text h1, .brand-text .brand-name{
+  background-image:linear-gradient(100deg, var(--text-0) 42%, var(--accent) 50%, var(--text-0) 58%);
+}
+.lf-label{
+  background-image:linear-gradient(100deg, var(--accent) 42%, #fff 50%, var(--accent) 58%);
+  animation-delay:3s;
+}
+@keyframes ccw-shimmer{ 0%{ background-position:100% 0; } 22%, 100%{ background-position:0 0; } }
+
+@media (prefers-reduced-motion:reduce){
+  .jump-btn, .chip, .search-launch, .res-link, .scope-btn{ transition:color .15s, background .15s, border-color .15s; }
+  .jump-btn:hover, .chip:hover, .search-launch:hover, .res-link:hover,
+  .jump-btn:active, .chip:active, .search-launch:active, .res-link:active, .scope-btn:active{ transform:none; }
+  .brand-text h1, .brand-text .brand-name, .lf-label{ animation:none; background-position:0 0; }
+  .card-share .share-tick{ transition:none; }
+}
+@media (forced-colors:active){
+  .brand-text h1, .brand-text .brand-name, .lf-label{
+    background:none; -webkit-text-fill-color:currentColor; animation:none;
+  }
+}
+/* Printing drops backgrounds by default, and the shimmer text is a
+   background seen through transparent letters: without this the wordmark
+   and label print blank. */
+@media print{
+  .brand-text h1, .brand-text .brand-name, .lf-label{
+    background:none; -webkit-text-fill-color:currentColor; animation:none;
+  }
+}

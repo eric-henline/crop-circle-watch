@@ -47,7 +47,14 @@ fi
 # no Claude-agent permission hook standing in the way of an `rm` here, which is
 # exactly the restriction that stopped the scan from clearing its own lock.
 LOCK_AGE_MINS=10
-if ! pgrep -x git >/dev/null 2>&1; then
+# A git process doing real work, not the editor's always-on file watcher
+# (`git fsmonitor--daemon`, started by the Claude app and VS Code). With one of
+# those alive a plain `pgrep -x git` is ALWAYS true, so the sweep never ran and
+# a crash-left index.lock blocked the 2026-12-19 social.js commit.
+git_busy() {
+  ps -axo comm=,args= 2>/dev/null | awk '$1 ~ /(^|\/)git$/ && $0 !~ /fsmonitor--daemon/ {f=1} END{exit !f}'
+}
+if ! git_busy; then
   for lock in "$REPO_DIR"/.git/index.lock "$REPO_DIR"/.git/HEAD.lock; do
     if [ -f "$lock" ]; then
       lock_age=$(( ( $(date +%s) - $(stat -f %m "$lock" 2>/dev/null || echo 0) ) / 60 ))
@@ -59,6 +66,8 @@ if ! pgrep -x git >/dev/null 2>&1; then
       fi
     fi
   done
+elif find "$REPO_DIR/.git" -name "*.lock" -type f 2>/dev/null | grep -q .; then
+  echo "Pre-flight: git is running — leaving its lock files alone" >> "$LOG"
 fi
 
 # Belt-and-suspenders: commit anything left uncommitted. Under normal

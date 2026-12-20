@@ -74,7 +74,7 @@
 window.DASHBOARD_META = {
   // Updated automatically by the daily scan. ISO 8601 with explicit offset
   // so it renders the same regardless of the visitor's timezone settings.
-  lastScan: "2026-12-18T18:25:29-08:00",
+  lastScan: "2026-12-19T06:21:06-08:00",
   // Set by the daily scan at the end of each run. Three possible values:
   //   "ok"      — scan ran and completed normally (including "no new formations" days)
   //   "flagged" — safety valve triggered (>6 candidates found; needs manual review)
@@ -296,7 +296,9 @@ window.STORIES = [
     location: "Morgans Hill, Wiltshire, UK",
     description: "Reported 15 June 2026 in a barley field at Morgans Hill, measuring approximately 150ft+ in diameter. The circle was cut out by the farmer before it could be photographed, so no imagery exists; Temporary Temples noted they have no further information beyond the initial report.",
     tags: ["UK", "Wiltshire", "2026 season"],
-    sourceUrl: "https://temporarytemples.co.uk/2026-morgans-hill",
+    // The original post (/2026-morgans-hill) was removed by Temporary Temples
+    // (404, no archive copy, Dec 2026); its text survives on their 2026 archive.
+    sourceUrl: "https://temporarytemples.co.uk/2026/page/3",
     sourceName: "Temporary Temples",
     youtubeId: null
   },
