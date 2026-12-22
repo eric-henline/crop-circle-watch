@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-21T14:58:07Z",
+  "fetchedAt": "2026-12-22T15:10:06Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/subteron.bsky.social/post/3n57g2b45o626",
+      "author": "Subteron",
+      "handle": "@subteron.bsky.social",
+      "text": "WHO – OR WHAT – IS REALLY BEHIND THE CROP CIRCLES?\n\nThis episode explores the phenomenon of crop circles, examining their intricate geometric designs, mathematical precision, and the various theories ranging from unknown natural energies to human…\n\nWatch Now #Subteron #Anomalo…",
+      "postedAt": "2026-12-21T20:50:02.366000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/spookycoop.bsky.social/post/3n52lh7usa222",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "Crop circle geometry, lit from within by a California sunset. 🌞\n\nOtherworldly, but grounded. Soft 100% Airlume cotton, made to order.\n\nTake a look: https://creativenativethreads.com/product/crop-circle-70421-sunset-fusion-unisex-t-shirt/\n\n#CropCircle #RootedInCalifornia",
       "postedAt": "2026-12-15T15:31:32.702000Z",
       "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/uapdrop.bsky.social/post/3n4pfljlwow2o",
-      "author": "UAPDrop",
-      "handle": "@uapdrop.bsky.social",
-      "text": "Freddy Silva argues that crop-circle geometry, sound and electromagnetism connect ancient sacred sites, aquifers and human consciousness. Explore his case for how Earth’s water and energy fields may be linked. #CropCircles #SacredGeometry #Consciousness",
-      "postedAt": "2026-12-15T11:59:11.988000Z",
-      "likes": 1
     }
   ]
 };
