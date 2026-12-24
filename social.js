@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-23T15:06:26Z",
+  "fetchedAt": "2026-12-24T15:04:25Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/mormonnewsroundup.bsky.social/post/3n5emcn2iky2f",
+      "author": "MormonNewsRoundup",
+      "handle": "@mormonnewsroundup.bsky.social",
+      "text": "Crop circle hoaxers showed how they made the designs, yet some believers still insisted aliens did it. When a belief becomes part of who you are, what would make you admit being fooled?\n\nhttps://youtube.com/shorts/6Rx62gl7z68\nApp: https://apps.apple.com/us/app/mormon-news-roun…",
+      "postedAt": "2026-12-23T22:25:23.906421Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/subteron.bsky.social/post/3n57g2b45o626",
@@ -79,15 +88,6 @@ window.SOCIAL_FEED = {
       "handle": "@kr8vn8v.bsky.social",
       "text": "Not everything has to be explained to be extraordinary. A real Wiltshire crop circle, outlined clean on a soft cotton tee. Look up. Stay curious.\nhttps://creativenativethreads.com/product/crop-circle-t-shirt-82925-unisex-t-shirt/ #CropCircle #RootedInCalifornia",
       "postedAt": "2026-12-15T21:31:09.101000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n4prh7s4fcep",
-      "author": "Creative Native Threads",
-      "handle": "@kr8vn8v.bsky.social",
-      "text": "Crop circle geometry, lit from within by a California sunset. 🌞\n\nOtherworldly, but grounded. Soft 100% Airlume cotton, made to order.\n\nTake a look: https://creativenativethreads.com/product/crop-circle-70421-sunset-fusion-unisex-t-shirt/\n\n#CropCircle #RootedInCalifornia",
-      "postedAt": "2026-12-15T15:31:32.702000Z",
       "likes": 0
     }
   ]
