@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Same policy as the rest of the site (see labs/index.html for the reasoning).
+     Every script is an external same-origin file; nothing is fetched from
+     another host. blob: in img-src covers the PNG export link. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Fieldcraft: press your own crop circle into a living wheat field. Freehand, stake and rope, symmetry and mirror.">
+<title>Fieldcraft — Crop Circle Watch</title>
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<main id="stage" class="fc-stage">
+  <canvas id="field" aria-label="A wheat field seen from above. Draw on it to flatten the crop."></canvas>
+  <canvas id="overlay" tabindex="-1"></canvas>
+  <div id="ui"></div>
+  <div id="nogl" class="fc-nogl" hidden>
+    <p>Fieldcraft needs WebGL 2, which this browser has turned off or does not support.
+       Recent Chrome, Edge, Firefox and Safari all have it.</p>
+    <a href="../index.html">Back to Crop Circle Watch</a>
+  </div>
+  <noscript><div class="fc-nogl"><p>Fieldcraft is a drawing toy and needs JavaScript.</p></div></noscript>
+</main>
+
+<!-- Order matters: core first, the boot script last. To add a tool, shape or
+     ambient effect, drop its file in the matching folder and add one line here. -->
+<script src="js/core.js"></script>
+<script src="js/geom.js"></script>
+<script src="js/laymap.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/crops.js"></script>
+<script src="js/sun.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/overlay.js"></script>
+<script src="js/audio.js"></script>
+
+<script src="js/shapes/circle.js"></script>
+<script src="js/shapes/stroke.js"></script>
+<script src="js/shapes/plank.js"></script>
+<script src="js/shapes/polygon.js"></script>
+
+<script src="js/tools/toolkit.js"></script>
+<script src="js/tools/select.js"></script>
+<script src="js/tools/brush.js"></script>
+<script src="js/tools/shape-tools.js"></script>
+
+<script src="js/ambient/particles.js"></script>
+<script src="js/ambient/ground.js"></script>
+<script src="js/ambient/birds.js"></script>
+<script src="js/ambient/kite.js"></script>
+
+<script src="js/commissions.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<!-- the 3D reveal: a module, and three.js is only fetched when Reveal is pressed -->
+<script type="module" src="js/reveal3d.js"></script>
+</body>
+</html>

@@ -1780,6 +1780,13 @@ template{ display:none; }
    under the wordmark. Measure before lowering this — the old 860px value let
    the nav overlap the title through the whole 860–1165px range, which is what
    put "Dashboard" on top of the title. */
+/* Seven links on one row beside the wordmark: tightened so neither the title nor the tagline is clipped. */
+@media (min-width:1201px){
+  .site-nav{ column-gap:10px; }
+  .nav-link{ letter-spacing:0.05em; }
+  .header-controls{ gap:14px; }
+  .header-search .search-box{ width:193px; }
+}
 @media (max-width:1200px){
   .site-header-inner{ flex-wrap:wrap; align-items:flex-start; }
   .header-end{ flex:1 1 100%; align-items:stretch; }

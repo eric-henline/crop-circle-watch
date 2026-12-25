@@ -33,6 +33,10 @@ theme, and that restore is only real if the files are still here.
 | Newsreader | `newsreader-*.woff2` | [OFL-Newsreader.txt](OFL-Newsreader.txt) |
 | Fragment Mono | `fragment-mono-*.woff2` | [OFL-FragmentMono.txt](OFL-FragmentMono.txt) |
 
+**Fieldcraft (`play/`) now uses Bricolage Grotesque and Newsreader**: `play/play.css`
+declares their faces itself (the site pages still do not load them). Delete only
+Fragment Mono if the old theme is dropped; Bricolage and Newsreader must stay.
+
 If you decide the previous theme is never coming back, delete these ten
 `.woff2` files, their three `OFL-*.txt`, this table, and the restore block at
 the bottom of `theme.css` together — leaving the restore instructions without

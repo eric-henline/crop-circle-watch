@@ -31,3 +31,8 @@ push_log.txt
 # Python bytecode from running the helper scripts (fetch_social.py et al).
 __pycache__/
 *.py[cod]
+
+# Field map: photos we have no permission to publish. They stay on this Mac;
+# analytics/fieldmap/serve.py adds them to the local page only.
+map/photos_local/
+map/photos-local.js

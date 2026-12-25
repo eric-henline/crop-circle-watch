@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Same rule as the rest of the site: every script is a file from this repo and nothing
+     third-party loads until the visitor asks. The one exception is the "Satellite photo"
+     switch, which fetches Esri imagery only after it is turned on; that host is the only
+     outside one listed below. MapLibre's CSP build runs its worker from a file, so no blob:. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://server.arcgisonline.com; connect-src 'self' https://server.arcgisonline.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Field map — Crop Circle Watch</title>
+<meta name="description" content="Zoom from the whole country down to the field each crop circle was found in, with the formation drawn on the ground at its real size and angle.">
+<meta name="theme-color" content="#060a11">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="map.css?v=14">
+</head>
+<body>
+<div id="map" role="application" aria-label="Map of crop circle formations. Use the list to fly to one."></div>
+
+<header class="fm-top">
+  <a class="fm-home" href="../index.html">Crop Circle Watch</a>
+  <span class="fm-sep" aria-hidden="true">/</span>
+  <h1>Field map</h1>
+</header>
+
+<aside class="fm-panel" id="panel" aria-label="Formations">
+  <div class="fm-search">
+    <span class="fm-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="search" type="search" placeholder="Search the map" title="A name, place, year, coordinates or grid ref" aria-label="Search by name, place, year, coordinates or grid ref" autocomplete="off" spellcheck="false">
+    <button id="searchClear" type="button" aria-label="Clear search" title="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+    <button id="filterToggle" type="button" aria-expanded="false" aria-controls="filters" aria-label="Filter and sort" title="Filter and sort"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span id="filterCount" hidden></span></button>
+    <button id="panelToggle" type="button" aria-expanded="true" aria-controls="panelBody" aria-label="Hide the list" title="Hide the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  </div>
+  <div class="fm-scope" role="group" aria-label="Which ones to list">
+    <button id="scopeView" type="button" aria-pressed="true"><span>In view</span> <b></b></button><button id="scopeAll" type="button" aria-pressed="false"><span>All</span> <b></b></button>
+  </div>
+  <div id="panelBody">
+    <div class="fm-filters" id="filters" hidden>
+      <div class="fm-row"><label>Group by <select id="groupBy" autocomplete="off"><option value="year">Year</option><option value="county">County</option><option value="sure">Location</option><option value="none">No groups</option></select></label>
+      <label>Sort by <select id="sortBy" autocomplete="off"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="near">Nearest</option><option value="size">Largest</option><option value="name">Name</option></select></label></div>
+      <div class="fm-chips" role="group" aria-label="Location"><button type="button" class="fm-chip" data-f="where" data-v="site" aria-pressed="false">Exact field</button><button type="button" class="fm-chip" data-f="where" data-v="report" aria-pressed="false">General location</button></div>
+      <div class="fm-chips" role="group" aria-label="Year"><button type="button" class="fm-chip" data-f="era" data-v="2020s" aria-pressed="false">2020s</button><button type="button" class="fm-chip" data-f="era" data-v="2010s" aria-pressed="false">2010s</button><button type="button" class="fm-chip" data-f="era" data-v="2000s" aria-pressed="false">2000s</button><button type="button" class="fm-chip" data-f="era" data-v="1990s" aria-pressed="false">1990s</button><button type="button" class="fm-chip" data-f="era" data-v="older" aria-pressed="false">Before 1990</button></div>
+      <div class="fm-chips" role="group" aria-label="Size, exact fields only"><button type="button" class="fm-chip" data-f="size" data-v="s" aria-pressed="false">Under 50 m</button><button type="button" class="fm-chip" data-f="size" data-v="m" aria-pressed="false">50 to 100 m</button><button type="button" class="fm-chip" data-f="size" data-v="l" aria-pressed="false">Over 100 m</button></div>
+      <div class="fm-chips" role="group" aria-label="Has"><button type="button" class="fm-chip" data-f="has" data-v="glyph" aria-pressed="false">Has a drawing</button><button type="button" class="fm-chip" data-f="has" data-v="photo" aria-pressed="false">Has a photo</button></div>
+      <button class="fm-btn" id="filterReset" type="button">Reset</button>
+    </div>
+    <ol class="fm-list" id="siteList"></ol>
+    <ol class="fm-list" id="searchMore" aria-live="polite"></ol>
+    <details class="fm-key"><summary>Map key</summary>
+    <dl class="fm-legend">
+      <div><dt><span class="lg lg-site"></span></dt><dd>Crop circle on its exact field</dd></div>
+      <div><dt><span class="lg lg-other"></span></dt><dd>Crop circle, general location only</dd></div>
+      <div><dt><span class="lg lg-grid"></span></dt><dd>Published grid ref, where we moved off it</dd></div>
+      <div><dt><span class="lg lg-unc"></span></dt><dd>Likely area: exact spot not known</dd></div>
+    </dl></details>
+  </div>
+</aside>
+
+<section class="fm-card" id="card" hidden aria-live="polite">
+  <button class="fm-close" id="cardClose" type="button" aria-label="Close">Close</button>
+  <div class="fm-photo" id="cardFrame" tabindex="0" role="group" aria-label="Photo. Plus and minus zoom, arrow keys pan.">
+    <img id="cardPhoto" alt="" draggable="false">
+    <button class="fm-more" id="photoNext" type="button" hidden></button>
+    <div class="fm-photo-tools">
+      <button id="photoOut" type="button" aria-label="Zoom out of the photo">&minus;</button>
+      <button id="photoIn" type="button" aria-label="Zoom in to the photo">+</button>
+      <button id="photoBig" type="button" aria-label="View the photo full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+    </div>
+  </div>
+  <p class="fm-credit" id="cardCredit"></p>
+  <h2 id="cardTitle"></h2>
+  <p class="fm-meta" id="cardMeta"></p>
+  <p class="fm-badge" id="cardBadge"></p>
+  <p id="cardNote" class="fm-small"></p>
+  <details class="fm-small">
+    <summary id="cardHow">How it was placed</summary>
+    <p id="cardRot"></p>
+    <p id="cardSize"></p>
+  </details>
+  <p class="fm-links"><a id="cardSource" href="#" rel="noopener" target="_blank">Original report</a><a id="cardMaps" href="#" rel="noopener" target="_blank">Google Maps</a><button id="cardLink" type="button">Copy link</button></p>
+  <div class="fm-step">
+    <button class="fm-btn" id="prevSite" type="button">Previous</button>
+    <button class="fm-btn" id="nextSite" type="button">Next</button>
+  </div>
+</section>
+
+<dialog class="fm-big" id="big" aria-label="Full screen photo">
+  <div class="fm-photo" id="bigFrame" tabindex="0" role="group" aria-label="Photo. Plus and minus zoom, arrow keys pan.">
+    <img id="bigPhoto" alt="" draggable="false">
+    <button class="fm-more" id="bigNext" type="button" hidden></button>
+    <div class="fm-photo-tools">
+      <button id="bigOut" type="button" aria-label="Zoom out of the photo">&minus;</button>
+      <button id="bigIn" type="button" aria-label="Zoom in to the photo">+</button>
+      <button id="bigFit" type="button">Fit</button>
+    </div>
+  </div>
+  <p class="fm-credit" id="bigCredit"></p>
+  <button class="fm-close" id="bigClose" type="button" aria-label="Close the full screen photo" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<div class="fm-tools" role="group" aria-label="Map controls">
+  <button id="fullMap" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+  <button id="layers" type="button" aria-label="Layers" title="Layers" aria-expanded="false" aria-controls="layersMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg></button>
+  <button id="measure" type="button" aria-label="Measure distance" title="Measure distance" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5L15.5 3 21 8.5 8.5 21zM7 11.5l2 2M10 8.5l3 3M13 5.5l2 2"/></svg></button>
+  <button id="overview" type="button" aria-label="Whole country" title="Whole country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg></button>
+  <button id="north" type="button" aria-label="Turn north up" title="Turn north up"><svg viewBox="0 0 24 24" aria-hidden="true" id="needle"><path class="n" d="M12 3l3.5 9h-7z"/><path class="s" d="M12 21l-3.5-9h7z"/></svg></button>
+  <span class="fm-pair">
+    <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </span>
+  <div class="fm-layers" id="layersMenu" hidden>
+    <label class="fm-switch"><input type="checkbox" id="satToggle" autocomplete="off"><span>Satellite photo</span></label>
+    <p class="fm-note" id="satNote">Off: every map tile comes from this site. On: close-up photos load from Esri.</p>
+    <label class="fm-switch"><input type="checkbox" data-layer="glyphs" autocomplete="off" checked><span>Formation drawings</span></label>
+    <label class="fm-switch"><input type="checkbox" data-layer="labels" autocomplete="off" checked><span>Place names</span></label>
+    <label class="fm-switch"><input type="checkbox" data-layer="borders" autocomplete="off" checked><span>Borders</span></label>
+    <label class="fm-switch"><input type="checkbox" data-layer="others" autocomplete="off" checked><span>General locations</span></label>
+  </div>
+</div>
+
+<div class="fm-ruler" id="ruler" hidden>
+  <span id="rulerText" aria-live="polite"></span>
+  <button class="fm-btn" id="rulerUndo" type="button">Undo</button>
+  <button class="fm-btn" id="rulerDone" type="button">Done</button>
+</div>
+
+<div class="fm-spot" id="spot" role="group" aria-label="This spot" hidden>
+  <button id="spotLL" type="button" title="Copy coordinates"></button>
+  <button id="spotGrid" type="button" title="Copy grid ref"></button>
+  <button id="spotMeasure" type="button">Measure from here</button>
+  <button id="spotCentre" type="button">Centre the map here</button>
+  <a id="spotMaps" href="#" rel="noopener" target="_blank">Open in Google Maps</a>
+</div>
+
+<div class="fm-zoomband" id="zoomBand" aria-live="off"></div>
+
+<script src="../basemap.js"></script>
+<script src="overlays.js?v=2"></script>
+<script src="sites.js?v=17"></script>
+<script src="reports.js?v=4"></script>
+<script src="vendor/maplibre/maplibre-gl-csp.js"></script>
+<script src="photoview.js?v=1"></script>
+<script src="gridref.js?v=1"></script>
+<script src="tools.js?v=4"></script>
+<script src="general.js?v=5"></script>
+<script src="list.js?v=3"></script>
+<script src="map.js?v=32"></script>
+</body>
+</html>
