@@ -1660,7 +1660,9 @@ body.compact .brand-text h1,
 
 .footer-inner{
   display:grid;
-  grid-template-columns:1fr auto auto;
+  /* The menu gives way (it wraps), not the name: with an eighth link the old
+     1fr first column was crushed to one word per line. */
+  grid-template-columns:auto minmax(0, 1fr) auto;
   align-items:center;
   gap:var(--s-4) var(--s-6);
 }
@@ -1681,8 +1683,10 @@ body.compact .brand-text h1,
   text-transform:uppercase;
   color:var(--text-0);
   line-height:1.2;
+  white-space:nowrap;
 }
 .footer-tagline{
+  max-width:30ch;
   font-family:var(--font-mono);
   font-size:11px;
   letter-spacing:0.04em;
@@ -2099,4 +2103,88 @@ img.img-failed{ visibility:hidden; }
   .brand-text h1, .brand-text .brand-name, .lf-label{
     background:none; -webkit-text-fill-color:currentColor; animation:none;
   }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Micro-interactions, second set (picked on the same page). Each one      */
+/* moves once or only when touched; nothing here loops on its own.         */
+/* ---------------------------------------------------------------------- */
+
+/* Scope toggle: one highlight that slides (position set in app.js). */
+.scope-toggle{ position:relative; }
+.scope-toggle.has-pill::before{
+  content:""; position:absolute; top:3px; bottom:3px; left:0;
+  width:var(--pill-w); transform:translateX(var(--pill-x));
+  border-radius:999px; background:var(--accent);
+  transition:transform .3s cubic-bezier(.3,1.2,.5,1), width .3s;
+}
+.scope-toggle.has-pill .scope-btn.active{ background:none; }
+
+/* Filter chips: the chosen one gets a tick as well as the colour. */
+.chip.active::before{
+  content:"\2713"; content:"\2713" / "";
+  display:inline-block; margin-right:6px; font-weight:700;
+  animation:ccw-tick .3s cubic-bezier(.3,1.6,.5,1);
+}
+@keyframes ccw-tick{ from{ transform:scale(0); } }
+
+/* Text links: the line grows from the centre. Footer links: a wavy line. */
+.card-source, .card-detail-list a, .social-view-link, .about-meta a, main p a:not([class]){
+  background:linear-gradient(currentColor, currentColor) 50% 100% / 0 1px no-repeat;
+  transition:background-size .25s ease-out;
+}
+.card-source:hover, .card-detail-list a:hover, .social-view-link:hover, .about-meta a:hover, main p a:not([class]):hover,
+.card-source:focus-visible, .card-detail-list a:focus-visible, .social-view-link:focus-visible, .about-meta a:focus-visible, main p a:not([class]):focus-visible{
+  text-decoration:none; background-size:100% 1px;
+}
+.footer-nav a{
+  border-bottom:0;
+  text-decoration:underline wavy 1px transparent; text-underline-offset:5px;
+  transition:color .18s ease, text-decoration-color .25s ease;
+}
+.footer-nav a:hover, .footer-nav a:focus-visible{ text-decoration:underline wavy 1px var(--accent); }
+
+/* Play: the ring pulses twice when pointed at, then rests. */
+.play-overlay::after, .video-thumb-overlay::after{
+  content:""; position:absolute; top:50%; left:50%;
+  width:46px; height:46px; margin:-23px 0 0 -23px;
+  border:2px solid var(--accent); border-radius:50%;
+  opacity:0; pointer-events:none;
+}
+.video-thumb-overlay::after{ width:32px; height:32px; margin:-16px 0 0 -16px; }
+@media (hover:hover) and (pointer:fine){
+  .media-thumb-btn:hover .play-overlay::after, .video-thumb:hover .video-thumb-overlay::after{ animation:ccw-pulse .9s ease-out 2; }
+}
+@keyframes ccw-pulse{ from{ opacity:.8; transform:none; } to{ opacity:0; transform:scale(1.7); } }
+
+/* Share: a 12px icon like the date and source beside it; the arrow lifts. */
+.card-share .share-label{ display:inline-flex; align-items:center; gap:5px; }
+.card-share svg{ width:12px; height:12px; overflow:visible; }
+.share-arrow{ transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
+.card-share:hover .share-arrow, .card-share:focus-visible .share-arrow{ transform:translateY(-3px); }
+.card-share.is-done .share-arrow{ transform:translateY(-12px); }
+
+/* Timeline days fade up as they scroll in. Tied to scroll position by the
+   browser itself, so no script can leave a day hidden; browsers without
+   view() simply show every day. */
+@media screen and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .day-section{
+      animation:ccw-fade-up linear both;
+      animation-timeline:view(); animation-range:entry 0px entry 140px;
+    }
+  }
+}
+@keyframes ccw-fade-up{ from{ opacity:.15; transform:translateY(16px); } }
+
+@media (prefers-reduced-motion:reduce){
+  .scope-toggle.has-pill::before, .share-arrow, .card-source, .card-detail-list a, .social-view-link, .about-meta a, main p a:not([class]){ transition:none; }
+  .chip.active::before{ animation:none; }
+  .media-thumb-btn:hover .play-overlay::after, .video-thumb:hover .video-thumb-overlay::after{ animation:none; }
+  .card-share .share-arrow, .card-share:hover .share-arrow{ transform:none; }
+}
+@media (forced-colors:active){
+  .card-source:hover, .card-detail-list a:hover, .social-view-link:hover, .about-meta a:hover, main p a:not([class]):hover{ text-decoration:underline; }
+  .scope-toggle.has-pill::before{ background:Highlight; forced-color-adjust:none; }
+  .scope-toggle.has-pill .scope-btn.active{ color:HighlightText; forced-color-adjust:none; }
 }

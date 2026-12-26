@@ -24,6 +24,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2026-07-11-roundway-hill.png",
+  "gv": "cfcf724d33",
   "thumb": "glyphs/2026-07-11-roundway-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -69,6 +70,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2026-07-05-zeals-knoll.png",
+  "gv": "a45dee595b",
   "thumb": "glyphs/2026-07-05-zeals-knoll_thumb.png",
   "photo": "",
   "corners": [
@@ -114,6 +116,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 50,
   "glyph": "glyphs/2026-06-25-etchilhampton.png",
+  "gv": "5eb02f3986",
   "thumb": "glyphs/2026-06-25-etchilhampton_thumb.png",
   "photo": "",
   "corners": [
@@ -159,6 +162,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2026-06-15-great-wishford.png",
+  "gv": "a7e80c8191",
   "thumb": "glyphs/2026-06-15-great-wishford_thumb.png",
   "photo": "",
   "corners": [
@@ -204,6 +208,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2026-05-22-white-sheet-downs.png",
+  "gv": "fb9aaff703",
   "thumb": "glyphs/2026-05-22-white-sheet-downs_thumb.png",
   "photo": "",
   "corners": [
@@ -249,6 +254,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 100,
   "glyph": "glyphs/2026-04-29-waden-hill.png",
+  "gv": "c9281f0c9f",
   "thumb": "glyphs/2026-04-29-waden-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -294,6 +300,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2025-07-12-beech-clump.png",
+  "gv": "8d8ca8da20",
   "thumb": "glyphs/2025-07-12-beech-clump_thumb.png",
   "photo": "",
   "corners": [
@@ -339,6 +346,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2025-06-28-ware-lyme-regis.png",
+  "gv": "4fe2376f62",
   "thumb": "glyphs/2025-06-28-ware-lyme-regis_thumb.png",
   "photo": "",
   "corners": [
@@ -384,6 +392,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2025-06-22-hackpen-hill.png",
+  "gv": "c784bed159",
   "thumb": "glyphs/2025-06-22-hackpen-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -429,6 +438,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2025-06-08-falkners-circle.png",
+  "gv": "4850a6cca8",
   "thumb": "glyphs/2025-06-08-falkners-circle_thumb.png",
   "photo": "",
   "corners": [
@@ -474,6 +484,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2025-05-15-sutton-veny.png",
+  "gv": "865b73b76b",
   "thumb": "glyphs/2025-05-15-sutton-veny_thumb.png",
   "photo": "",
   "corners": [
@@ -519,6 +530,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2024-08-08-etchilhampton.png",
+  "gv": "0dd9d15eeb",
   "thumb": "glyphs/2024-08-08-etchilhampton_thumb.png",
   "photo": "",
   "corners": [
@@ -564,6 +576,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2024-07-14-normanton-down.png",
+  "gv": "42f024f03f",
   "thumb": "glyphs/2024-07-14-normanton-down_thumb.png",
   "photo": "",
   "corners": [
@@ -609,6 +622,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2024-06-30-stonehenge-visitor-centre.png",
+  "gv": "c8fbe59d49",
   "thumb": "glyphs/2024-06-30-stonehenge-visitor-centre_thumb.png",
   "photo": "",
   "corners": [
@@ -654,6 +668,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2024-06-12-wilton-windmill.png",
+  "gv": "951a467848",
   "thumb": "glyphs/2024-06-12-wilton-windmill_thumb.png",
   "photo": "",
   "corners": [
@@ -699,6 +714,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2023-08-10-cley-hill.png",
+  "gv": "9459d0efb3",
   "thumb": "glyphs/2023-08-10-cley-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -744,6 +760,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2023-07-30-combe-hill.png",
+  "gv": "05a38bdf8a",
   "thumb": "glyphs/2023-07-30-combe-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -789,6 +806,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 25,
   "glyph": "glyphs/2023-07-16-cakebole.png",
+  "gv": "f4ee06289c",
   "thumb": "glyphs/2023-07-16-cakebole_thumb.png",
   "photo": "",
   "corners": [
@@ -834,6 +852,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2023-07-07-norton-bavant.png",
+  "gv": "0bd1ed88b9",
   "thumb": "glyphs/2023-07-07-norton-bavant_thumb.png",
   "photo": "",
   "corners": [
@@ -879,6 +898,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 40,
   "glyph": "glyphs/2022-08-03-woodborough-hill.png",
+  "gv": "bd11ff26de",
   "thumb": "glyphs/2022-08-03-woodborough-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -924,6 +944,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2022-06-19-hackpen-hill.png",
+  "gv": "cb4f15b019",
   "thumb": "glyphs/2022-06-19-hackpen-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -969,6 +990,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2021-07-07-okeford-fitzpaine.png",
+  "gv": "d6582e8408",
   "thumb": "glyphs/2021-07-07-okeford-fitzpaine_thumb.png",
   "photo": "",
   "corners": [
@@ -1014,6 +1036,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2021-06-21-rodfield-lane.png",
+  "gv": "876d0380a6",
   "thumb": "glyphs/2021-06-21-rodfield-lane_thumb.png",
   "photo": "",
   "corners": [
@@ -1059,6 +1082,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2019-07-28-clear-wood.png",
+  "gv": "0b8f1c570a",
   "thumb": "glyphs/2019-07-28-clear-wood_thumb.png",
   "photo": "",
   "corners": [
@@ -1104,6 +1128,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2019-07-03-yarnbury-castle.png",
+  "gv": "b280ef2bf4",
   "thumb": "glyphs/2019-07-03-yarnbury-castle_thumb.png",
   "photo": "",
   "corners": [
@@ -1149,6 +1174,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2018-07-02-waden-hill.png",
+  "gv": "b26c5acff7",
   "thumb": "glyphs/2018-07-02-waden-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -1194,6 +1220,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2018-06-17-winterbourne-stoke.png",
+  "gv": "567b9ea607",
   "thumb": "glyphs/2018-06-17-winterbourne-stoke_thumb.png",
   "photo": "",
   "corners": [
@@ -1239,6 +1266,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2017-07-18-cley-hill.png",
+  "gv": "18bb1348e8",
   "thumb": "glyphs/2017-07-18-cley-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -1284,6 +1312,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2017-06-26-thorn-hill.png",
+  "gv": "063732f7cc",
   "thumb": "glyphs/2017-06-26-thorn-hill_thumb.png",
   "photo": "",
   "corners": [
@@ -1329,6 +1358,7 @@ window.MAP_SITES = [
   "more_photos": [],
   "uncertainty_m": 0,
   "glyph": "glyphs/2016-05-06-hill-barn.png",
+  "gv": "af0740b8cc",
   "thumb": "glyphs/2016-05-06-hill-barn_thumb.png",
   "photo": "",
   "corners": [
@@ -1381,6 +1411,7 @@ window.MAP_SITES = [
   ],
   "uncertainty_m": 0,
   "glyph": "glyphs/stonehenge.png",
+  "gv": "118aa81772",
   "thumb": "glyphs/stonehenge_thumb.png",
   "photo": "photos/stonehenge.jpg",
   "corners": [

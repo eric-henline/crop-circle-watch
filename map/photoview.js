@@ -1,4 +1,4 @@
-/* A pan-and-zoom window onto one photo. Used twice: in the formation card and in the enlarged view.
+/* A pan-and-zoom window onto one photo, used for the full size view.
    Wheel or pinch zooms, drag pans. Scrolling is only taken over while it does something: with the
    whole photo showing, a scroll down (or a one-finger swipe) moves the page as usual. */
 window.PhotoView = function (frame, img, opts) {
@@ -37,8 +37,6 @@ window.PhotoView = function (frame, img, opts) {
     var out = e.deltaY > 0;
     if (out ? k <= 1 : k >= MAX) { if (e.ctrlKey || k > 1) e.preventDefault(); return; }
     if (!e.deltaY) return;
-    // Scrolling back up past the photo: let the panel finish scrolling before zoom takes over.
-    if (!e.ctrlKey && k <= 1 && opts.scroller && opts.scroller.scrollTop > 0) return;
     e.preventDefault();
     var d = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
     d = Math.max(-120, Math.min(120, d));

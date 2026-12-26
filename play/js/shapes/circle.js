@@ -1,5 +1,5 @@
 /* Shape: circle (filled disc) or ring (band of width `thick` centred on r).
-   Laid as a tangential swirl, the way a stake-and-rope circle is walked. */
+   Laid in concentric rings, the way a stake-and-rope circle is walked. */
 (function () {
   'use strict';
   var G = CC.geom, TAU = Math.PI * 2;
@@ -29,8 +29,7 @@
     },
     rasterize: function (ctx, o, paint) {
       path(ctx, o);
-      ctx.fillStyle = paint.swirl(ctx, o.cx, o.cy, o.spin || 1);
-      ctx.fill('evenodd');
+      paint.rings(ctx, o.cx, o.cy, o.spin || 1, Math.max(0.01, outer(o)), !o.ring);
     },
     outline: path,
     bounds: function (o) {

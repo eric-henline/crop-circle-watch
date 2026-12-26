@@ -16,6 +16,9 @@ window.MapTools = function (o) {
   }
   map.on('zoom', syncZoom); syncZoom();
   $('north').addEventListener('click', function () { map.easeTo({ bearing: 0, pitch: 0, duration: reduce ? 0 : 300 }); });
+  // Like other maps: the compass is only there while north is not up.
+  function syncNorth() { $('north').hidden = Math.abs(map.getBearing()) < 0.5; }
+  map.on('rotate', syncNorth); map.on('moveend', syncNorth); syncNorth();
   map.on('rotate', function () { $('needle').style.transform = 'rotate(' + -map.getBearing() + 'deg)'; });
   var root = document.documentElement;
   if (!document.fullscreenEnabled) $('fullMap').hidden = true;       // iPhones only allow it for video

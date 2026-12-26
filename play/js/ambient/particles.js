@@ -27,7 +27,7 @@
     var R = CC.renderer, cam = CC.camera, F = CC.FIELD;
     if (CC.reducedMotion || cam.proj || (CC.reveal3d && CC.reveal3d.active)) return;
     if (cam.mpp > 0.3) return;   // too far out to see a bit of straw
-    var g = Math.max(0, (R.gustLocal || 0) - 0.12);
+    var g = Math.max(0, CC.wind.local - 0.12);
     owed += dt * g * 110;
     airCount = 0; for (var i = 0; i < parts.length; i++) if (parts[i].air) airCount++;
     while (owed >= 1) {
@@ -46,7 +46,7 @@
   CC.registerAmbient({
     id: 'particles',
     update: function (dt) {
-      var w = CC.renderer.windDir || [1, 0];
+      var w = CC.wind.dir;
       blow(dt, w);
       for (var i = parts.length - 1; i >= 0; i--) {
         var p = parts[i];

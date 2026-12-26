@@ -2,8 +2,9 @@
    core.js: the CC namespace. Registries, event bus, settings, the document
    and its undo history. Knows nothing about any specific tool or shape.
 
-   Load order (index.html): core, geom, laymap, camera, renderer, overlay,
-   audio, shapes/*, tools/*, ambient/*, ui, app.
+   Load order (index.html): core, geom, laymap, camera, crops, sun, wind,
+   glsl/*, renderer, overlay, audio, shapes/*, tools/*, ambient/*, ui, app.
+   reveal3d is a module, and fetches field3d/* only when 3D is first wanted.
    ========================================================================== */
 (function () {
   'use strict';

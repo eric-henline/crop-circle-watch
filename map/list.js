@@ -5,21 +5,22 @@ window.SiteList = function (o) {
   'use strict';
   var map = o.map, items = o.items, $ = function (id) { return document.getElementById(id); };
   var ol = $('siteList'), box = $('filters'), query = null, scope = 'view', drawn = '', currentId = '';
-  var DEF = { group: 'year', sort: 'new' }, f = { group: DEF.group, sort: DEF.sort, where: {}, era: {}, has: {}, size: {} };
+  var DEF = { group: 'year', sort: 'best' }, f = { group: DEF.group, sort: DEF.sort, where: {}, land: {}, era: {}, has: {}, size: {} };
   var COUNTIES = ['Wiltshire', 'Hampshire', 'Dorset', 'Somerset', 'Oxfordshire', 'Berkshire', 'Cambridgeshire', 'Essex', 'Surrey', 'Hertfordshire',
-    'Buckinghamshire', 'Worcestershire', 'Gloucestershire', 'Staffordshire', 'Kent', 'Sussex', 'Devon', 'Scotland'];
+    'Buckinghamshire', 'Worcestershire', 'Gloucestershire', 'Staffordshire', 'Warwickshire', 'Bedfordshire', 'Kent', 'Sussex', 'Devon', 'Scotland'];
   function el(tag, cls, s) { var e = document.createElement(tag); if (cls) e.className = cls; if (s) e.textContent = s; return e; }
   items.forEach(function (x) {
-    x.county = COUNTIES.filter(function (c) { return x.place.indexOf(c) >= 0; }).pop() || 'Elsewhere';
+    x.land = x.country ? 'abroad' : 'uk';
+    x.county = x.country || COUNTIES.filter(function (c) { return x.place.indexOf(c) >= 0; }).pop() || 'Elsewhere in the UK';
     x.era = !x.year ? '' : x.year >= 2020 ? '2020s' : x.year >= 2010 ? '2010s' : x.year >= 2000 ? '2000s' : x.year >= 1990 ? '1990s' : 'older';
     x.band = !x.size ? '' : x.size < 50 ? 's' : x.size <= 100 ? 'm' : 'l';
-    x.find = [x.name, x.place, x.when, x.year || ''].join(' ');
+    x.find = [x.name, x.place, x.country, x.when, x.year || ''].join(' ');
   });
 
   // ---- which ones
   function any(set) { return Object.keys(set).some(function (k) { return set[k]; }); }
   function passes(x) {
-    return (!any(f.where) || f.where[x.type]) && (!any(f.era) || f.era[x.era]) && (!any(f.size) || f.size[x.band]) &&
+    return (!any(f.where) || f.where[x.type]) && (!any(f.land) || f.land[x.land]) && (!any(f.era) || f.era[x.era]) && (!any(f.size) || f.size[x.band]) &&
            (!f.has.glyph || x.glyph) && (!f.has.photo || x.photo);
   }
   function km(a, c) {
@@ -29,7 +30,9 @@ window.SiteList = function (o) {
   function inView(x, v) { var p = map.project([x.lon, x.lat]); return p.x >= v.left && p.x <= v.right && p.y >= v.top && p.y <= v.bottom; }
 
   // ---- order and groups
+  function worth(x) { return x.type !== 'report' ? 0 : x.glyph ? 1 : x.photo ? 2 : 3; }      // most to look at first
   var SORT = {
+    best: function (a, b) { return worth(a) - worth(b); },
     'new': function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; },
     old: function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; },
     name: function (a, b) { return a.name.localeCompare(b.name); },
@@ -39,7 +42,7 @@ window.SiteList = function (o) {
   var SURE = { site: ['Exact field', 0], report: ['General location', 1], monument: ['Monument', 2] };
   function groupOf(x) {
     if (f.group === 'sure') return SURE[x.type];
-    if (f.group === 'county') return [x.county, x.county === 'Elsewhere' ? '~' : x.county];
+    if (f.group === 'county') return [x.county, x.county === 'Elsewhere in the UK' ? '~' : (x.country ? '}' : '') + x.county];
     if (f.group === 'year') return x.type === 'monument' ? ['Monument', 9999] : [String(x.year || 'Year unknown'), f.sort === 'old' ? x.year : -x.year];
     return ['', 0];
   }
@@ -87,7 +90,7 @@ window.SiteList = function (o) {
     if ($('panel').classList.contains('closed')) { o.openPanel(); box.hidden = false; } else box.hidden = !box.hidden;
     this.setAttribute('aria-expanded', String(!box.hidden)); if (!box.hidden) $('panelBody').scrollTop = 0; });
   function sync() {
-    var n = ['where', 'era', 'has', 'size'].reduce(function (t, k) { return t + Object.keys(f[k]).filter(function (v) { return f[k][v]; }).length; }, 0);
+    var n = ['where', 'land', 'era', 'has', 'size'].reduce(function (t, k) { return t + Object.keys(f[k]).filter(function (v) { return f[k][v]; }).length; }, 0);
     box.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!f[b.dataset.f][b.dataset.v])); });
     $('filterCount').textContent = n || ''; $('filterCount').hidden = !n; $('filterReset').disabled = !n && f.group === DEF.group && f.sort === DEF.sort;
     $('groupBy').value = f.group; $('sortBy').value = f.sort;
@@ -103,7 +106,7 @@ window.SiteList = function (o) {
     if (/name|size|near/.test(f.sort)) f.group = 'none'; else if (f.group === 'none') f.group = 'year';     // a ranking reads best as one list
     sync();
   });
-  $('filterReset').addEventListener('click', function () { f = { group: DEF.group, sort: DEF.sort, where: {}, era: {}, has: {}, size: {} }; sync(); });
+  $('filterReset').addEventListener('click', function () { f = { group: DEF.group, sort: DEF.sort, where: {}, land: {}, era: {}, has: {}, size: {} }; sync(); });
   map.on('moveend', function () { draw(); });
 
   return {

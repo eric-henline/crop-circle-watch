@@ -50,7 +50,11 @@ play/
   js/core.js            CC namespace: registries, event bus, document store, undo
   js/geom.js            vectors, 2x3 affine matrices, symmetry instances, hit helpers
   js/laymap.js          rasterises the document into the lay map (R = laid, GB = lay direction)
-  js/renderer.js        WebGL2 field shader (crop, wind, clouds, shadows, time of day)
+  js/wind.js            CC.wind: direction, strength, gusts; read by both views, the birds and the sound
+  js/glsl/              shader code: noise, wind and land (shared with 3D), field2d (the top view)
+  js/renderer.js        draws the top view with glsl/field2d.js
+  js/reveal3d.js        CC.reveal3d, the way in to 3D; fetches field3d/ on first use
+  js/field3d/           the 3D view, one part to a file (section 17)
   js/camera.js          pan/zoom, screen<->world
   js/overlay.js         2D overlay canvas: guides, selection, previews, ambient layers
   js/audio.js           WebAudio synth (wind bed, crunch, thunk); no sound files
@@ -224,7 +228,7 @@ from far away; no birds in 3D yet; drawing happens in 2D only.
 
 **3D button / D key** puts the whole game in 3D: same tools, same document, undo, symmetry.
 - `CC.camera.proj`: while set, camera.js sends toWorld/toScreen/zoomAt/pan/animateTo to the 3D view
-  (reveal3d.js `PROJ`), and keeps `cam.mpp` at the 3D metres-per-pixel near the target. Tools are unchanged.
+  (field3d/orbit.js `projection`), and keeps `cam.mpp` at the 3D metres-per-pixel near the target. Tools are unchanged.
 - Picking: ray from the camera, marched onto the baked crop surface (`heightAt`), 4 iterations.
 - Controls: left = tool; right-drag or two-finger scroll = turn; wheel / pinch = zoom toward the cursor;
   Space- or middle-drag = move. Reveal from 3D plays in place and hands the view back.
@@ -298,7 +302,7 @@ Plan and research: `PLAN_ui-and-play_2026-12-19.md`.
   - Not done: springback, honami bands (patchy ripple was chosen earlier), directional wind sound.
 
 ## 13. Neighbouring fields and hedgerows (2026-12-20)
-- `neighbour()` (renderer.js, shared with 3D as `CC.renderer.GLSL_LAND`): five field kinds, each with a row
+- `neighbour()` (renderer.js, shared with 3D as `CC.glsl.land`): five field kinds, each with a row
   direction and a 12-18 m headland where the rows turn to run around the field. Pasture (tussocks, sheep tracks,
   sheep), mown hay (light/dark mower bands, windrows), ploughed or drilled soil (furrows, plough lands, green rows,
   tramlines), stubble (straw rows, swaths or round bales with shadows), ripening cereal (rows, tramlines, gust sheen).
@@ -322,6 +326,79 @@ Plan and research: `PLAN_ui-and-play_2026-12-19.md`.
   just outside a lay lean out over it (from the lay gradient). Laid stalks kink at the first node and their tips
   follow the swirl. Ears nod by crop (`uNod`: wheat 0.35, barley 0.75, rape 0.05, maize 0, grass 0.5).
 - GLSL gotcha: `patch` is a reserved word in GLSL ES 3.0.
+
+## 15. Wind from footage, countryside, clouds (2026-12-24)
+- **Reference** (Wikimedia Commons): "Wind waves in a corn field in Germany.webm", "ASMR field of wheat - nature.webm";
+  also looked at "Calmly waving grass and flowers.ogv", "Eragrostis Curvula Grass Blown by Wind.webm".
+- **What it shows**: many small patches a few metres across, a dark edge paired with a bright one, wider than deep, gone
+  in 1-2 s; the crop springs back once. Brightness autocorrelation in 1/6 s steps: 1 .61 .10 -.28 -.43 -.39 -.23 -.05 .03;
+  flicker 1.0-1.2 %. Ours: 1 .76 .27 -.13 -.36 -.48 -.47 -.34 -.17 .03; 1.1 %. Near stalks spring at 1.4-2 Hz.
+  Wave SPEED could not be measured (no scale, moving camera): 4.4 m/s is a guess.
+- **Model**: `puffs()` in glsl/wind.js adds short-lived ringing patches on top of `gustField`. `windAt` returns
+  -0.25..1 (negative on the backswing); `slope` is the puffs alone. Both views use them.
+- **Wind map** (3D): `paintWind()` bakes bend, puffs and gust into a 640 px half-float map once a frame; stalks, canopy
+  and leaves read it (`windHere`). Low view: 37.6 -> about 10-15 ms a frame, together with 8 stalk segments and
+  half-rate shadows.
+- **Trees**: four habits (oak, ash, lime, hawthorn), leaf sprays through the depth of each bough, light through leaves,
+  cores that break into leaves up close. Hedges are full to the ground.
+- **Far country**: `hill()` lifts the land past 530 m; about 22 copses and hedge lines, one lumpy shape in four quarters.
+- **Clouds**: `CLOUD_F` ray-marches cumulus (900-1900 m) into a 1536x448 sky map, 1/24 per frame, and the sky fades
+  between finished maps. Skipped when the camera looks down. Coverage varies by day. Shadows cross the 3D field with the
+  same formula as the 2D view (replaced in section 16).
+- **Lay walls** (3D): grid vertices near an outline slide onto it, so edges follow the curve instead of stepping.
+- **Checking**: load `lab/wind-boot.js` in the game page, wait for `setupDone`, then `WC.repeat` (autocorrelation, flicker),
+  `sheet([[crop, hour, view, time], ...], height)` (four views at once), `med()` (ms a frame). It changes the crop, hour and
+  wind settings: put them back. The lab folder is not published, apart from `vendor/`.
+
+## 16. Adjustable wind, second realism pass (2026-12-25)
+- **Numbers** live in `js/wind-settings.js` (`CC.WIND`); shaders read them as `W_name` from `uW[19]`, in the file's order.
+  `CC.wind.set(o)` changes them live, `CC.wind.send(x, y, strength)` starts one gust, `CC.timeScale` slows the wind clock.
+- **Gusts** (`gustBody`): fingers along the front, strongest just behind it, long streaks inside, and stalks at the flanks
+  pushed outward (`gustSide`, alpha of the 3D wind map). The CPU copy used for sound leaves out fingers and streaks.
+- While drawing, the 3D view uses the 2D clock (`CC.wind.time`), so the sound matches the gust on screen. Test scripts set
+  `S.freeClock` to pin the time themselves.
+- After the change: autocorrelation 1 .75 .28 -.14 -.43 -.57 -.53 -.35 -.15; flicker 1.1 %.
+- **Trees**: leaves in tufts, each lit on top and dark beneath, darker where boughs meet; trunk and limbs (`limbs()`);
+  alpha restored with distance so far crowns stay full. Copses have leaf cards too.
+- **Clouds**: billows from a tiling 64^3 cell-noise texture (`puffTexture`), 34 m steps, map 3072x768 over 128 frames
+  (phones 1536x448 over 64). The sky slides each finished map with the wind (`cloudUV`), so slow painting does not blur.
+  Ground shadows now come from the same clouds (`cloudOver`) in 3D; the 2D view keeps its own pattern.
+- **Crops**: `uForm` 1 = rape (petals cut out in the shader), 2 = maize (pointed, arching, ribbed leaves).
+- Gotcha: a negative colour into `pow()` gives NaN, seen as white sparkles; `lin()` clamps.
+
+## 17. The 3D view in modules, laid crop and rape (2026-12-25)
+`field3d/view.js` builds the parts and runs the frame; `view` is the object they share.
+
+| File | What it does |
+| --- | --- |
+| `settings.js`, `uniforms.js` | quality steps and small maths; every shared shader value |
+| `glsl.js`, `crop-material.js`, `pass.js` | `splice()` into three's shaders (a missing piece throws); crop materials; painting into a map |
+| `field-maps.js` | wind (512 px) and cloud shade (128 px) over the field, once a frame |
+| `ground.js` + `.glsl.js` | the field as a height map in 10 x 10 tiles, and its upkeep while drawing |
+| `stalks.js` + `.glsl.js`, `far-stalks.js`, `rape.glsl.js`, `lay.glsl.js` | real plants near the camera; the rape plant; flattened crop |
+| `land.js`, `plants.js`, `foliage.js`, `leaves.js` | farmland; where trees and hedges stand; their shapes; their materials |
+| `sky.js`, `light.js`, `orbit.js`, `guides.js` | sky and clouds; sun and shadows; camera; the tools' guides |
+
+- **Laid crop** (from close-up and overhead photographs): a circle lies in concentric rings a board (0.9 m) wide, 2 degrees
+  off the ring, and only its middle turns in to a whorl (`paint.rings()` in laymap.js). R in the lay map dips from 255 to
+  224 at each join; `lapAt()` draws the line there, and anything above 127 still counts as flattened. Within the rings,
+  stems lie in curved locks lapped over one another, each within 5 degrees of the lay (`layFan()` turns the painted locks
+  and the real stalks alike). Half way between the lay at a lock and at the pixel is the chord of their arc: that bends it.
+- **Standing crop, near to far**: `stalks.js` (dense, to 11 m), then `far-stalks.js` (to 95 m: 8 m patches, one geometry in
+  random order, so fewer and broader plants with distance), over the height map, which sinks 30% between them. Stalks are
+  up or down, nothing between: an earlier version leaned the edge stalks over the lay, and it looked wrong.
+- **Strong gusts**: `bendOf()` in glsl/wind.js adds up to 22 degrees above a bend of 0.25 and leaves light wind alone. The
+  dial is `strongPush`. The height map takes half of the extra, as a sheet would fold.
+- **Rape** is cut out of a 17 cm ribbon in the fragment shader: buds, four-petalled flowers, pods, leaves.
+- **Cost of the far stalks and rings** (ms a frame, 988 x 1113, against the version before, same minute): low 10.4 to 12.3,
+  walls 12.9 to 14.8, laid 14.8 to 15.7, rape 16.4 to 18.7.
+- **Speed before that** (ms a frame, 1027 x 1093, quality 1, same busy Mac): laid close 14.3 to 10.3, laid middle distance 13.8 to
+  10.1, low 11.4 to 8.1, drone 13.7 to 9.9. From: tiles out of view skipped, a third of the leaves on plants beyond our own hedges, no
+  detail worked out where it cannot show, guides sent to the GPU only when something moved.
+- **Gotchas**: `#ifdef` looks only at what is above it, so a define made in a later chunk is silently off (it had hidden
+  barley's awns and rape's flowers): `LIT` is now set on the material. Materials built by one function need
+  `customProgramCacheKey`, or three.js gives them all the first one's program.
+- `lab/render-check.js` compares 13 fixed views before and after a change. The split into modules changed none of them.
 
 ## Loading designs safely (2026-12-24)
 

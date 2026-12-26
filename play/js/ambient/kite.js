@@ -76,7 +76,7 @@
         }
         return;
       }
-      var k = kite, w = CC.renderer.windDir || [1, 0];
+      var k = kite, w = CC.wind.dir;
       k.t += dt;
       // the thermal drifts downwind
       k.cx += w[0] * 1.2 * dt; k.cy += w[1] * 1.2 * dt;

@@ -1,7 +1,9 @@
 /* laymap.js: rasterises the document into the lay map the field shader reads.
 
    One 2048x2048 canvas covers the whole field (11.7 cm per pixel).
-     R      0 = standing crop, 255 = flattened
+     R      0 = standing crop, 224 to 255 = flattened. A round lay is walked in
+            rings a board wide: R dips to 224 at each join, where the shaders
+            draw the line of one ring lapping the next
      G, B   lay direction: 128 + 127*cos(a), 128 + 127*sin(a)
    The background is rgb(0,128,128): standing, zero direction vector, so an
    anti-aliased edge fades the direction toward zero instead of skewing it.
@@ -82,13 +84,40 @@
     neutral: NEUTRAL,
     // flat colour for a lay direction (radians)
     dir: function (a) { return this.mode === 'plant' ? NEUTRAL : dirColor(a); },
-    // tangential swirl around (cx, cy); spin +1 clockwise, -1 anticlockwise
-    swirl: function (c, cx, cy, spin) {
+    // stalks lying round (cx, cy); spin +1 clockwise, -1 anticlockwise; inward
+    // is how far (radians) they turn from the ring toward the centre
+    swirl: function (c, cx, cy, spin, inward) {
       if (this.mode === 'plant') return NEUTRAL;
       var g = c.createConicGradient(0, cx, cy), N = 48;
-      var off = (spin < 0 ? -1 : 1) * (Math.PI / 2 + 0.22); // slight inward spiral
+      var off = (spin < 0 ? -1 : 1) * (Math.PI / 2 + inward);
       for (var i = 0; i <= N; i++) g.addColorStop(i / N, dirColor(i / N * Math.PI * 2 + off));
       return g;
+    },
+    /* Lay the current path in concentric rings, as in overhead photographs of
+       real circles; only the middle of a full disc turns in, to a whorl. */
+    rings: function (c, cx, cy, spin, R, whorl) {
+      c.fillStyle = this.swirl(c, cx, cy, spin, 0.03);
+      c.fill('evenodd');
+      if (this.mode === 'plant') return;
+      var BOARD = 0.9, g = c.createRadialGradient(cx, cy, 0, cx, cy, R);
+      for (var r = 0, k = 0; r < R; k++) {
+        var next = Math.min(R, r + BOARD * (0.85 + 0.3 * Math.abs(Math.sin(k * 12.9898 + R))));
+        // a soft dip at each join, wider than the map's pixels so it stays round
+        var soft = Math.min(0.32, (next - r) / 2);
+        g.addColorStop((r + (r ? soft : 0)) / R, 'rgb(255,255,255)');
+        g.addColorStop((next - soft) / R, 'rgb(255,255,255)');
+        g.addColorStop(next / R, 'rgb(224,255,255)');
+        r = next;
+      }
+      c.save();
+      c.globalCompositeOperation = 'multiply';   // only R is below full, so the direction in G and B stays
+      c.fillStyle = g; c.fill('evenodd');
+      c.restore();
+      if (!whorl) return;
+      [[1.3, 0.14], [0.95, 0.32], [0.6, 0.6], [0.3, 1.0]].forEach(function (w) {
+        c.fillStyle = paint.swirl(c, cx, cy, spin, w[1]);
+        c.beginPath(); c.arc(cx, cy, w[0] * Math.min(1, R / 3), 0, Math.PI * 2); c.fill();
+      });
     }
   };
 

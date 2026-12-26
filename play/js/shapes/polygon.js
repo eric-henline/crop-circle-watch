@@ -59,8 +59,8 @@
           ctx.beginPath(); ctx.moveTo(o.cx, o.cy); ctx.lineTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.closePath();
           ctx.fill(); ctx.stroke();
         }
-        ctx.fillStyle = paint.swirl(ctx, o.cx, o.cy, sp);
-        ctx.beginPath(); ctx.arc(o.cx, o.cy, inr * 0.32, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(o.cx, o.cy, inr * 0.32, 0, Math.PI * 2);
+        paint.rings(ctx, o.cx, o.cy, sp, Math.max(0.01, inr * 0.32), true);
         return;
       }
       var v = verts(o);

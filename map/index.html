@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-<link rel="stylesheet" href="map.css?v=14">
+<link rel="stylesheet" href="map.css?v=27">
 </head>
 <body>
 <div id="map" role="application" aria-label="Map of crop circle formations. Use the list to fly to one."></div>
@@ -40,9 +40,10 @@
   </div>
   <div id="panelBody">
     <div class="fm-filters" id="filters" hidden>
-      <div class="fm-row"><label>Group by <select id="groupBy" autocomplete="off"><option value="year">Year</option><option value="county">County</option><option value="sure">Location</option><option value="none">No groups</option></select></label>
-      <label>Sort by <select id="sortBy" autocomplete="off"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="near">Nearest</option><option value="size">Largest</option><option value="name">Name</option></select></label></div>
+      <div class="fm-row"><label>Group by <select id="groupBy" autocomplete="off"><option value="year">Year</option><option value="county">County or country</option><option value="sure">Location</option><option value="none">No groups</option></select></label>
+      <label>Sort by <select id="sortBy" autocomplete="off"><option value="best">Drawings first</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="near">Nearest</option><option value="size">Largest</option><option value="name">Name</option></select></label></div>
       <div class="fm-chips" role="group" aria-label="Location"><button type="button" class="fm-chip" data-f="where" data-v="site" aria-pressed="false">Exact field</button><button type="button" class="fm-chip" data-f="where" data-v="report" aria-pressed="false">General location</button></div>
+      <div class="fm-chips" role="group" aria-label="Country"><button type="button" class="fm-chip" data-f="land" data-v="uk" aria-pressed="false">UK</button><button type="button" class="fm-chip" data-f="land" data-v="abroad" aria-pressed="false">Outside the UK</button></div>
       <div class="fm-chips" role="group" aria-label="Year"><button type="button" class="fm-chip" data-f="era" data-v="2020s" aria-pressed="false">2020s</button><button type="button" class="fm-chip" data-f="era" data-v="2010s" aria-pressed="false">2010s</button><button type="button" class="fm-chip" data-f="era" data-v="2000s" aria-pressed="false">2000s</button><button type="button" class="fm-chip" data-f="era" data-v="1990s" aria-pressed="false">1990s</button><button type="button" class="fm-chip" data-f="era" data-v="older" aria-pressed="false">Before 1990</button></div>
       <div class="fm-chips" role="group" aria-label="Size, exact fields only"><button type="button" class="fm-chip" data-f="size" data-v="s" aria-pressed="false">Under 50 m</button><button type="button" class="fm-chip" data-f="size" data-v="m" aria-pressed="false">50 to 100 m</button><button type="button" class="fm-chip" data-f="size" data-v="l" aria-pressed="false">Over 100 m</button></div>
       <div class="fm-chips" role="group" aria-label="Has"><button type="button" class="fm-chip" data-f="has" data-v="glyph" aria-pressed="false">Has a drawing</button><button type="button" class="fm-chip" data-f="has" data-v="photo" aria-pressed="false">Has a photo</button></div>
@@ -53,31 +54,33 @@
     <details class="fm-key"><summary>Map key</summary>
     <dl class="fm-legend">
       <div><dt><span class="lg lg-site"></span></dt><dd>Crop circle on its exact field</dd></div>
-      <div><dt><span class="lg lg-other"></span></dt><dd>Crop circle, general location only</dd></div>
-      <div><dt><span class="lg lg-grid"></span></dt><dd>Published grid ref, where we moved off it</dd></div>
+      <div><dt><span class="lg lg-drawn"></span></dt><dd>Has a drawing, general location only</dd></div>
+      <div><dt><span class="lg lg-other"></span></dt><dd>No drawing yet, general location only</dd></div>
+      <div><dt><span class="lg lg-stone"></span></dt><dd>Stonehenge: a monument, not a crop circle</dd></div>
       <div><dt><span class="lg lg-unc"></span></dt><dd>Likely area: exact spot not known</dd></div>
     </dl></details>
   </div>
 </aside>
 
+<!-- Narrow windows: drag to size the list or card at the bottom. -->
+<div class="fm-grip" id="grip" role="separator" aria-orientation="horizontal" aria-label="Height of the bottom section" tabindex="0" title="Drag to resize. Double-click for the usual size"></div>
+
 <section class="fm-card" id="card" hidden aria-live="polite">
   <button class="fm-close" id="cardClose" type="button" aria-label="Close">Close</button>
-  <div class="fm-photo" id="cardFrame" tabindex="0" role="group" aria-label="Photo. Plus and minus zoom, arrow keys pan.">
+  <div class="fm-photo" id="cardFrame">
     <img id="cardPhoto" alt="" draggable="false">
+    <button class="fm-photo-open" id="photoBig" type="button" aria-label="View the photo full size" title="Click to enlarge"></button>
     <button class="fm-more" id="photoNext" type="button" hidden></button>
-    <div class="fm-photo-tools">
-      <button id="photoOut" type="button" aria-label="Zoom out of the photo">&minus;</button>
-      <button id="photoIn" type="button" aria-label="Zoom in to the photo">+</button>
-      <button id="photoBig" type="button" aria-label="View the photo full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
-    </div>
   </div>
   <p class="fm-credit" id="cardCredit"></p>
   <h2 id="cardTitle"></h2>
   <p class="fm-meta" id="cardMeta"></p>
+  <p class="fm-size" id="cardBig"></p>
   <p class="fm-badge" id="cardBadge"></p>
   <p id="cardNote" class="fm-small"></p>
   <details class="fm-small">
     <summary id="cardHow">How it was placed</summary>
+    <p id="cardMore"></p>
     <p id="cardRot"></p>
     <p id="cardSize"></p>
   </details>
@@ -107,6 +110,7 @@
   <button id="layers" type="button" aria-label="Layers" title="Layers" aria-expanded="false" aria-controls="layersMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg></button>
   <button id="measure" type="button" aria-label="Measure distance" title="Measure distance" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5L15.5 3 21 8.5 8.5 21zM7 11.5l2 2M10 8.5l3 3M13 5.5l2 2"/></svg></button>
   <button id="overview" type="button" aria-label="Whole country" title="Whole country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg></button>
+  <button id="world" type="button" aria-label="Whole world" title="Whole world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg></button>
   <button id="north" type="button" aria-label="Turn north up" title="Turn north up"><svg viewBox="0 0 24 24" aria-hidden="true" id="needle"><path class="n" d="M12 3l3.5 9h-7z"/><path class="s" d="M12 21l-3.5-9h7z"/></svg></button>
   <span class="fm-pair">
     <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -136,18 +140,26 @@
   <a id="spotMaps" href="#" rel="noopener" target="_blank">Open in Google Maps</a>
 </div>
 
-<div class="fm-zoomband" id="zoomBand" aria-live="off"></div>
+<nav class="fm-strip" id="strip" aria-label="Jump to a formation">
+  <button class="fm-tour" id="tour" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l10.5-6.5z"/><path class="stop" d="M7 7h10v10H7z"/></svg><span class="long">30-second tour</span><span class="short">Tour</span><span class="bar" aria-hidden="true"><i></i></span></button>
+  <button class="fm-page" id="stripPrev" type="button" aria-label="Earlier in the strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+  <ol id="stripList"></ol>
+  <button class="fm-page" id="stripNext" type="button" aria-label="Further along the strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+</nav>
 
 <script src="../basemap.js"></script>
-<script src="overlays.js?v=2"></script>
-<script src="sites.js?v=17"></script>
-<script src="reports.js?v=4"></script>
+<script src="overlays.js?v=3"></script>
+<script src="countries.js?v=176f0d6f28"></script>
+<script src="sites.js?v=c63d4fb954"></script>
+<script src="reports.js?v=e5382f96d4"></script>
 <script src="vendor/maplibre/maplibre-gl-csp.js"></script>
-<script src="photoview.js?v=1"></script>
+<script src="photoview.js?v=2"></script>
 <script src="gridref.js?v=1"></script>
-<script src="tools.js?v=4"></script>
-<script src="general.js?v=5"></script>
-<script src="list.js?v=3"></script>
-<script src="map.js?v=32"></script>
+<script src="tools.js?v=5"></script>
+<script src="general.js?v=14"></script>
+<script src="list.js?v=6"></script>
+<script src="strip.js?v=3"></script>
+<script src="dots.js?v=3"></script>
+<script src="map.js?v=49"></script>
 </body>
 </html>

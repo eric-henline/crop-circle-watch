@@ -239,6 +239,21 @@
   function renderChips() {
     if (!els.chips) return;
     var tags = collectTags(timelineStories()).slice(0, 7);
+    // Same chips as last time: only move the highlight. Rebuilding the row on
+    // every press threw away the pressed button, and with it keyboard focus
+    // and the press animation.
+    var old = els.chips.querySelectorAll('.chip');
+    var same = old.length === tags.length + 1 && tags.every(function (t, i) {
+      return old[i + 1].getAttribute('data-tag') === t;
+    });
+    if (same) {
+      Array.prototype.forEach.call(old, function (btn) {
+        var on = btn.getAttribute('data-tag') === state.tag;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      return;
+    }
     // aria-pressed: the active filter was shown by colour alone.
     var html = '<button type="button" class="chip' + (state.tag === 'all' ? ' active' : '') + '" aria-pressed="' + (state.tag === 'all') + '" data-tag="all">All</button>';
     tags.forEach(function (t) {
@@ -251,6 +266,12 @@
         render();
       });
     });
+  }
+
+  // decodeURIComponent throws on a stray "%" (a hand-typed ?q=50%), and an
+  // uncaught throw here left the whole page blank. Use the raw text instead.
+  function safeDecode(t) {
+    try { return decodeURIComponent(t); } catch (e) { return t; }
   }
 
   // -- filtering ------------------------------------------------------------
@@ -542,7 +563,7 @@
     btn.className = 'card-share';
     // The tick replaces the label inside the same width on copy (styles.css,
     // "Micro-interactions"), so the button never grows past its neighbours.
-    btn.innerHTML = '<span class="share-label">Share</span><span class="share-tick" aria-hidden="true">\u2713</span><span class="share-status" role="status"></span>';
+    btn.innerHTML = '<span class="share-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12v7h14v-7"/><path class="share-arrow" d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/></svg>Share</span><span class="share-tick" aria-hidden="true">\u2713</span><span class="share-status" role="status"></span>';
     btn.setAttribute('aria-label', 'Share a link to ' + story.title);
     var status = btn.lastChild;
     btn.addEventListener('click', function () {
@@ -1476,7 +1497,7 @@
   function resolveMergedHash() {
     var m = /^#card-(.+)$/.exec(window.location.hash);
     if (!m) return;
-    var requested = decodeURIComponent(m[1]);
+    var requested = safeDecode(m[1]);
     var target = resolveStoryId(requested);
     // A shared link to an archive formation lands on the default "This season"
     // view, which has no such card. Switch to "All history" first, through the
@@ -1516,6 +1537,35 @@
     });
   }
 
+  // Count up from 0, once per visit. The box is held at its final width so
+  // the labels beside it don't move, and a timer guarantees the true number
+  // lands even where animation frames are paused (a background tab).
+  function countUp(list) {
+    var seen = false;
+    try {
+      seen = window.sessionStorage.getItem('ccwCounted') === '1';
+      window.sessionStorage.setItem('ccwCounted', '1');
+    } catch (e) { /* storage blocked: count on each load */ }
+    if (seen || scrollMode() === 'auto' || !window.requestAnimationFrame) return;
+    list.forEach(function (el) {
+      var end = parseInt(el.textContent, 10);
+      if (!(end > 0)) return;
+      var t0 = null, done = false;
+      el.style.minWidth = String(end).length + 'ch';
+      function finish() { done = true; el.textContent = String(end); }
+      function step(t) {
+        if (done) return;
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / 900);
+        if (p === 1) { finish(); return; }
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+      setTimeout(finish, 1500);
+    });
+  }
+
   // -- hero stats + footer ------------------------------------------------------------
   function renderStats() {
     if (!els.statTotal) return;
@@ -1546,6 +1596,8 @@
         if (dt) dt.textContent = allUK ? (nCounties === 1 ? 'County' : 'Counties') : 'Regions';
       }
     }
+
+    countUp([els.statTotal, els.statSeason]);
 
     var scanStamp = formatScanStamp(meta.lastScan);
     var scanStatus = meta.lastScanStatus || 'ok';
@@ -1650,6 +1702,19 @@
     if (!els.scopeToggle) return;
     if (!history.length) { els.scopeToggle.style.display = 'none'; return; }
     var btns = els.scopeToggle.querySelectorAll('.scope-btn');
+    // The highlight is one pill that slides between the two choices. Without
+    // a measurable width (hidden, or this code never ran) the plain filled
+    // button from the stylesheet stays.
+    function placePill() {
+      var on = els.scopeToggle.querySelector('.scope-btn.active');
+      if (!on || !on.offsetWidth) return;
+      els.scopeToggle.style.setProperty('--pill-x', on.offsetLeft + 'px');
+      els.scopeToggle.style.setProperty('--pill-w', on.offsetWidth + 'px');
+      els.scopeToggle.classList.add('has-pill');
+    }
+    placePill();
+    window.addEventListener('resize', placePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
     Array.prototype.forEach.call(btns, function (btn) {
       btn.addEventListener('click', function () {
         var scope = btn.getAttribute('data-scope');
@@ -1660,6 +1725,7 @@
           b.classList.toggle('active', on);
           b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
+        placePill();
         renderRail();   // the rail spans a different date range now
         render();
       });
@@ -1678,7 +1744,7 @@
   function applyQueryParam() {
     var m = /[?&]q=([^&#]*)/.exec(window.location.search);
     if (!m) return;
-    var q = decodeURIComponent(m[1].replace(/\+/g, ' ')).trim();
+    var q = safeDecode(m[1].replace(/\+/g, ' ')).trim();
     if (!q) return;
     state.query = q;
     if (els.search) els.search.value = q;

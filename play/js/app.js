@@ -346,6 +346,7 @@
   /* ---- frame loop -------------------------------------------------------- */
   var simTime = 37, last = performance.now() / 1000;
   function drawOverlay() {
+    if (in3dDraw() && !reveal.on && !CC.reveal3d.guidesStale()) return;
     var ctx = O.ctx;
     O.scale = ovScale;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -358,7 +359,7 @@
       O.world(ctx, ovScale);
       CC.ambients.forEach(function (a) { a.draw(ctx, O); });
     }
-    if (reveal.on) { if (g3) CC.reveal3d.guideEnd(); return; }
+    if (reveal.on) return;
     // symmetry guides from the centre stake
     var s = CC.settings;
     if (s.symN > 1 || s.mirror) {
@@ -449,7 +450,7 @@
     var now = nowMs / 1000, raw = now - last, dt = Math.min(0.05, raw);
     last = now;
     if (raw > 0 && raw < 0.5 && !document.hidden) adapt(raw);
-    simTime += dt * (CC.reducedMotion ? 0.2 : 1);
+    simTime += dt * (CC.reducedMotion ? 0.2 : 1) * (CC.timeScale == null ? 1 : CC.timeScale);
     cam.update(dt);
     reveal.update(dt);
     advanceClock(dt);
@@ -459,10 +460,10 @@
       R.draw(simTime);
       drawOverlay();
     } else if (in3dDraw()) {
-      R.tick(simTime);        // keep the wind moving for the 3D view and the sound
+      CC.wind.tick(simTime);        // keep the wind moving for the 3D view and the sound
       drawOverlay();
     }
-    CC.audio.update(R.gustLocal == null ? 0.2 : R.gustLocal);
+    CC.audio.update(CC.wind.local);
     CC.ui.tick();
     requestAnimationFrame(frame);
   }
