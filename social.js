@@ -15,7 +15,7 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-25T14:58:41Z",
+  "fetchedAt": "2026-12-26T14:59:21Z",
   "source": "bluesky",
   "posts": [
     {
@@ -43,7 +43,7 @@ window.SOCIAL_FEED = {
       "handle": "@spookycoop.bsky.social",
       "text": "August 1997. A remote Kansas wheat field. A sudden vacuum of absolute silence. 🌾\n\nIn EP 83 of The Spooky Coop, we dive into **The Hollow Creek Incident**—one of the strangest physical crop circle encounters on record.\n\nWatch-> youtu.be/7yjIoNqFYv4\n#Paranormal #HighStrangeness…",
       "postedAt": "2026-12-19T22:43:27.352000Z",
-      "likes": 1
+      "likes": 2
     },
     {
       "platform": "bluesky",
