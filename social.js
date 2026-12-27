@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-26T14:59:21Z",
+  "fetchedAt": "2026-12-27T14:59:18Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n5neq5u6652i",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Eltjo Haselhoff - Deepening Complexity of Crop Circles - 2001-12-17 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
+      "postedAt": "2026-12-27T10:03:45.652109Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/forgeandpressco.com/post/3n5m6cjb5sc2i",
+      "author": "Forge & Press Co.",
+      "handle": "@forgeandpressco.com",
+      "text": "8 crop-circle coasters + a UFO caddy with a glowing tractor beam and a mid-abduction cow. Free files: printables.com/model/1969729 #3dprinting #UFO #coasters",
+      "postedAt": "2026-12-26T22:36:06.069000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/mormonnewsroundup.bsky.social/post/3n5emcn2iky2f",
@@ -71,24 +89,6 @@ window.SOCIAL_FEED = {
       "text": "mannn alot to unpack...\n\n-alien abduction\n-size reverse dominate orgy\n-hypno/mind control\n-being branded/marked with a \"crop-circle\"\n-corralled, captured, tagged, & collared\n-treated like a dumb beast, not on their level of intelligence\n-outmatched by highly advanced technology",
       "postedAt": "2026-12-17T00:03:08.594000Z",
       "likes": 13
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/improbablemaps.bsky.social/post/3n4r3lqbqbb2h",
-      "author": "Improbable Maps",
-      "handle": "@improbablemaps.bsky.social",
-      "text": "The map's form: crop circle \n It shows: shipping lanes \n Its purpose: sacred",
-      "postedAt": "2026-12-16T04:05:35.820197Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/kr8vn8v.bsky.social/post/3n4qfkaowicep",
-      "author": "Creative Native Threads",
-      "handle": "@kr8vn8v.bsky.social",
-      "text": "Not everything has to be explained to be extraordinary. A real Wiltshire crop circle, outlined clean on a soft cotton tee. Look up. Stay curious.\nhttps://creativenativethreads.com/product/crop-circle-t-shirt-82925-unisex-t-shirt/ #CropCircle #RootedInCalifornia",
-      "postedAt": "2026-12-15T21:31:09.101000Z",
-      "likes": 0
     }
   ]
 };
