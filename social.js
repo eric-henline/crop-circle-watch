@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-27T14:59:18Z",
+  "fetchedAt": "2026-12-28T15:10:44Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/jeffsharlet.bsky.social/post/3n5p7crgxsc2w",
+      "author": "Jeff Sharlet",
+      "handle": "@jeffsharlet.bsky.social",
+      "text": "Scenes from a Christmas comic my kids made me about a drive 17 & I took this summer through Colorado’s “Mysterious Valley,” famed for crop circles and alien sitings.",
+      "postedAt": "2026-12-28T03:32:07.601000Z",
+      "likes": 62
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/dragonwarrior125.bsky.social/post/3n5ofyulijc2s",
+      "author": "Drake, Dragon Warrior",
+      "handle": "@dragonwarrior125.bsky.social",
+      "text": "tbh i don't know what's funnier: demons doing crop circles just to fuck with mortals, or aliens being real in a world with demons. \n\nLatter esp if there is nothing supernatural like that outside earth. \"Yeah we imprisoned them in earth and now they've unionized.\"",
+      "postedAt": "2026-12-27T19:59:11.810000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/nyeug.com/post/3n5neq5u6652i",
@@ -71,24 +89,6 @@ window.SOCIAL_FEED = {
       "text": "Mmhmm soon all we'll have left is creating crop circles in the hopes the aliens finally come.",
       "postedAt": "2026-12-17T20:53:51.472000Z",
       "likes": 1
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/homicidy.bsky.social/post/3n4uw5yyanc2w",
-      "author": "Homicidy 🎄",
-      "handle": "@homicidy.bsky.social",
-      "text": "Alien abductions in a 1980s Australian mining town is a great setting. Congrats on the Steam page! Happy to quote you for crop circle removal.",
-      "postedAt": "2026-12-17T16:39:10.865000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/sy-170.bsky.social/post/3n4t6ixahuk2r",
-      "author": "Sy-170 ↜(Ꝋ w Ꝋ)",
-      "handle": "@sy-170.bsky.social",
-      "text": "mannn alot to unpack...\n\n-alien abduction\n-size reverse dominate orgy\n-hypno/mind control\n-being branded/marked with a \"crop-circle\"\n-corralled, captured, tagged, & collared\n-treated like a dumb beast, not on their level of intelligence\n-outmatched by highly advanced technology",
-      "postedAt": "2026-12-17T00:03:08.594000Z",
-      "likes": 13
     }
   ]
 };
