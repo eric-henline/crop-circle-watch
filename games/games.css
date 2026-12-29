@@ -1,0 +1,13 @@
+/* games.css: the small games, in the dashboard's box and on games/index.html. Sizes follow the box, not the window. */
+.gm { --gm-both: #f3e4b8; --gm-mine: #5ce1ff; --gm-miss: #c88a1e; container-type: inline-size; display: grid; gap: 14px; }
+.gm-room, .gm-stage { display: grid; gap: 14px; min-width: 0; } .gm-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 18px; }
+.gm-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .gm-side { display: grid; gap: 12px; align-content: start; min-width: 0; } .gm-side > .btn, .gm-side .btn.main { justify-self: start; }
+.gm-year { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 2px 10px; } .gm-year output { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; } .gm-year input { grid-column: 1 / -1; width: 100%; }
+.gm .uk-map { max-height: 560px; } .gm-guess { fill: var(--crop); stroke: #221a08; stroke-width: 1.5; } .gm-truth { fill: none; stroke: var(--accent); stroke-width: 3; } .gm-line { stroke: var(--accent); stroke-width: 1.5; }
+.gm-foot { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .gm-answer { display: grid; gap: 4px; } .gm-answer .row { gap: 4px 16px; margin-top: 2px; font-size: .92rem; }
+.gm-key { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: .92rem; } .gm-key li { display: flex; align-items: center; gap: 9px; } .gm-key li::before { content: ""; width: 14px; height: 14px; border-radius: 3px; background: var(--c); } .gm-key .both { --c: var(--gm-both); } .gm-key .mine { --c: var(--gm-mine); } .gm-key .miss { --c: var(--gm-miss); }
+.gm-recap { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 150px)); gap: 14px; margin: 0; padding: 0; list-style: none; } .gm-recap b { display: block; margin-top: 6px; font-weight: 600; font-size: .86rem; line-height: 1.25; }
+/* narrow: drawing, map, year, button */
+@container (max-width: 559px) { .gm-two:not(.half) .gm-side { display: contents; } .gm-two:not(.half) .ar-pic { width: min(56%, 200px); margin: 0 auto; } .gm-two:not(.half) > .gm-spot { order: 1; } .gm-two:not(.half) .gm-year { order: 2; } .gm-two:not(.half) .btn.main { order: 3; } }
+@container (min-width: 560px) { .gm-two { grid-template-columns: minmax(180px, 2fr) 3fr; align-items: start; } .gm-two.half { grid-template-columns: minmax(0, 480px) minmax(200px, 1fr); } }
+.games-page { box-sizing: border-box; max-width: var(--max-width); margin: 0 auto; padding: var(--s-6) var(--s-4) 72px; display: grid; gap: 18px; }

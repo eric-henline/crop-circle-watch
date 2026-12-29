@@ -1287,7 +1287,7 @@ window.MAP_REPORTS = [
 "glyph": "glyphs/r-kiskanizsa-formation-2020.webp",
 "thumb": "glyphs/r-kiskanizsa-formation-2020_thumb.webp",
 "src": "abroad",
-"gv": "52c0233c49"
+"gv": "360bdf7a2e"
 },
 {
 "id": "r-ipua-u-2020",
@@ -1509,7 +1509,7 @@ window.MAP_REPORTS = [
 "glyph": "glyphs/r-aarefeld-l-stlingen-formation-2019.webp",
 "thumb": "glyphs/r-aarefeld-l-stlingen-formation-2019_thumb.webp",
 "src": "abroad",
-"gv": "acc0c28761"
+"gv": "ff4333ae03"
 },
 {
 "id": "r-b-ren-an-der-aare-formation-2019",
@@ -8601,7 +8601,7 @@ window.MAP_REPORTS = [
 "grid": "",
 "note": "~150-circle, 1,033 ft formation resembling the \"Aum\" symbol; associated with a disputed overnight-camera flash claim by researcher Winston Keech, treated as a contested rather than confirmed anomaly",
 "match": "",
-"url": "http://www.cropcircleconnector.com/2007/eastfield2/eastfield2007aa.html",
+"url": "https://temporarytemples.co.uk/crop-circles/2007-crop-circles",
 "photos": [],
 "held": true,
 "glyph": "",
@@ -17293,7 +17293,7 @@ window.MAP_REPORTS = [
 "grid": "",
 "note": "194-circle triple-armed spiral, ~183 m diameter; interlocking equilateral triangles overlay",
 "match": "",
-"url": "https://temporarytemples.co.uk/crop-circles/1996-crop-circles/1996_07_29_windmill-hill-wiltshire-wheat-p3-35mm-neg-scan",
+"url": "https://temporarytemples.co.uk/crop-circles/1996-crop-circles",
 "photos": [],
 "held": true,
 "glyph": "",
@@ -17889,7 +17889,7 @@ window.MAP_REPORTS = [
 "grid": "",
 "note": "Solar-system design with one \"planet\" absent; major Hampshire formation; 1995 was anomalous year for Hampshire circles",
 "match": "",
-"url": "http://www.cropcircleresearch.com/articles/longwood95.html",
+"url": "http://www.cropcirclearchives.co.uk/archives/1995/longwood95.html",
 "photos": [],
 "held": true,
 "glyph": "glyphs/r-longwood-warren-earth-is-missing-1995.png",

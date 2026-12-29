@@ -1,14 +1,14 @@
-/* reveal3d.js: the way in to the 3D view (field3d/view.js). Loaded with the
-   page, but the view and three.js are fetched only the first time they are
-   wanted, so drawing never pays for them. */
+/* reveal3d.js: the way in to the 3D view (field3d/view.js). The view and
+   three.js come after the page: when someone reaches for a 3D button, or once
+   the page has been quiet for a while. By the time it is wanted it is ready. */
 const CC = window.CC;
 let view = null, loading = null;
 
 function load() {
-  loading ??= import('./field3d/view.js').then((m) => { view = m.createView(); return true; }).catch((err) => {
+  loading ??= import('./field3d/view.js').then(async (m) => { view = m.createView(); await view.prepare(); return true; }).catch((err) => {
     console.error('3D view unavailable', err);
     document.querySelectorAll('.fc-3d').forEach((c) => c.remove());   // whatever was half built
-    loading = null;   // so it can be tried again
+    view = null; loading = null;   // so it can be tried again
     return false;
   });
   return loading;
@@ -53,3 +53,8 @@ const R3 = CC.reveal3d = {
   bench: (n) => view && view.bench(n),
   setQuality: (q) => view && view.setQuality(q),
 };
+
+// Not over a metered connection, nor on a phone until it is asked for
+const spare = !navigator.connection?.saveData && !matchMedia('(pointer: coarse)').matches;
+const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200));
+if (spare) setTimeout(() => idle(load, { timeout: 4000 }), 1500);

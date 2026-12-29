@@ -1,0 +1,47 @@
+/* real.css: real formations and walking (js/real/). Uses the tokens in play/play.css. */
+.fc-brief.nx-card { width: 232px; }
+.nx-small { margin: 0; font: 400 11.5px/1.45 var(--f-ui); color: var(--ink-3); }
+.has-formation .fc-hint { display: none; }
+.nx-links { display: flex; gap: 14px; margin: 0; }
+.nx-link { font: 500 12.5px/1.4 var(--f-ui); color: var(--accent); }
+.nx-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.nx-acts .fc-btn { justify-content: center; min-height: 32px; padding: 6px 8px; font-size: 12.5px; }
+
+
+
+.nx-book[hidden] { display: none; }
+.nx-book input { width: 100%; box-sizing: border-box; height: 38px; padding: 0 12px; font: 400 14px var(--f-ui); color: var(--ink); background: rgba(0, 0, 0, 0.3); border: 1px solid var(--rule-strong); border-radius: 8px; }
+.nx-book input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 6px; overflow: auto; height: min(52vh, 440px); margin-top: 10px; align-content: start; }
+.nx-grid > p { grid-column: 1 / -1; padding: 8px; }
+.nx-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 6px; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; font: 500 12px/1.25 var(--f-ui); text-align: center; }
+.nx-cell:hover { background: var(--paper-2); }
+.nx-cell:focus-visible { outline: 2px solid var(--accent); }
+.nx-cell img { width: 72px; height: 72px; }
+.nx-cell b { font-weight: 500; overflow-wrap: anywhere; }
+.nx-cell span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.nx-book a.fc-btn { text-decoration: none; }
+
+/* walking: only its own controls stay */
+.nx-walk { position: absolute; inset: 0; cursor: grab; touch-action: none; outline: 0; pointer-events: auto; }
+.nx-walk:active { cursor: grabbing; }
+.nx-walk[hidden] { display: none; }
+.is-walking #ui > *:not(.nx-walk):not(.fc-toast) { opacity: 0; pointer-events: none; visibility: hidden; }
+.is-walking #overlay { visibility: hidden; }
+.nx-walk-bar { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; font: 400 13px var(--f-ui); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.nx-mini { position: absolute; left: 14px; bottom: 14px; padding: 7px; }
+.nx-mini canvas { display: block; width: 160px; height: 160px; border-radius: 6px; }
+.nx-keys { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; padding: 8px 14px; font: 400 12.5px var(--f-ui); color: var(--ink-2); white-space: nowrap; }
+.nx-go { display: none; }
+
+@media (max-width: 900px) {
+  .fc-bar .nx-top { display: none; }                         /* they are in the menu */
+}
+@media (pointer: coarse) { .nx-go { position: absolute; right: 14px; bottom: 26px; display: flex; min-height: 52px; touch-action: none; user-select: none; -webkit-user-select: none; } .nx-keys { display: none; } }
+@media (max-width: 600px) {
+  .fc-brief.nx-card { display: flex; width: auto; } .fc-brief.nx-card[hidden], 
+  .nx-walk-bar { left: 10px; right: 10px; flex-wrap: wrap; } .nx-where { flex: 1 1 100%; }
+  .nx-mini canvas { width: 116px; height: 116px; }
+}
+@media (max-width: 1000px) { .nx-keys { left: auto; right: 14px; transform: none; } }
+@media (max-width: 720px) { .nx-keys { left: 206px; white-space: normal; } }

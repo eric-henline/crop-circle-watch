@@ -1442,6 +1442,11 @@ body.compact .brand-text h1,
 /* Items wrap whole rather than breaking mid-label ("Jul 21, / 2026") on phones. */
 .card-footer{ flex-wrap:wrap; row-gap:var(--s-2); column-gap:var(--s-3); }
 .card-date, .card-source, .card-share{ white-space:nowrap; }
+/* A long source name is shortened with dots; without this it pushed Share off the card on phones. */
+.card-actions{ min-width:0; max-width:100%; }
+.card-source{ min-width:0; }
+.card-source > span{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.card-source > svg, .card-share{ flex:none; }
 .card-share{
   font:inherit; font-family:var(--font-mono); font-size:12px;
   color:var(--text-2); background:none; border:0; cursor:pointer;
@@ -1784,11 +1789,17 @@ template{ display:none; }
    under the wordmark. Measure before lowering this — the old 860px value let
    the nav overlap the title through the whole 860–1165px range, which is what
    put "Dashboard" on top of the title. */
-/* Seven links on one row beside the wordmark: tightened so neither the title nor the tagline is clipped. */
+/* Eight links on one row beside the wordmark: tightened so neither the title nor the tagline is clipped.
+   Adding a link? Check the tagline still ends in "crop circles" at 1201 and 1280px. */
 @media (min-width:1201px){
   .site-nav{ column-gap:10px; }
   .nav-link{ letter-spacing:0.05em; }
-  .header-controls{ gap:14px; }
+  /* Scan time and search share the top row and the menu has the row below to itself.
+     With all three controls on one row the eighth link cut the tagline short. */
+  .header-end{ display:grid; grid-template-columns:auto auto; justify-content:end; align-items:center; gap:6px 18px; }
+  .header-controls{ display:contents; }
+  .header-search{ grid-area:1 / 2; justify-self:end; }
+  .site-nav{ grid-area:2 / 1 / auto / span 2; justify-content:flex-end; }
   .header-search .search-box{ width:193px; }
 }
 @media (max-width:1200px){
@@ -1813,6 +1824,7 @@ template{ display:none; }
   .widget-grid{ flex-direction:column; align-items:stretch; }
   .widget-col{ display:contents; }
   .widget-footage{ min-height:0; order:1; }
+  .widget-games{ order:1; }
   .widget-social{ order:2; }
   .widget-news{ order:3; }
   .widget-forums{ min-height:0; order:4; }
@@ -1943,6 +1955,11 @@ template{ display:none; }
   color:var(--text-0);
 }
 .tl-title{ margin-bottom:0; }
+
+/* Phones: every page's text starts on the same left edge as the header. */
+@media (max-width:480px){
+  .tl-head, .about-body, .resources-body, .ex.ex, .games-page.games-page{ padding-left:var(--s-3); padding-right:var(--s-3); }
+}
 
 /* ---------------------------------------------------------------------- */
 /* Shared control styles                                                   */

@@ -78,7 +78,10 @@
   }
 
   // the shapes fill with flat colour instead of lay directions
-  function flatPaint(col) { return { mode: 'flatten', neutral: '#000', dir: function () { return col; }, swirl: function () { return col; } }; }
+  function flatPaint(col) {
+    return { mode: 'flatten', neutral: '#000', dir: function () { return col; }, swirl: function () { return col; },
+      rings: function (c) { c.fillStyle = col; c.fill('evenodd'); } };   // every method of CC.laymap.paint, or shapes throw
+  }
 
   function draw(job, ctx, size, box, col) {
     var k = size / box.side;
@@ -152,10 +155,7 @@
     J.closeBook();
     // Your own design is set aside in saved storage, not just in the undo
     // history (which a reload loses), and comes back when you leave.
-    if (!readStash() && (CC.doc.objects.length || CC.settings.symN > 1 || CC.settings.mirror)) {
-      writeStash({ doc: CC.doc, symN: CC.settings.symN, mirror: CC.settings.mirror });
-      if (CC.doc.objects.length) CC.ui.toast('Your design is set aside. It comes back when you leave the commission.');
-    }
+    if (J.setAside() && CC.doc.objects.length) CC.ui.toast('Your design is set aside. It comes back when you leave the commission.');
     if (CC.doc.objects.length) { CC.checkpoint(); CC.doc = CC.newDoc(); CC.select([]); CC.changed(); }
     if (!CC.settings.snap) CC.set('snap', true);
     if (CC.settings.symN > 1 || CC.settings.mirror) { CC.set('symN', 1); CC.set('mirror', false); }
@@ -179,14 +179,25 @@
   var STASH = 'fieldcraft.stash.v1';
   function readStash() { try { return JSON.parse(localStorage.getItem(STASH)); } catch (e) { return null; } }
   function writeStash(v) { try { localStorage.setItem(STASH, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  // Shared with real/library.js: whatever borrows the field sets your design aside first, and only the first one does.
+  J.setAside = function () {
+    if (readStash()) return false;
+    var s = CC.settings;
+    writeStash({ doc: CC.doc, symN: s.symN, mirror: s.mirror, crop: s.crop, day: s.day, hour: s.hour, timeFlow: s.timeFlow });
+    return !!readStash();
+  };
+  J.held = function () { return !!readStash(); };
+  J.giveBack = function () { return restoreStash(false); };
+  J.keepThis = function () { try { localStorage.removeItem(STASH); } catch (e) { /* ignore */ } };
   function restoreStash(keepHistory) {
     var st = readStash();
     if (!st || !st.doc) return false;
+    ['crop', 'day', 'hour', 'timeFlow'].forEach(function (k) { if (st[k] != null) CC.set(k, st[k]); });
     CC.load(st.doc, keepHistory && CC.doc.objects.length > 0);
     if (st.symN != null) CC.set('symN', st.symN);
     if (st.mirror != null) CC.set('mirror', st.mirror);
     try { localStorage.removeItem(STASH); } catch (e) { /* ignore */ }
-    CC.ui.toast(keepHistory && CC.canUndo() ? 'Your design is back. Undo shows the commission again.' : 'Your design is back.');
+    if (st.doc.objects && st.doc.objects.length) CC.ui.toast(keepHistory && CC.canUndo() ? 'Your design is back. Undo shows the commission again.' : 'Your design is back.');
     return true;
   }
   J.active = function () { return !!cur; };

@@ -15,6 +15,7 @@
 (function () {
   'use strict';
 
+  var HOME = document.currentScript.src.replace(/[^/]*$/, '');
   var meta = window.DASHBOARD_META || {};
 
   // Same stamp feeds the header chip and the footer status block. The
@@ -29,7 +30,8 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = (input && input.value.trim()) || '';
-      window.location.href = 'timeline.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+      // this script's own folder, so pages in explore/ and games/ get there too
+      window.location.href = HOME + 'timeline.html' + (q ? '?q=' + encodeURIComponent(q) : '');
     });
   }
 })();

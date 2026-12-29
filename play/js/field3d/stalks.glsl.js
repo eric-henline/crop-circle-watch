@@ -13,17 +13,19 @@ export const STALK_V = /* glsl */`
   #define RAPE_WIDTH ${RAPE_WIDTH}
   attribute float aT; attribute float aSide; attribute vec2 aCell;
   float wide = 1.0;   // far stalks are broader, for the many they stand in for
+  attribute float aRank;
   #ifdef FAR
-    attribute float aRank; uniform vec3 uEye; uniform float uFarR, uFarDense;
+    uniform vec3 uEye; uniform float uFarR, uFarDense;
   #endif
   uniform float uStalkW, uHeadW, uHeadLen, uNod, uAwn, uForm;   // uForm: 0 cereal or grass, 1 oilseed rape, 2 maize
-  varying float vT; varying float vEar; varying float vLaid; varying vec4 vRnd; varying float vH; varying float vE; varying float vSide; varying vec3 vWp; varying float vCl; varying float vEarFoot;
+  varying float vT; varying float vEar; varying float vLaid; varying vec4 vRnd; varying float vH; varying float vE; varying float vSide; varying vec3 vWp; varying float vCl; varying float vEarFoot; varying float vShine;
   vec2 vNodDir;
   vec4 hash4(vec2 c){ return vec4(hash(c), hash(c + 17.31), hash(c + 41.7), hash(c + 73.1)); }
   // half the ribbon's segments are spent on the ear, so it can curl
   float earStart(){ return 1.0 - clamp(uHeadLen/uHeight, 0.06, 0.3); }
   float tOf(float a){ float s = earStart(); return a < 0.5 ? a*2.0*s : mix(s, 1.0, a*2.0 - 1.0); }
   float earAt(float t){ float s = earStart(); return clamp((t - s)/(1.0 - s), 0.0, 1.0); }
+  float strayed = 0.0;   // set by stalk(): laid, but lying across the rest
   vec3 stalk(out vec3 tang){
     #ifdef FAR
       vec2 cell = floor(modelMatrix[3].xz*${FAR_PER_METRE}.0 + 0.5) + aCell;
@@ -35,12 +37,15 @@ export const STALK_V = /* glsl */`
       if (uNearR > 0.0) keep *= smoothstep(uNearR*0.6, uNearR*0.85, distance(p, uFocus));
       wide = 1.4 + dist*0.045;
     #else
-      vec2 cell = floor(uFocus/uSpacing) + aCell;
+      vec2 cell = floor(modelMatrix[3].xz/uSpacing + 0.5) + aCell;
       vec4 r = hash4(cell);
       vec2 p = (cell + hash2(cell*1.37 + 5.1))*uSpacing;
       float dist = distance(p, uFocus);
       float end = uNearR*mix(0.66, 1.0, sqrt(r.w));   // they thin out, rather than stop on a line
       float keep = 1.0 - smoothstep(end*0.94, end, dist);
+      #ifndef LIT
+        wide = 1.7;   // half of them cast a shadow, for all
+      #endif
     #endif
     vRnd = r;
     #ifdef FAR
@@ -58,11 +63,14 @@ export const STALK_V = /* glsl */`
     float L = laidAt(p);
     float laid = step(0.5, L);   // down or standing, nothing between: edges are clean
     vLaid = laid;
+    #ifndef LIT
+      if (laid > 0.5) { tang = vec3(0.0, 1.0, 0.0); vNodDir = uWind; return vec3(p.x, -1.0, p.y); }   // laid stems cast none: their shade is painted (vShine), and real ones would black out the mat
+    #endif
     vec2 wd = uWind, wp = vec2(-wd.y, wd.x);
     vec2 jitter = vec2(r.z - 0.5, r.w - 0.5);
     // the shared wind: a gust's steady push and the puffs in it, with their
-    // backswing. Neighbours are up to 0.1 s apart, so a crest is ragged.
-    float slope; float gust = windHere(p - wd*jitter.x*0.9, slope), veer = windSide;
+    // backswing. Neighbours answer up to 0.3 s apart, so a crest is ragged, not a smooth wave.
+    float slope; float gust = windHere(p - wd*jitter.x*1.4, slope), veer = windSide;
     float push = max(gust, 0.0);
     // each stem also springs at its own rate, 1.4 to 2.2 Hz (short ones
     // quicker), harder while the wind works it; the tip draws a thin loop
@@ -78,8 +86,13 @@ export const STALK_V = /* glsl */`
     // laid: kinked at the first node, the rest lies along the swirl, and its
     // tip follows the swirl's curve; lower stalks lie flatter
     float fan = layFan(floor(p/SHEAF)) + jitter.x*0.12;   // with its lock (lay.glsl.js)
+    // one in seventy was missed by the board: it lies across the rest, or has half risen again
+    float stray = step(0.986, r5)*laid, odd = fract(r5*917.0);
+    strayed = stray; H *= 1.0 - 0.35*stray;
+    fan += stray*(odd - 0.5)*0.9;
     vec2 d = turned(dirAt(p), fan), d2 = turned(dirAt(p + d*H*0.7), fan);
-    float rise = 0.03 + 0.10*r.w*r.w*r.w + (push*0.16 + own)*r.y;   // loose ones lift and tremble in a gust
+    if (laid > 0.5 && laidAt(p + d2*H) < 0.5) H *= 0.5;   // stop short of the standing crop
+    float rise = 0.03 + 0.10*r.w*r.w*r.w + stray*0.4*r.x*r.x + (push*0.16 + own)*r.y;   // loose ones lift and tremble in a gust
     vec3 tipL = vec3(d2.x*cos(rise), sin(rise), d2.y*cos(rise))*H;
     vec3 ctlL = vec3(d.x*H*0.35, H*(0.06 + 0.05*r.y), d.y*H*0.35);
     vec3 P1 = mix(ctlS, ctlL, laid);
@@ -88,7 +101,7 @@ export const STALK_V = /* glsl */`
     vNodDir = laid > 0.5 ? d2 : normalize(wd*0.25 + lv);
     float t = tOf(aT);
     tang = normalize(2.0*(1.0 - t)*P1 + 2.0*t*(P2 - P1) + vec3(0.0, 1e-4, 0.0));
-    vec3 pos = vec3(p.x, laid*(0.05 + 0.06*r.w), p.y) + 2.0*(1.0 - t)*t*P1 + t*t*P2;
+    vec3 pos = vec3(p.x, laid*(0.03 + 0.09*r.w), p.y) + 2.0*(1.0 - t)*t*P1 + t*t*P2;
     // ripe ears nod: the head curls over and down (barley most of all)
     float e = earAt(t);
     float nod = (uForm > 1.5 ? 1.5*r.w : uNod)*(0.6 + 0.8*r.z)*(1.0 - laid)*(1.0 + 0.7*push - 0.5*slope);   // the heavy ear trails the stem
@@ -134,28 +147,38 @@ export const STALK_NORMAL = /* glsl */`
   vec3 tg0; vec3 wp0 = stalk(tg0);
   vCl = shadeHere(wp0.xz);
   vec3 sv0 = normalize(cross(tg0, normalize(cameraPosition - wp0)) + vec3(1e-5));
+  // laid: the shine along the lay, and the shade of the stems lying over it
+  // (further off the separate stems melt into the painted floor)
+  float afar = smoothstep(2.5, 9.0, distance(cameraPosition, wp0));
+  float layer = max(mix(0.66, 1.14, vRnd.w)*mix(0.86, 1.0, smoothstep(0.0, 0.45, aT)), strayed*0.95);
+  vShine = vLaid > 0.5 ? max(strawLight(normalize(tg0.xz + 1e-5), normalize(cameraPosition - wp0)), strayed*0.9)*mix(layer, 1.12, afar*0.9) : 1.0;
   // a canopy scatters light: normals lean to the sky, more so near the top
-  // (and turn outward toward each edge, so a flat ribbon shades as a round stem)
-  vec3 objectNormal = normalize(mix(cross(sv0, tg0), vec3(0.0, 1.0, 0.0), 0.72 + 0.13*aT) + sv0*aSide*0.4);   // mostly the sky's share, so the crop is as bright against the sun as with it
+  // (and turn outward toward each edge, so a flat ribbon shades as a round stem;
+  // far off, a laid stem is thinner than a pixel and too fine to show it)
+  vec3 objectNormal = normalize(mix(cross(sv0, tg0), vec3(0.0, 1.0, 0.0), mix(0.72 + 0.13*aT, 0.92 + 0.08*afar, vLaid)) + sv0*vec3(1.0, 1.0 - 0.8*vLaid, 1.0)*aSide*mix(0.4, 0.6 - 0.6*afar, vLaid));   // mostly the sky's share, so the crop is as bright against the sun as with it
 `;
 export const STALK_F = /* glsl */`
-  varying float vT; varying float vEar; varying float vLaid; varying vec4 vRnd; varying float vH; varying float vE; varying float vSide; varying vec3 vWp; varying float vCl; varying float vEarFoot;
+  varying float vT; varying float vEar; varying float vLaid; varying vec4 vRnd; varying float vH; varying float vE; varying float vSide; varying vec3 vWp; varying float vCl; varying float vEarFoot; varying float vShine;
   uniform vec3 uSunDir, uSunCol; uniform float uNight;
   uniform vec3 uCanopy0, uCanopy1, uHead, uStalk, uLaid0, uLaid1; uniform float uAwn, uNod, uForm, uHeight, uHeadLen;
   float cellHash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)))*43758.5453); }
   #define RAPE_WIDTH ${RAPE_WIDTH}
   ${RAPE_F}
+  const vec3 STRAW = vec3(1.05, 0.96, 0.78);
 `;
 export const STALK_COLOR = /* glsl */`
+  // a stem thinner than a pixel is sampled beside itself, where these run past
+  // their ends; unclamped, that turned distant laid stems black
+  float across = clamp(vSide, -1.0, 1.0), alongEar = clamp(vE, 0.0, 1.0);
   // awns: a few hairs, not a sheet
-  if (uAwn > 0.5 && vE > 0.42) {
-    float f = abs(fract(vSide*2.5 + 0.5) - 0.5)*2.0;   // 1 at each hair
-    if (f < 0.35 + 0.45*vE) discard;
+  if (uAwn > 0.5 && alongEar > 0.42) {
+    float f = abs(fract(across*2.5 + 0.5) - 0.5)*2.0;   // 1 at each hair
+    if (f < 0.35 + 0.45*alongEar) discard;
   }
   float rape = 0.0, rapeShade = 1.0;
   if (uForm > 0.5 && uForm < 1.5) {
-    float len = uHeadLen*vH, up = vEar > 0.5 ? vE*len : (vT - vEarFoot)*uHeight*vH;   // metres from the foot of the flower head
-    vec2 q = vec2(vSide*0.5*RAPE_WIDTH, up);
+    float len = uHeadLen*vH, up = vEar > 0.5 ? alongEar*len : (vT - vEarFoot)*uHeight*vH;   // metres from the foot of the flower head
+    vec2 q = vec2(across*0.5*RAPE_WIDTH, up);
     rape = rapeAt(q, len, vRnd, min(fwidth(q.x), 0.02), rapeShade);
     if (rape < 0.5) discard;
   }
@@ -163,25 +186,27 @@ export const STALK_COLOR = /* glsl */`
   // canopy colour above, ears between canopy and head colour
   vec3 canopy = mix(uCanopy0, uCanopy1, vRnd.y);
   vec3 stem = mix(uStalk*0.85, canopy, smoothstep(0.1, 0.75, vT));
-  vec3 col = mix(stem, mix(canopy, uHead, 0.55)*(0.95 + 0.15*vRnd.y), vEar)*(0.82 + 0.36*vRnd.z)*1.08;
+  vec3 col = mix(stem, mix(canopy, uHead, 0.55)*(0.95 + 0.15*vRnd.y), vEar)*(0.82 + 0.36*vRnd.z);
   col = mix(col, col*vec3(0.86, 1.0, 0.8), smoothstep(0.85, 0.7, vH)*0.6);   // late tillers are still greener
   // grains in two staggered rows up a cereal's ear
-  float grainy = vEar*step(0.2, uNod)*(1.0 - step(0.42, vE)*uAwn);
-  float g1 = abs(fract(vE*mix(8.0, 18.0, uAwn) + (vSide > 0.0 ? 0.5 : 0.0)) - 0.5)*2.0;
-  col *= 1.0 + grainy*((g1 - 0.5)*0.24*smoothstep(0.0, 0.25, 1.0 - fwidth(vE*12.0)) - 0.12*(1.0 - abs(vSide)));
+  float grainy = vEar*step(0.2, uNod)*(1.0 - step(0.42, alongEar)*uAwn);
+  float g1 = abs(fract(alongEar*mix(8.0, 18.0, uAwn) + (across > 0.0 ? 0.5 : 0.0)) - 0.5)*2.0;
+  col *= 1.0 + grainy*((g1 - 0.5)*0.24*smoothstep(0.0, 0.25, 1.0 - fwidth(alongEar*12.0)) - 0.12*(1.0 - abs(across)));
   #ifdef FAR
     if (uForm < 0.5) col = mix(col, uHead*(0.8 + 0.3*vRnd.z), 0.45*smoothstep(0.45, 0.8, vT));   // far off, a stalk is mostly its sunlit top
   #endif
   if (rape > 0.5) col = rapeColour(rape, vRnd)*rapeShade*(rape > 1.5 ? 1.0 : mix(0.45, 1.0, vT))*(0.88 + 0.24*vRnd.x);
   if (uForm > 1.5) {   // maize: a pale midrib, fine veins, edges that catch the light
-    float rib = 1.0 - smoothstep(0.03, 0.13, abs(vSide)), vein = 0.5 + 0.5*cos(vSide*42.0);
-    col *= 0.88 + 0.14*vein*(1.0 - smoothstep(0.4, 1.4, fwidth(vSide*42.0))) + 0.10*abs(vSide);
+    float rib = 1.0 - smoothstep(0.03, 0.13, abs(across)), vein = 0.5 + 0.5*cos(across*42.0);
+    col *= 0.88 + 0.14*vein*(1.0 - smoothstep(0.4, 1.4, fwidth(across*42.0))) + 0.10*abs(across);
     col = mix(col, col*1.25 + vec3(0.10, 0.11, 0.05), rib*vEar*0.65);
-    col = mix(col, vec3(0.50, 0.46, 0.20), smoothstep(0.82, 1.0, vE)*vRnd.x*0.55);   // dry tips
+    col = mix(col, vec3(0.50, 0.46, 0.20), smoothstep(0.82, 1.0, alongEar)*vRnd.x*0.55);   // dry tips
   }
   // laid, it is the same bleached straw as the ground beneath it
   vec3 straw = mix(uLaid0, uLaid1, vRnd.y)*(0.72 + 0.5*vRnd.z);
-  col = mix(col, mix(straw, uHead, uForm < 0.5 ? vEar*0.5 : 0.0), vLaid*0.85*(1.0 - step(0.5, rape)));
+  float scale = grainy*((g1 - 0.5)*0.5 - 0.15*(1.0 - abs(across)));
+  straw = mix(straw, uHead*(0.92 + 0.3*vRnd.x)*(1.0 + scale), uForm < 0.5 ? vEar*0.85 : 0.0)*STRAW*(1.0 - 0.42*across*across*across*across);   // round, so darker at its edges
+  col = mix(col, straw, vLaid*0.92*(1.0 - step(0.5, rape)))*vShine;
   vec4 diffuseColor = vec4(pow(col, vec3(2.2))*vCl, 1.0);
 `;
 

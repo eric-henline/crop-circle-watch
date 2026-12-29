@@ -351,3 +351,13 @@ The 06:58 push job rebuilds and commits it automatically **once
 `hooks/pre-commit` allows `feed.xml`** in unattended commits (add `|feed\.xml`
 to `ALLOWED_RE`). Until then the job logs a NOTE when the feed is behind and
 commits nothing, so the guard never fails the run.
+
+## Explore, games and the shared archive
+
+- `archive/` shared base: the data built from the map (`build_archive.py`), fields, likeness, collections, drawing pad, small map
+- `explore/` the research page: search by drawing or fact, look-alikes, charts, places, table, collections and comparisons
+- `games/` the small games, also in the dashboard's box
+- `play/js/real/` real formations and walking in Fieldcraft
+
+How it fits together and how to add to it: `archive/DESIGN_archive-tools_2026-12-27.md`.
+Checks: `node archive/test_archive.js`, `node games/test_games.js`.

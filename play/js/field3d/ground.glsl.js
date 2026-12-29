@@ -78,8 +78,8 @@ export const FIELD_COLOR = /* glsl */`
     if (uForm < 0.5) st = mix(st, uHead*0.92, 0.26);   // it is mostly ears one sees, lit from above
     st *= 1.0 - 0.12*vSunk;   // among far stalks this is the shade between them
     if (uForm > 0.5 && uForm < 1.5) st = mix(st, vec3(0.93, 0.83, 0.12)*(0.72 + 0.5*spk), 0.45*(1.0 - smoothstep(0.2, 0.7, vSteep)));   // rape is a sheet of flowers
-    st = mix(st, st*1.14 + vec3(0.06, 0.054, 0.036), clamp(vGust*0.8*W_sheen, -0.3, 1.0));   // paler stems show as it bends
-    st *= max(0.3, 1.0 + vSlope*1.1*W_sheen);   // bright crests, dark gaps on the backswing
+    st = mix(st, st*1.24 + vec3(0.07, 0.063, 0.042), clamp(vGust*0.8*W_sheen, -0.3, 1.0));   // paler stems show as it bends
+    st *= max(0.3, 1.0 + (vSlope > 0.0 ? 0.75 : 0.45)*vSlope*W_sheen);   // bright crests, faint dark gaps on the backswing
     // the wall's face: stems
     // stems in rows, dark at the base where little light reaches, heads at the top
     float stems = mix(0.5, noise(p*vec2(29.0, 31.0))*0.6 + noise(p*79.0)*0.4, 1.0 - smoothstep(0.02, 0.07, fp));
@@ -89,10 +89,10 @@ export const FIELD_COLOR = /* glsl */`
     st = mix(st, wall, smoothstep(0.25, 0.75, vSteep)*0.85);
   }
   // tramline soil
-  float tr = tram(p);
-  st = mix(st, uSoil*(0.8 + 0.3*noise(p*4.0)), tr*0.85);
+  float up = vY/uHeight, tr = tram(p);
+  st = mix(st, uSoil*(0.8 + 0.3*noise(p*4.0)), tr*0.85*(1.0 - 0.85*smoothstep(0.25, 0.75, vSteep))*(1.0 - smoothstep(0.2, 0.5, up)));   // not up a wall
   // inside the near radius the ground under the real stalks is shaded soil
-  st = mix(uSoil*0.55, st, vHole);
+  st = mix(uSoil*0.55, st, max(vHole, smoothstep(0.12, 0.45, up)));   // bare soil only once it has sunk that low
   // laid crop: combed along the push; the sheen turns with the view
   vec3 ld = uLaid0;
   if (la > 0.004) {
@@ -106,7 +106,7 @@ export const FIELD_COLOR = /* glsl */`
     if (near > 0.0) {
       Lay L = layAt(p, d, fp);
       vec3 straw = mix(uLaid0, uLaid1, clamp(L.tone + (s0 - 0.5)*0.35, 0.0, 1.2));
-      straw = mix(straw, uHead, L.ear*0.55);
+      straw = mix(straw, uHead*1.06, L.ear*0.8);
       ld = mix(ld, straw*L.shade, near); d = normalize(mix(d, L.dir, near));
     }
     if (uForm > 0.5 && uForm < 1.5) {   // flowers, lying where the plants fell
@@ -114,7 +114,9 @@ export const FIELD_COLOR = /* glsl */`
       ld = mix(ld, vec3(0.95, 0.85, 0.12)*(0.7 + 0.4*hash(id + 5.0)), 0.8*mix(0.35, step(0.62, h*0.6 + 0.6*noise(p*7.0))*step(length(fract(g) - 0.5), 0.46), 1.0 - smoothstep(0.01, 0.03, fp)));
     }
     ld *= 1.0 - lapAt(p)*(0.06 + 0.22*noise(p*1.4));   // the line between two rings
-    ld *= strawLight(d, eye)*vec3(1.03, 0.97, 0.86);   // bleached, but still gold
+    ld *= strawLight(d, eye)*STRAW;
+    // the tractor's wheels had already pressed these: thinner cover, some green still in it
+    ld = mix(ld, mix(uSoil, uCanopy0, 0.5)*(0.55 + 0.7*noise(p*9.0)), tr*(0.25 + 0.4*noise(p*2.3)));
   }
   vec3 col = mix(st, ld, la);
   // tool guides (3D drawing): a texture laid over the field, self-lit

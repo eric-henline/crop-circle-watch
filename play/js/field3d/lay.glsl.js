@@ -7,13 +7,21 @@
    few degrees from the lay. Straw shines along its length, so one side of a swirl is bright and
    the other dark, and the change of light runs smoothly round it.
 
-   Both the ground and the real stalks near the camera use layFan(), so a
-   stalk lies along the lock painted beneath it. */
+   Both the ground and the real stalks near the camera use layFan() and
+   strawLight(), so a stalk lies along the lock painted beneath it and shines
+   with it. */
 export const SHEAF_HEAD = /* glsl */`
   const float SHEAF = 0.42;   // metres between locks
   vec4 sheafHash(vec2 c){ return vec4(hash(c + 3.7), hash(c + 19.1), hash(c + 47.3), hash(c + 88.9)); }
   float layFan(vec2 c){ return (hash(c + 47.3) - 0.5)*0.16; }   // radians a lock strays from the swirl
   vec2 turned(vec2 d, float a){ float s = sin(a), c = cos(a); return vec2(d.x*c - d.y*s, d.x*s + d.y*c); }
+  // straw shines along its length: brightest where the light glances across it
+  // toward the eye, dull where the stems point at the sun
+  float strawLight(vec2 d, vec3 view){
+    vec3 T = normalize(vec3(d.x, 0.10, d.y));
+    float tl = dot(T, uSunDir), th = dot(T, normalize(uSunDir + view));
+    return 0.56 + 0.34*sqrt(max(0.0, 1.0 - tl*tl)) + 0.52*pow(max(0.0, 1.0 - th*th), 10.0); }
+  const vec3 STRAW = vec3(1.05, 0.96, 0.78);   // bleached, but still gold
 `;
 
 export const SHEAF_F = /* glsl */`
@@ -51,16 +59,19 @@ export const SHEAF_F = /* glsl */`
         L.tone = 0.5 + (r.z - 0.5)*0.22 + (lock - 0.5)*0.55 + (bunch - 0.5)*0.65*mid + (sr - 0.5)*0.75*fine;
         L.shade = mix(1.0, mix(0.60, 1.05, smoothstep(-1.0, -0.1, u))*(1.0 - 0.24*e*e), 0.2 + 0.8*mid)*mix(1.0, 0.45 + 0.62*round, fine)*mix(1.0, 0.74 + 0.42*smoothstep(0.1, 0.6, bunch), mid);
         L.shade *= 0.86 + 0.26*lock;
+        // each lock, and each stem in it, is round: bright on the side toward the sun
+        float toSun = dot(n, uSunDir.xz);
+        L.shade *= 1.0 + toSun*(0.30*e*mid + 0.75*across*fine);
         float back = (tip - u)*reach;   // metres behind the stem's tip
-        L.ear = step(uForm, 0.5)*smoothstep(0.105, 0.085, back)*step(0.35, sr)*fine*(0.75 + 0.25*sin(back*760.0 + step(0.0, across)*3.14));
+        // the ears lie at the tips, overlapping like the scales of a fish
+        float row = v/0.016, er = hash(vec2(floor(row), r.y*77.0)), eb = back - er*0.16, ew = 1.0 - pow(abs(fract(row) - 0.5)*2.0, 2.0);
+        float body = smoothstep(0.0, 0.012, eb)*smoothstep(0.095, 0.075, eb)*smoothstep(0.1, 0.5, ew)*step(0.25, er)*step(uForm, 0.5);
+        float seen = 1.0 - smoothstep(0.012, 0.040, fp);
+        L.ear = body*seen*mix(1.0, 0.75 + 0.25*sin(eb*760.0 + step(0.5, fract(row))*3.14), fine);
+        L.shade *= 1.0 - 0.38*seen*(1.0 - body)*smoothstep(0.11, 0.09, eb)*smoothstep(-0.03, 0.0, eb)*step(uForm, 0.5);   // and shade the stems beside them
       }
     }
+    if (top < 0.0 && fine > 0.0) L.shade = mix(L.shade, 0.20 + 0.45*combed(p, swirl, 55.0, 0.02), fine);   // down between the locks: more stems, in the dark
     L.shade = mix(0.86, L.shade, 1.0 - 0.75*smoothstep(0.02, 0.09, fp));   // from further off the gaps close up
     return L; }
-  // straw shines along its length: brightest where the light glances across it
-  // toward the eye, dull where the stems point at the sun
-  float strawLight(vec2 d, vec3 view){
-    vec3 T = normalize(vec3(d.x, 0.10, d.y));
-    float tl = dot(T, uSunDir), th = dot(T, normalize(uSunDir + view));
-    return 0.56 + 0.34*sqrt(max(0.0, 1.0 - tl*tl)) + 0.52*pow(max(0.0, 1.0 - th*th), 10.0); }
 `;

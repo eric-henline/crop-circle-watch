@@ -13,6 +13,7 @@ import { SHEAF_HEAD, SHEAF_F } from './lay.glsl.js';
 const CC = window.CC;
 
 const GN = 600, GV = GN + 1, TILES = 10;   // grid cells, vertices and tiles per side
+const REACH = 0.58;   // metres: a grid square's diagonal, so no corner of a square on the outline is left behind
 const COS8 = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => Math.cos(k * Math.PI / 4));   // cos; sin is the same table 6 on
 
 /* The grid in square tiles that share its vertices, so those out of view (or
@@ -91,12 +92,12 @@ export function createGround(view) {
         let sx = 0, sy = 0;
         if (soft > 0.01 && soft < 0.99) {
           let gx = 0, gy = 0;
-          for (let a = 0; a < 8; a++) { const c = COS8[a], s = COS8[(a + 6) % 8], v = at(x + c * r, y + s * r); gx += c * v; gy += s * v; }
+          for (let a = 0; a < 8; a++) { const c = COS8[a], s = COS8[(a + 6) % 8], v = at(x + c * r, y + s * r) + at(x + c * r2, y + s * r2); gx += c * v; gy += s * v; }
           const gl = Math.hypot(gx, gy);
           if (gl > 0.05) {
             gx /= gl; gy /= gl;
             const inside = at(x, y) > 0.5, dir = inside ? -1 : 1;   // walk toward the outline
-            let a = 0, b = 0.4;
+            let a = 0, b = REACH;
             if ((at(x + gx * dir * b, y + gy * dir * b) > 0.5) !== inside) {
               for (let n = 0; n < 6; n++) { const m = (a + b) / 2; if ((at(x + gx * dir * m, y + gy * dir * m) > 0.5) === inside) a = m; else b = m; }
               const go = dir * (a - 0.06); sx = gx * go; sy = gy * go;

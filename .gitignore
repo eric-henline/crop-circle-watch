@@ -36,3 +36,6 @@ __pycache__/
 # analytics/fieldmap/serve.py adds them to the local page only.
 map/photos_local/
 map/photos-local.js
+
+# Scratch for archive/build_archive.py; rebuilt when missing.
+archive/data/.facts-cache.json

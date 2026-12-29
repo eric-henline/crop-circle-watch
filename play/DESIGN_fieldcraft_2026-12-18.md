@@ -371,7 +371,7 @@ Plan and research: `PLAN_ui-and-play_2026-12-19.md`.
 
 | File | What it does |
 | --- | --- |
-| `settings.js`, `uniforms.js` | quality steps and small maths; every shared shader value |
+| `settings.js`, `uniforms.js`, `meter.js` | quality steps and small maths; every shared shader value; drawing time |
 | `glsl.js`, `crop-material.js`, `pass.js` | `splice()` into three's shaders (a missing piece throws); crop materials; painting into a map |
 | `field-maps.js` | wind (512 px) and cloud shade (128 px) over the field, once a frame |
 | `ground.js` + `.glsl.js` | the field as a height map in 10 x 10 tiles, and its upkeep while drawing |
@@ -399,6 +399,41 @@ Plan and research: `PLAN_ui-and-play_2026-12-19.md`.
   barley's awns and rape's flowers): `LIT` is now set on the material. Materials built by one function need
   `customProgramCacheKey`, or three.js gives them all the first one's program.
 - `lab/render-check.js` compares 13 fixed views before and after a change. The split into modules changed none of them.
+
+## 18. Smooth 3D, closer look at laid crop (2026-12-26)
+
+- **Quality follows real drawing time.** `meter.js` asks the graphics chip how long a frame took. The governor used to go by the
+  time between frames, but a browser hands out fewer frames to a window that is not in front (67 and 200 ms apart, even
+  with 3D off), so it stripped the stalks away for no reason. Down a step above 14.5 ms; up only if the next step should
+  fit in 11 ms, and four times as patient after a rise that had to be undone. Stalks grow and shrink into a new step.
+- **Even pacing**: at most one frame in 12.5 ms, so a 120 Hz screen shows a steady 60 rather than a mix of 8 and 17 ms.
+- **Ready before it is wanted**: `view.prepare()` compiles the shaders and draws one hidden frame, once the page has been quiet
+  (not on phones or metered connections). 3D then opens in 20 to 40 ms. The ground is re-shaped only for a new crop.
+- **Fewer triangles** (low view, thousands): 5,064 to 3,914. Near stalks come in 2 m tiles, so those out of view are
+  skipped; half of them cast shadows, drawn broader; the far country is in 12 slices and its cores have a quarter of the faces.
+- **Laid crop up close**: round stems, grain in the ears, dark gaps between locks, one stray in seventy. Real laid stems take
+  on the painted floor's brightness by 9 m, so no ring shows where they end, and they stop short of the standing crop.
+- **Outlines**: a wall vertex may slide 0.58 m to the outline (a grid square's diagonal). At 0.4 m some corners were left
+  behind and circles had saw-tooth edges from the air.
+
+- **Calmer gusts**: matched to footage, the swing back past upright left light and dark bands behind every puff, and the crop
+  read as water. Now that swing is 40% as strong, puffs are fewer, broader (1.4) and weaker (0.8), and stalks side by side
+  answer up to 0.3 s apart. The gust itself leans harder (0.74, was 0.62) and shows as one paler patch. The wind lab's
+  match score against the footage is lower for it, on purpose.
+
+- **Gotcha, there since the first stalks**: a geometry with no `normal` attribute is flat shaded by three.js without a word, whatever
+  `objectNormal` the shader works out. Every stalk was lit as a face turned to the camera; laid ones went near black
+  against the sun. The attribute is now listed (its values are not used). Also: a stem thinner than a pixel is sampled
+  beside itself, so varyings that run -1 to 1 across it go far past that. Clamp them before raising them to a power.
+- `lab/match-check.js` compares real stalks with the painted field they stand in for: `await matchCheck(x, z)`; 1 is a match.
+
+- **No ripples, lasting gusts** (replaces "Calmer gusts" above and the wave model of section 15 as the default): any crest running
+  across the wind, however soft, made the whole field read as water. `puffs()` is off (`puffPush` 0; the wind lab can
+  still show it). Unevenness now comes from `streaks()`: long, ragged, lying along the wind, no swing back.
+  A gust is no longer a bump that rolls past. Its front sweeps over a patch, it blows there for 5-10 s, dies away over
+  3.5 s and returns after a lull, four times in about the same place before the wind picks another (`gustLast`,
+  `gustLull`). `CC.wind.gustAt` is the one JavaScript copy; the sound and `lab/wind-check.js` both use it.
+- **Gotcha**: the 3D canvas is made ahead of time, so it must start `hidden`, or it covers the flat view in black.
 
 ## Loading designs safely (2026-12-24)
 

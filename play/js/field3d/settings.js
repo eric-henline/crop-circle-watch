@@ -5,10 +5,12 @@
 // off single stalks are still drawn (m); shadow: map size.
 export const QUALITY = [
   { dpr: 2, near: 11, far: 95, shadow: 4096 },
-  { dpr: 1.5, near: 9, far: 85, shadow: 4096 },
-  { dpr: 1.25, near: 7, far: 65, shadow: 2048 },
-  { dpr: 1, near: 5, far: 45, shadow: 2048 },
-  { dpr: 0.8, near: 3.5, far: 28, shadow: 2048 },
+  { dpr: 1.7, near: 11, far: 95, shadow: 4096 },
+  { dpr: 1.45, near: 10.5, far: 85, shadow: 4096 },
+  { dpr: 1.25, near: 9.5, far: 75, shadow: 4096 },
+  { dpr: 1, near: 8, far: 60, shadow: 2048 },
+  { dpr: 0.9, near: 6, far: 45, shadow: 2048 },
+  { dpr: 0.75, near: 4, far: 28, shadow: 2048 },
 ];
 // a phone's screen shows less sky, and its chip has less to spare
 export const SMALL = Math.min(screen.width, screen.height, innerWidth) < 700;

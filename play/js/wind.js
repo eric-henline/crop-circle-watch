@@ -51,6 +51,8 @@
     wind.local = gustInView();
   };
 
+  wind.gustAt = gustField;   // by along, across and time, for the dev checks
+
   function axes(x, y) { var d = wind.dir; return [x * d[0] + y * d[1], -x * d[1] + y * d[0]]; }   // field -> along and across the wind
   function fract(x) { return x - Math.floor(x); }
   function smooth(a, b, x) { var k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); }
@@ -59,32 +61,34 @@
     var d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33);
     return fract((a + b + 2 * d) * (c + d));
   }
+  function hash2(x, y) { return [hash(x, y), hash(x + 17.31, y + 17.31)]; }
   /* gustField() of glsl/wind.js, so the sound swells when a gust really is
      crossing the screen. Ragged fronts and streaks are left out: they cannot
      be heard. */
   function gustField(along, across, t) {
-    var qx = along - t * 1.5, qy = across + 10 * Math.sin(along * 0.006 + t * 0.03);
-    var c0x = Math.floor(qx / 150), c0y = Math.floor(qy / 110), g = 0;
-    var rare = 1 - N.gustOften * (0.14 + 0.28 * Math.max(0, Math.min(1.4, wind.gust)));
-    for (var j = -1; j <= 1; j++) for (var i = -3; i <= 1; i++) {
-      var cx = c0x + i, cy = c0y + j;
-      var per = (16 + 22 * hash(cx, cy)) * N.gustLast, tt = t / per + hash(cx + 17.31, cy + 17.31) * 11, k = Math.floor(tt), ph = tt - k;
-      var r3 = hash(cx * 3.7 + k * 5.3, cy * 3.7 + k * 5.3);
+    var big = Math.max(N.gustSize, 1), cw = 110 * big, ch = 85 * big;
+    var qx = along - t * 0.5, qy = across + 10 * Math.sin(along * 0.006 + t * 0.03);
+    var c0x = Math.floor(qx / cw), c0y = Math.floor(qy / ch), g = 0;
+    var rare = 1 - N.gustOften * (0.35 + 0.4 * Math.max(0, Math.min(1.4, wind.gust)));
+    for (var j = -1; j <= 1; j++) for (var i = -1; i <= 1; i++) {
+      var cx = c0x + i, cy = c0y + j, h = hash2(cx, cy), hold = (5 + 5 * h[0]) * N.gustLast;
+      var per = hold + (2 + 6 * h[1]) * N.gustLull + 3.5 + 8.8 / N.gustSpeed;
+      var tt = t / per + h[1] * 11, k = Math.floor(tt), sec = (tt - k) * per, spell = Math.floor(k / 4);
+      var r3 = hash(cx * 3.7 + spell * 5.3, cy * 3.7 + spell * 5.3);
       if (r3 < rare) continue;
-      var sx = cx + k * 17.13, sy = cy + k * 31.71, rx = hash(sx, sy), ry = hash(sx + 17.31, sy + 17.31);
-      var run = Math.min((110 + 160 * fract(r3 * 7.3)) * N.gustSpeed * N.gustLast, 420) * ph;
-      var dx = qx - ((cx + 0.05 + 0.3 * rx) * 150 + run), dy = qy - ((cy + 0.2 + 0.6 * ry) * 110 + (rx - 0.5) * 30 * ph);
-      g = Math.max(g, (0.55 + 0.6 * rx) * body(dx, dy, ph, (0.7 + 0.7 * ry) * N.gustSize, true));
+      var r = hash2(cx + spell * 17.13, cy + spell * 31.71), b = hash2(cx + k * 7.13, cy + k * 3.71);
+      var dx = qx - (cx + 0.3 + 0.4 * r[0] + 0.12 * (b[0] - 0.5)) * cw, dy = qy - (cy + 0.3 + 0.4 * r[1] + 0.12 * (b[1] - 0.5)) * ch;
+      g = Math.max(g, (0.6 + 0.55 * b[0]) * body(dx, dy, (0.7 + 0.7 * r[1]) * N.gustSize, sec, hold) * (1 - smooth(per - 1, per, sec)));
     }
-    var P = wind.push, age = P[2] / (14 * N.gustLast);
-    if (P[3] > 0 && age < 1) g = Math.max(g, P[3] * body(along - P[0] - 7 * N.gustSpeed * P[2], across - P[1], 0.12 + 0.88 * age, 0.9 * N.gustSize, false));
+    var P = wind.push;
+    if (P[3] > 0 && P[2] < 90) g = Math.max(g, P[3] * body(along - P[0] - 40 * N.gustSize, across - P[1], N.gustSize, P[2], 6 * N.gustLast));
     return g * N.gustPush;
   }
-  // one gust, dx ahead of its middle and dy to the side; ph is 0 at birth, 1 when it has died
-  function body(dx, dy, ph, size, flare) {
-    var len = size * (16 + 26 * ph), wid = size * (14 + 24 * ph) * (flare ? 1 + 0.3 * Math.max(-1, Math.min(1, -dx / len)) : 1);
-    if (dx > 0) dx *= 2.2;   // a sudden front, a long tail
-    return Math.exp(-dx * dx / (len * len) - dy * dy / (wid * wid)) * smooth(0, 0.25, ph) * (1 - smooth(0.5, 1, ph));
+  // one blow over one patch: dx, dy from its middle, sec since it began, hold how long it blows at a spot
+  function body(dx, dy, size, sec, hold) {
+    var len = size * 46, wid = size * 34, r2 = dx * dx / (len * len) + dy * dy / (wid * wid);
+    var here = sec - (dx + len * 1.3) / (15 * N.gustSpeed);
+    return 1.05 * Math.exp(-r2 * r2) * smooth(0, 1.3 / Math.max(N.gustEdge, 0.1), here) * (1 - smooth(hold, hold + 3.5, here));
   }
   // nine points across the view
   function gustInView() {

@@ -18,13 +18,13 @@ const lump = (r, det) => {
   return g;
 };
 // A crown core: lumps merged into one mesh, darker inside and underneath
-export function crown(seed, lumps, spread, squash, core = 1, given = null) {   // cores are coarse: the leaf cards hide them
+export function crown(seed, lumps, spread, squash, core = 1, given = null, detail = 1) {   // cores are coarse: the leaf cards hide them
   const R = random(seed), pos = [], nor = [], colr = [], blobs = [];
   for (let n = 0; n < (given ? given.length : lumps); n++) {
     const r = given ? given[n][3] : 0.45 + R() * 0.35;
     const c = given ? given[n] : [(R() - 0.5) * spread, (R() - 0.35) * spread * squash, (R() - 0.5) * spread];
     blobs.push([c[0], c[1], c[2], r]);
-    const g = lump(r * core, 1), pa = g.attributes.position;
+    const g = lump(r * core, detail), pa = g.attributes.position;
     for (let i = 0; i < pa.count; i++) {
       const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), l = Math.hypot(x, y, z) || 1;
       const wy = c[1] + y;

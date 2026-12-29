@@ -28,11 +28,13 @@ import { createFarStalks } from './far-stalks.js';
 import { FAR_PER_METRE } from './stalks.glsl.js';
 import { createGuides } from './guides.js';
 import { createOrbit } from './orbit.js';
+import { createMeter } from './meter.js';
 const CC = window.CC;
 
 export function createView() {
   const canvas = document.createElement('canvas');
   canvas.className = 'fc-3d';
+  canvas.hidden = true;   // it is made ahead of time, and would cover the flat view
   canvas.setAttribute('aria-label', 'The field in 3D. Drag to look around, scroll to zoom.');
   document.getElementById('field').after(canvas);
 
@@ -62,16 +64,21 @@ export function createView() {
   const orbit = createOrbit(view);
 
   /* ---- the frame ------------------------------------------------------- */
-  let last = 0, ema = 1 / 60, slowFor = 0, fastFor = 0, before = null;
+  const meter = createMeter(renderer.getContext());
+  let last = 0, ema = 1 / 60, slowFor = 0, fastFor = 0, patience = 6, sinceRise = 1e9, before = null;
+  const reach = { near: 0, far: 0 };   // how far stalks stand now; they grow and shrink into a new quality
 
   function frame(ms) {
     const now = ms / 1000, raw = last ? now - last : 1 / 60, dt = Math.min(0.05, raw);
+    if (last && raw < 1 / 80) return;   // a fast screen: an even 60 a second looks smoother than 120 with gaps
     last = now;
     if (raw > 0 && raw < 0.5 && view.warm > 0.6 && !document.hidden && !view.governOff) govern(raw);
     view.warm += dt;
+    meter.begin();
     step(dt);
     renderer.render(scene, camera);
-    view.stats = { fps: Math.round(1 / ema), q: view.q, stalks: view.stalks.count, near: +U.uNearR.value.toFixed(1) };
+    meter.end();
+    view.stats = { fps: Math.round(1 / ema), ms: meter.ms && +meter.ms.toFixed(1), q: view.q, stalks: view.stalks.count, near: +U.uNearR.value.toFixed(1) };
   }
   function step(dt) {
     const o = view.orbit;
@@ -84,8 +91,10 @@ export function createView() {
     const wind = CC.wind;
     U.uTime.value = view.mode === 'draw' && !view.freeClock && wind.time ? wind.time : U.uTime.value + dt * (CC.timeScale ?? 1);
     U.uWind.value.fromArray(wind.dir); U.uGust.value = wind.gust; U.uPush.value = wind.push;
-    view.stalks.place(camera.position, o.target, QUALITY[view.q].near);
-    view.farStalks.place(camera, QUALITY[view.q].far);
+    const want = QUALITY[view.q];
+    reach.near += clamp(want.near - reach.near, -1.5 * dt, 1.5 * dt); reach.far += clamp(want.far - reach.far, -12 * dt, 12 * dt);
+    view.stalks.place(camera, o.target, reach.near);
+    view.farStalks.place(camera, reach.far);
     const sunMoved = view.light.update();
     view.sky.step();
     view.maps.paint(renderer);
@@ -93,16 +102,35 @@ export function createView() {
     const swaying = view.stalks.visible && ++view.tick % 2;
     if (sunMoved || swaying || view.shadowDirty) { renderer.shadowMap.needsUpdate = true; view.shadowDirty = false; }
   }
+  /* Down a step when drawing takes too long, up a step only if the next one
+     is sure to fit. If a rise had to be undone, the next waits four times as
+     long: a gust or a turn of the camera must not set the picture hopping. */
+  const BUDGET = 14.5, ROOM = 11;   // ms of a 60th of a second (16.7): too long, and comfortable
+  const costOf = (q) => Math.pow(sharpness(q) / sharpness(view.q), 1.3);   // against the present step; part of the cost is not in the pixels
   function govern(raw) {
-    ema += (raw - ema) * 0.06;
-    slowFor = ema > 1 / 45 ? slowFor + raw : 0;
-    fastFor = ema < 1 / 57 ? fastFor + raw : 0;
-    if (slowFor > 0.8 && view.q < QUALITY.length - 1) { slowFor = fastFor = 0; view.q++; applyQuality(); }
-    else if (fastFor > 4 && view.q > view.qMin) { fastFor = 0; view.q--; applyQuality(); }
+    ema += (raw - ema) * 0.06; sinceRise += raw;
+    let slow, room;
+    if (meter.works) {
+      if (meter.ms === null) return;
+      slow = meter.ms > BUDGET; room = view.q > 0 && meter.ms * costOf(view.q - 1) < ROOM;
+    } else {
+      if (!document.hasFocus()) { slowFor = fastFor = 0; return; }   // frames are rationed out of focus
+      slow = ema > 1 / 50; room = ema < 1 / 57;
+    }
+    slowFor = slow ? slowFor + raw : 0; fastFor = room ? fastFor + raw : 0;
+    if (slowFor > 1 && view.q < QUALITY.length - 1) {
+      if (sinceRise < 20) patience = Math.min(600, patience * 4);
+      sinceRise = 1e9; change(view.q + 1);
+    } else if (fastFor > patience && view.q > view.qMin) { sinceRise = 0; change(view.q - 1); }
   }
+  function change(q) {
+    meter.expect(costOf(q)); slowFor = fastFor = 0;
+    view.q = q; applyQuality();
+  }
+  const sharpness = (q) => Math.min(window.devicePixelRatio || 1, QUALITY[q].dpr);
   function applyQuality() {
-    const { dpr, shadow } = QUALITY[view.q];
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dpr));
+    const { shadow } = QUALITY[view.q];
+    renderer.setPixelRatio(sharpness(view.q));
     view.light.setShadowSize(shadow);
     view.shadowDirty = true;
     resize();
@@ -130,16 +158,37 @@ export function createView() {
     view.stalks.setSpacing(U.uSpacing.value);
     U.uFarDense.value = (c.kind === RAPE ? 0.45 : 1) * Math.min(1, 0.8 / (U.uSpacing.value * FAR_PER_METRE) ** 2);   // never more than stand close by; a rape plant is broad, and slow to draw
   }
+  // the ground is shaped anew for a new crop; otherwise only where the design has changed
+  let shaped = '';
+  function shapeGround() {
+    const key = CC.crop().id + '|' + U.uTram.value;
+    if (key === shaped) { view.ground.sync(); return; }
+    shaped = key; view.ground.rebuild();
+  }
   CC.on('settings', (k) => {
-    if (view.active && (k === 'crop' || k === 'tramlines')) { applyCrop(); view.ground.rebuild(); }
+    if (view.active && (k === 'crop' || k === 'tramlines')) { applyCrop(); shapeGround(); }
   });
 
   /* ---- coming and going -------------------------------------------------- */
+  /* Get everything ready while it is still hidden: shaders compiled, maps on
+     the graphics chip, one frame drawn. Then the view opens without a hitch. */
+  let ready = null;
+  view.prepare = () => ready ??= (async () => {
+    const mid = CC.FIELD / 2;
+    applyCrop(); applyQuality(); shapeGround();
+    view.orbit = { t: 0, yaw: 0, pitch: 0.3, dist: 30, maxDist: 500, target: new THREE.Vector3(mid, 0, mid) };
+    view.light.cover(mid, mid, 40); Object.assign(reach, { near: 4, far: 20 });
+    step(1 / 60);
+    await renderer.compileAsync(scene, camera);
+    if (view.active) return;
+    renderer.shadowMap.needsUpdate = true;
+    renderer.render(scene, camera);
+  })();
   function show() {
     applyCrop();
-    view.ground.rebuild();
+    shapeGround();
     view.warm = 0; last = 0; view.light.reset(); view.shadowDirty = true;
-    if (!view.active) { view.qMin = 0; view.q = Math.min(view.q, 1); applyQuality(); }
+    if (!view.active) { view.qMin = 0; view.q = clamp(view.q, 1, 2); Object.assign(reach, { near: QUALITY[view.q].near, far: QUALITY[view.q].far }); applyQuality(); }
     document.body.classList.add('is-3d');
     canvas.hidden = false;
     resize();
@@ -196,7 +245,7 @@ export function createView() {
   };
 
   /* ---- for testing -------------------------------------------------------- */
-  view.setQuality = (q) => { view.q = view.qMin = q; applyQuality(); };
+  view.setQuality = (q) => { view.q = view.qMin = q; Object.assign(reach, { near: QUALITY[q].near, far: QUALITY[q].far }); applyQuality(); };
   // Milliseconds a frame takes to draw, measured with a blocking read so it is
   // honest even when the tab is in the background
   view.bench = (n = 20) => {

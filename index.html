@@ -41,7 +41,7 @@
 <meta property="og:image:alt" content="Crop Circle Watch logo, a ring of overlapping circles, beside the site name">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/atom+xml" title="Crop Circle Watch: new formations" href="feed.xml">
-<meta name="theme-color" content="#060a11">
+<meta name="theme-color" content="#08060f">
 
 <!-- Favicon: shared logo.svg, so the mark only has to be defined once -->
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -53,6 +53,8 @@
 <link rel="stylesheet" href="theme.css">
 
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="archive/archive.css">
+<link rel="stylesheet" href="games/games.css">
 </head>
 <body>
 <a class="skip-link" href="#dashboard">Skip to content</a>
@@ -217,6 +219,7 @@
           <a href="index.html" class="nav-link active" aria-current="page" id="navDashboard">Dashboard</a>
           <a href="timeline.html" class="nav-link">Timeline</a>
           <a href="map/index.html" class="nav-link">Map</a>
+          <a href="explore/index.html" class="nav-link">Explore</a>
           <a href="research.html" class="nav-link">Research</a>
           <a href="resources.html" class="nav-link">Resources</a>
           <a href="play/index.html" class="nav-link">Play</a>
@@ -291,6 +294,12 @@
         <div class="video-strip" id="videoStrip"><!-- populated by app.js --></div>
       </section>
 
+      <section class="widget widget-games" aria-labelledby="gamesHeading">
+        <h2 id="gamesHeading"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-target"/></svg>Today&rsquo;s puzzle</h2>
+        <p class="widget-sub">Real formations, a new set each day. <a href="games/index.html">Play it bigger</a></p>
+        <div id="gamesBox" class="ar"><p class="dim">Loading.</p></div>
+      </section>
+
       <section class="widget widget-news" aria-labelledby="newsHeading">
         <h2 id="newsHeading"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-doc"/></svg>Recent coverage</h2>
         <p class="widget-sub">Articles, documentaries, podcasts and events about the phenomenon.</p>
@@ -306,7 +315,7 @@
         <div class="keyword-block">
           <div class="keyword-chips" id="keywordChips"><!-- populated by app.js --></div>
           <form class="keyword-form" id="keywordForm">
-            <input type="text" id="keywordInput" placeholder="add a keyword…" autocomplete="off">
+            <input type="text" id="keywordInput" aria-label="Add a search keyword" placeholder="add a keyword…" autocomplete="off">
             <button type="submit" aria-label="Add keyword"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg></button>
           </form>
           <div class="keyword-actions">
@@ -354,9 +363,11 @@
       <a href="index.html">Dashboard</a>
       <a href="timeline.html">Timeline</a>
       <a href="map/index.html">Map</a>
+      <a href="explore/index.html">Explore</a>
       <a href="research.html">Research</a>
       <a href="resources.html">Resources</a>
       <a href="play/index.html">Play</a>
+      <a href="games/index.html">Games</a>
       <a href="about.html">About</a>
       <a href="feed.xml" type="application/atom+xml">RSS feed</a>
     </nav>
@@ -406,5 +417,6 @@
      curated per-story posts if it's absent or empty. -->
 <script src="social.js"></script>
 <script src="app.js"></script>
+<script src="games/widget.js"></script>
 </body>
 </html>

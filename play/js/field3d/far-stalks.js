@@ -7,28 +7,18 @@
    are in random order, so drawing fewer thins a patch evenly; the shader works
    out the same thinning plant by plant, so none pops in or out. */
 import * as THREE from './three.js';
-import { clamp, random } from './settings.js';
+import { clamp } from './settings.js';
 import { cropMaterials } from './crop-material.js';
 import { SHEAF_HEAD } from './lay.glsl.js';
 import { STALK_V, STALK_BEGIN, STALK_NORMAL, STALK_F, STALK_COLOR, STALK_GLOW, FAR_PER_METRE, farShare } from './stalks.glsl.js';
-import { ribbon } from './stalks.js';
+import { plantSquare } from './stalks.js';
 const CC = window.CC;
 
 const PATCH = 8, SEG = 4;   // metres to a side; ribbon segments, half of them the ear
 const N = PATCH * FAR_PER_METRE;
 
-function plants() {
-  const geometry = ribbon(SEG), next = random(7), cells = [];
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) cells.push([i, j]);
-  for (let k = cells.length - 1; k > 0; k--) { const m = Math.floor(next() * (k + 1)); [cells[k], cells[m]] = [cells[m], cells[k]]; }
-  geometry.setAttribute('aCell', new THREE.InstancedBufferAttribute(new Float32Array(cells.flat()), 2));
-  geometry.setAttribute('aRank', new THREE.InstancedBufferAttribute(new Float32Array(cells.map((c, k) => k / cells.length)), 1));
-  geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(PATCH / 2, 1, PATCH / 2), PATCH * 0.7072 + 2);
-  return geometry;
-}
-
 export function createFarStalks(view) {
-  const U = view.U, geometry = plants();
+  const U = view.U, geometry = plantSquare(SEG, N, PATCH);
   const { lit } = cropMaterials(U, { roughness: 0.7, side: THREE.DoubleSide, defines: { FAR: 1 } },
     { head: SHEAF_HEAD + STALK_V, begin: STALK_BEGIN, normal: STALK_NORMAL, fragmentHead: STALK_F, colour: STALK_COLOR, glow: STALK_GLOW });
   const patches = [];

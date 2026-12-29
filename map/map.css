@@ -171,6 +171,8 @@ html, body { margin: 0; height: 100%; background: var(--ink-void); color: var(--
 .fm-small summary { cursor: pointer; color: var(--accent); margin: .3rem 0; }
 .fm-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 .fm-links a, .fm-links button { color: var(--accent); }
+.fm-do a { font-weight: 600; }
+.fm-links[hidden] { display: none; }
 .fm-links button { padding: 0; font: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .fm-close { position: absolute; top: .55rem; right: .55rem; z-index: 1; font: 600 .72rem var(--font-body);
   color: #fff; background: rgba(0,0,0,.55); border: 0; border-radius: var(--radius-pill); padding: .3rem .65rem; cursor: pointer; }

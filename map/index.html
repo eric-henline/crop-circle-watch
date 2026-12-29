@@ -11,12 +11,24 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Field map — Crop Circle Watch</title>
 <meta name="description" content="Zoom from the whole country down to the field each crop circle was found in, with the formation drawn on the ground at its real size and angle.">
-<meta name="theme-color" content="#060a11">
+<link rel="canonical" href="https://eric-henline.github.io/crop-circle-watch/map/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crop Circle Watch">
+<meta property="og:title" content="Field map — Crop Circle Watch">
+<meta property="og:description" content="Zoom from the whole country down to the field each crop circle was found in, with the formation drawn on the ground at its real size and angle.">
+<meta property="og:url" content="https://eric-henline.github.io/crop-circle-watch/map/">
+<meta property="og:image" content="https://eric-henline.github.io/crop-circle-watch/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crop Circle Watch logo, a ring of overlapping circles, beside the site name">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Crop Circle Watch: new formations" href="../feed.xml">
+<meta name="theme-color" content="#08060f">
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-<link rel="stylesheet" href="map.css?v=27">
+<link rel="stylesheet" href="map.css?v=28">
 </head>
 <body>
 <div id="map" role="application" aria-label="Map of crop circle formations. Use the list to fly to one."></div>
@@ -84,6 +96,7 @@
     <p id="cardRot"></p>
     <p id="cardSize"></p>
   </details>
+  <p class="fm-links fm-do" id="cardDo"><a id="cardWalk" href="#">Walk inside it</a><a id="cardLike" href="#">Find similar</a></p>
   <p class="fm-links"><a id="cardSource" href="#" rel="noopener" target="_blank">Original report</a><a id="cardMaps" href="#" rel="noopener" target="_blank">Google Maps</a><button id="cardLink" type="button">Copy link</button></p>
   <div class="fm-step">
     <button class="fm-btn" id="prevSite" type="button">Previous</button>
@@ -150,8 +163,8 @@
 <script src="../basemap.js"></script>
 <script src="overlays.js?v=3"></script>
 <script src="countries.js?v=176f0d6f28"></script>
-<script src="sites.js?v=c63d4fb954"></script>
-<script src="reports.js?v=e5382f96d4"></script>
+<script src="sites.js?v=0b85821a3b"></script>
+<script src="reports.js?v=9c044ad334"></script>
 <script src="vendor/maplibre/maplibre-gl-csp.js"></script>
 <script src="photoview.js?v=2"></script>
 <script src="gridref.js?v=1"></script>
@@ -160,6 +173,6 @@
 <script src="list.js?v=6"></script>
 <script src="strip.js?v=3"></script>
 <script src="dots.js?v=3"></script>
-<script src="map.js?v=49"></script>
+<script src="map.js?v=52"></script>
 </body>
 </html>

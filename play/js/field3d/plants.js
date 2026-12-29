@@ -111,12 +111,13 @@ function plantFarCountry(scene, materials) {
     const a = R() * 6.283, r = 560 + R() * 560, cx = F / 2 + Math.cos(a) * r, cz = F / 2 + Math.sin(a) * r, n = 14 + R() * 46, size = 22 + R() * 40;
     for (let i = 0; i < n; i++) { const u = R() * 6.283, d = Math.sqrt(R()) * size; add(cx + Math.cos(u) * d * 1.7, cz + Math.sin(u) * d, 5 + R() * 3.5, 8 + R() * 5, R() * 6); }
   }
-  const core = crown(3, 4, 0.9, 0.7, 0.86), leaves = cards(core, 26, 0.24, 55);
-  // in quarters, so the half behind the camera is skipped
-  for (const east of [false, true]) for (const south of [false, true]) {
-    const quarter = list.filter((o) => (o.x > F / 2) === east && (o.z > F / 2) === south), tall = quarter.filter((o) => o.tall);
+  const core = crown(3, 4, 0.9, 0.7, 0.86, null, 0), leaves = cards(core, 26, 0.24, 55);
+  // in slices like a cake's, so those out of view are skipped
+  const SLICES = 12, sliceOf = (o) => Math.floor((Math.atan2(o.z - F / 2, o.x - F / 2) / (2 * Math.PI) + 0.5) * SLICES) % SLICES;
+  for (let k = 0; k < SLICES; k++) {
+    const slice = list.filter((o) => sliceOf(o) === k), tall = slice.filter((o) => o.tall);
     const tint = (from, r, g, b) => from.map((o) => new THREE.Color().setRGB(r * o.shade, g * o.shade, b));
-    scene.add(copies(core, materials.far, quarter.map((o) => o.matrix), tint(quarter, 0.085, 0.15, 0.05)),
+    scene.add(copies(core, materials.far, slice.map((o) => o.matrix), tint(slice, 0.085, 0.15, 0.05)),
       copies(leaves, materials.cards, tall.map((o) => o.matrix), tint(tall, 0.20, 0.32, 0.11)));   // trees only: a ragged outline against the sky
   }
 }

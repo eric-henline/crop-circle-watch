@@ -27,21 +27,12 @@
   var UK = [[-8.6, 49.8], [2.0, 59.0]];
   var WORLD = [[-128, -46], [178, 66]];            // everywhere a formation has been reported
   var HOME = [[-2.45, 50.98], [-1.5, 51.52]];      // where the map opens: Wiltshire, home of most of them
-  // The strip along the bottom: the most intricate designs we have, chosen by eye. The 30-second tour is the first five.
+  // The strip along the bottom: intricate designs, chosen by eye, and only ones on their exact field (ids from sites.js,
+  // never the "general location" ones from reports.js). The 30-second tour is the first five.
   var STRIP = [
-    'r-sugar-hill-aldbourne-metatrons-cube-2007', 'a-1997-07-11-alton-priors', 'r-silbury-hill-quetzalcoatl-headdress-2009',
-    'a-2003-07-28-barbury-castle', '2017-07-18-cley-hill', '2026-07-05-zeals-knoll',
-    'r-ammersee-south-end-2020', 'a-2000-08-allington-down', 'a-2001-08-06-alton-priors',
-    'a-2009-05-24-bishops-cannings', '2026-07-11-roundway-hill', 'a-2016-07-23-ranscombe-bottom',
-    'a-2022-07-03-micheldever-station', 'a-1997-07-14-cley-hill', 'a-2008-06-20-furze-knoll',
-    '2021-07-07-okeford-fitzpaine', 'a-2014-08-16-nettle-hill', 'a-2014-08-13-gussage-st-andrew',
-    'a-2005-07-24-aldbourne-2', 'a-2002-08-26-silbury-hill', '2023-07-07-norton-bavant',
-    'a-2009-07-01-waden-hill', 'a-2010-08-09-horton', 'a-2001-08-12-golden-ball-hill',
-    'a-2005-06-22-west-woods', '2026-06-15-great-wishford', 'a-2000-07-stephens-castle-down',
-    'r-cerne-abbas-spider-2025', 'a-2002-08-11-etchilhampton', 'a-2007-08-09-west-woods',
-    '2023-07-30-combe-hill', 'a-2002-07-22-south-field', 'a-2010-07-27-windmill-hill',
-    'a-1999-07-19-the-devils-den', '2024-08-08-etchilhampton', 'a-2017-08-04-bydemill-copse',
-    'a-2010-06-02-liddington-castle', 'a-2008-07-17-west-woods', '2018-06-17-winterbourne-stoke',
+    '2017-07-18-cley-hill', '2026-07-11-roundway-hill', '2024-08-08-etchilhampton',
+    '2021-07-07-okeford-fitzpaine', '2023-07-07-norton-bavant', '2026-07-05-zeals-knoll',
+    '2026-06-15-great-wishford', '2023-07-30-combe-hill', '2018-06-17-winterbourne-stoke',
     'stonehenge'];
   var REGION = [-2.6, 50.95, -1.6, 51.55];
 
@@ -308,6 +299,8 @@
     $('cardPhoto').alt = 'Photo of the ' + x.name + (x.kind === 'monument' ? '' : ' formation');
     text('cardTitle', x.name);
     $('cardMaps').href = tools.gmaps(x.lat, x.lon);
+    $('cardDo').hidden = !x.glyph || x.kind === 'monument';
+    $('cardWalk').href = '../play/index.html#f=' + encodeURIComponent(x.id) + '&walk'; $('cardLike').href = '../explore/index.html#like=' + encodeURIComponent(x.id);
     var inStrip = strip.has(x.id); $('prevSite').disabled = !inStrip && i === 0; $('nextSite').disabled = !inStrip && i >= all.length - 1;
     $('card').hidden = false; $('card').scrollTop = 0;
     // Between phone and desktop widths the list and card leave a sliver of map: fold the list meanwhile.
