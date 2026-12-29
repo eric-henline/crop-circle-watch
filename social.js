@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-28T15:10:44Z",
+  "fetchedAt": "2026-12-29T14:58:08Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/nyeug.com/post/3n5srbga7yt2e",
+      "author": "NYE Underground",
+      "handle": "@nyeug.com",
+      "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Linda Moulton Howe - Crop Circles, Chemtrails - 1999-06-09 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
+      "postedAt": "2026-12-29T13:31:28.455644Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/thescottman22.bsky.social/post/3n5qhgnzfbc2d",
+      "author": "TheScottman",
+      "handle": "@thescottman22.bsky.social",
+      "text": "Do aliens still make crop circles?",
+      "postedAt": "2026-12-28T15:30:07.903000Z",
+      "likes": 1
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/jeffsharlet.bsky.social/post/3n5p7crgxsc2w",
@@ -25,7 +43,7 @@ window.SOCIAL_FEED = {
       "handle": "@jeffsharlet.bsky.social",
       "text": "Scenes from a Christmas comic my kids made me about a drive 17 & I took this summer through Colorado’s “Mysterious Valley,” famed for crop circles and alien sitings.",
       "postedAt": "2026-12-28T03:32:07.601000Z",
-      "likes": 62
+      "likes": 63
     },
     {
       "platform": "bluesky",
@@ -71,24 +89,6 @@ window.SOCIAL_FEED = {
       "text": "WHO – OR WHAT – IS REALLY BEHIND THE CROP CIRCLES?\n\nThis episode explores the phenomenon of crop circles, examining their intricate geometric designs, mathematical precision, and the various theories ranging from unknown natural energies to human…\n\nWatch Now #Subteron #Anomalo…",
       "postedAt": "2026-12-21T20:50:02.366000Z",
       "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/spookycoop.bsky.social/post/3n52lh7usa222",
-      "author": "Spooky Coop VideoCast",
-      "handle": "@spookycoop.bsky.social",
-      "text": "August 1997. A remote Kansas wheat field. A sudden vacuum of absolute silence. 🌾\n\nIn EP 83 of The Spooky Coop, we dive into **The Hollow Creek Incident**—one of the strangest physical crop circle encounters on record.\n\nWatch-> youtu.be/7yjIoNqFYv4\n#Paranormal #HighStrangeness…",
-      "postedAt": "2026-12-19T22:43:27.352000Z",
-      "likes": 2
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/thebookwyrmshoard2.bsky.social/post/3n4veffpeg224",
-      "author": "Just a girl and her books",
-      "handle": "@thebookwyrmshoard2.bsky.social",
-      "text": "Mmhmm soon all we'll have left is creating crop circles in the hopes the aliens finally come.",
-      "postedAt": "2026-12-17T20:53:51.472000Z",
-      "likes": 1
     }
   ]
 };
