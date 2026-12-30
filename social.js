@@ -15,9 +15,27 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-29T14:58:08Z",
+  "fetchedAt": "2026-12-30T14:58:09Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/zzzyzzyva.bsky.social/post/3n5t5rdgrcv2h",
+      "author": "Edward Lithium",
+      "handle": "@zzzyzzyva.bsky.social",
+      "text": "1/10\n\nThe Chualar Crop Circle, California — 29 December 2013.\n\nCould this remarkable architectural formation hold a biblical resonance pointing towards King David, the City of David and the Royal Palace?\n\nArticle: edwardlithium.substack.com/p/the-chuala...",
+      "postedAt": "2026-12-29T17:15:06.707000Z",
+      "likes": 0
+    },
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/subteron.bsky.social/post/3n5sy6e2zva2u",
+      "author": "Subteron",
+      "handle": "@subteron.bsky.social",
+      "text": "Google AI Analyzed Every Crop Circle Ever Found — What It Discovered Shocked Everyone!\n\nGoogle AI was used to analyze thousands of crop circle images to identify recurring patterns, geometric designs, and changes in their complexity over time.\n\nWatch Now #Subteron #Ai #Advance…",
+      "postedAt": "2026-12-29T15:35:02.069000Z",
+      "likes": 0
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/nyeug.com/post/3n5srbga7yt2e",
@@ -70,24 +88,6 @@ window.SOCIAL_FEED = {
       "handle": "@forgeandpressco.com",
       "text": "8 crop-circle coasters + a UFO caddy with a glowing tractor beam and a mid-abduction cow. Free files: printables.com/model/1969729 #3dprinting #UFO #coasters",
       "postedAt": "2026-12-26T22:36:06.069000Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/mormonnewsroundup.bsky.social/post/3n5emcn2iky2f",
-      "author": "MormonNewsRoundup",
-      "handle": "@mormonnewsroundup.bsky.social",
-      "text": "Crop circle hoaxers showed how they made the designs, yet some believers still insisted aliens did it. When a belief becomes part of who you are, what would make you admit being fooled?\n\nhttps://youtube.com/shorts/6Rx62gl7z68\nApp: https://apps.apple.com/us/app/mormon-news-roun…",
-      "postedAt": "2026-12-23T22:25:23.906421Z",
-      "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/subteron.bsky.social/post/3n57g2b45o626",
-      "author": "Subteron",
-      "handle": "@subteron.bsky.social",
-      "text": "WHO – OR WHAT – IS REALLY BEHIND THE CROP CIRCLES?\n\nThis episode explores the phenomenon of crop circles, examining their intricate geometric designs, mathematical precision, and the various theories ranging from unknown natural energies to human…\n\nWatch Now #Subteron #Anomalo…",
-      "postedAt": "2026-12-21T20:50:02.366000Z",
       "likes": 0
     }
   ]
