@@ -15,7 +15,7 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2026-12-30T14:58:09Z",
+  "fetchedAt": "2026-12-31T15:09:06Z",
   "source": "bluesky",
   "posts": [
     {
@@ -88,7 +88,7 @@ window.SOCIAL_FEED = {
       "handle": "@forgeandpressco.com",
       "text": "8 crop-circle coasters + a UFO caddy with a glowing tractor beam and a mid-abduction cow. Free files: printables.com/model/1969729 #3dprinting #UFO #coasters",
       "postedAt": "2026-12-26T22:36:06.069000Z",
-      "likes": 0
+      "likes": 1
     }
   ]
 };
