@@ -14,7 +14,7 @@
     const got = both(mine, truth, spread(mine), t), lazy = both(all, truth, all, t); return Math.max(0, Math.min(100, Math.round((got - lazy) / (1 - lazy) * 100)));
   }
   function grid(cv) { const c = plate(), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, 0, N, N); const d = g.getImageData(0, 0, N, N).data, m = new Uint8Array(N * N); for (let i = 0; i < N * N; i++) m[i] = d[i * 4 + 3] > 100 ? 1 : 0; return m; }
-  const words = p => p >= 85 ? 'Almost exactly right.' : p >= 65 ? 'Very close.' : p >= 45 ? 'You had the idea of it.' : p >= 20 ? 'Some of it is there.' : 'It went another way.';
+  const words = p => p >= 85 ? 'Almost exactly right.' : p >= 65 ? 'Very close.' : p >= 45 ? 'You had the right idea.' : p >= 20 ? 'You got some of it.' : 'Not this time. Have a look at the real one.';
 
   window.Games.add({
     id: 'half', title: 'Draw the other half', line: 'Half of this one is missing. Draw what you think was there.', rounds: 3, most: 100, judge, grid,

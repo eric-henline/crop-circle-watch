@@ -519,6 +519,12 @@
 
     node.querySelector('.card-location span').textContent = story.location;
     node.querySelector('.card-desc').textContent = story.description;
+    if (story.notice) {          // a short word from us about the design itself, e.g. one that resembles a hate symbol
+      var notice = document.createElement('p');
+      notice.className = 'card-notice';
+      notice.textContent = story.notice;
+      node.querySelector('.card-desc').insertAdjacentElement('afterend', notice);
+    }
     node.querySelector('.card-date span').textContent = formatShort(story.date);
 
     // Only show the Source link when there's a real, public URL to open — a
@@ -613,7 +619,7 @@
       empty.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-target"/></svg>' +
         '<h3>No formations match</h3>' +
-        '<p>Try a different search term or clear the active filter.</p>';
+        '<p>Try another word, or clear the filter.</p>';
       els.feed.appendChild(empty);
       observeSections();
       return;
@@ -1070,7 +1076,7 @@
     var items = coverageItems();
     els.newsList.innerHTML = '';
     if (!items.length) {
-      els.newsList.innerHTML = '<li class="empty-note">No coverage logged yet.</li>';
+      els.newsList.innerHTML = '<li class="empty-note">No news yet.</li>';
       return;
     }
     items.forEach(function (item, i) {
@@ -1090,7 +1096,7 @@
     var items = stories.filter(function (s) { return !!s.youtubeId; }).slice(0, 9);
     els.videoStrip.innerHTML = '';
     if (!items.length) {
-      els.videoStrip.innerHTML = '<p class="empty-note">No footage logged yet.</p>';
+      els.videoStrip.innerHTML = '<p class="empty-note">No videos yet.</p>';
       return;
     }
     items.forEach(function (s) {
@@ -1273,7 +1279,7 @@
       empty.className = 'social-empty';
       empty.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-rss"/></svg>' +
-        '<p><strong>Nothing to show yet.</strong> The daily scan checks again tomorrow. Try a keyword search below in the meantime.</p>';
+        '<p><strong>Nothing to show yet.</strong> We will check again tomorrow. You can also try a search below.</p>';
       els.socialPosts.appendChild(empty);
       return;
     }
@@ -1639,8 +1645,8 @@
       els.statusDot.classList.toggle('pulse-dot--warn', monitoringDown);
       els.statusLabel.classList.toggle('scan-warn', monitoringDown);
       els.statusLabel.textContent = monitoringDown
-        ? 'Monitoring stalled'
-        : 'Monitoring active';
+        ? 'Checks are running late'
+        : 'Checking every day';
     }
   }
 

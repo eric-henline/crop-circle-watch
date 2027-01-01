@@ -10,7 +10,7 @@
       el('button', { type: 'button', class: 'btn ex-x', onclick: () => box.close() }, 'Close'),
       el('div', { class: 'ex-one-pic' }, A.picture(r, true), el('div', { class: 'ex-do' }, A.actionsFor(r).map(a => A.actionEl(a, r)))),
       el('div', { class: 'ex-one-txt' }, el('h2', {}, r.name), el('p', { class: 'dim' }, [r.when, r.place].filter(Boolean).join('. ') + '.'),
-        el('dl', {}, facts.map(f => el('div', {}, el('dt', {}, f.label + (f.worked ? '*' : '')), el('dd', {}, f.text(f.get(r)))))), facts.some(f => f.worked) && el('p', { class: 'dim' }, '* Worked out from the drawing by computer.'), words), like));
+        el('dl', {}, facts.map(f => el('div', {}, el('dt', {}, f.label + (f.worked ? '*' : '')), el('dd', {}, f.text(f.get(r)))))), r.notice && el('p', {}, r.notice), facts.some(f => f.worked) && el('p', { class: 'dim' }, '* Worked out from the drawing by computer.'), words), like));
     if (!box.open) box.showModal(); box.scrollTop = 0; address(id);
     A.notes().then(n => { const note = n[id]; if (now !== id || !note) return; if (note[0]) words.append(el('h3', {}, 'From the record'), el('p', {}, note[0])); if (/^https?:\/\//.test(note[1])) words.append(el('p', {}, el('a', { href: note[1], target: '_blank', rel: 'noopener noreferrer' }, 'Original report'))); }).catch(() => {});
     if (r.glyph) window.Likeness.ready().then(L => {

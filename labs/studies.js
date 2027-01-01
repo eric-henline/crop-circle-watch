@@ -154,7 +154,7 @@ window.STUDIES = (function () {
       id: 'hexcube',
       title: 'The hexagonal cube',
       aria: 'Seven circles and twelve lines resolve at once, become eight spheres and six faces on a cube seen down its space diagonal, tilt and flip, then resolve into a pattern of computed incidences.',
-      lede: 'Seven circles and twelve lines, drawn all at once. The circles are spheres seen flat on, the rhombi are faces, and the whole figure is a cube viewed straight down its own long diagonal — with two of its eight corners hidden behind each other in the middle.',
+      lede: 'Seven circles and twelve lines make a flat pattern that is also a cube seen from one corner. The circles become balls at the corners, and the diamond shapes become the sides.',
       duration: 17000,
       staticP: 0.99,
       layers: ['lay', 'construct', 'faces', 'edges', 'pattern', 'verts'],
@@ -177,17 +177,13 @@ window.STUDIES = (function () {
         { p: 0.94, t: 'STAR TETRAHEDRON = HEXAGRAM', key: true }
       ],
       notes: [
-        '<b>The one fact this rests on.</b> View a cube with vertices at every ' +
-        'combination of &plusmn;1 orthographically down its space diagonal [1,1,1]. ' +
-        'Its <b>eight vertices project to seven points</b>: six on a perfect regular ' +
-        'hexagon, 60.000&deg; apart, and two coincident at the centre. The ring radius ' +
-        'is 4/&radic;6 = 1.63299, which is also the compass radius &mdash; which is why ' +
-        'a seed-of-life construction lands on the cube\'s corners with nothing fudged.',
-        '<b>Not named on screen, deliberately.</b> The archive record this was going ' +
-        'to be built around &mdash; &ldquo;Silbury Hill Cube&rdquo;, 5 July 2009 &mdash; ' +
-        'does not survive checking: Temporary Temples lists one Silbury Hill formation ' +
-        'on that date, the Mayan Headdress. Until a hexagonal-cube formation is confirmed ' +
-        'against a primary source, this claims nothing about a particular field.'
+        '<b>Eight corners, seven points.</b> A cube has eight corners, but looking ' +
+        'straight at one of them you only see seven points: six in a hexagon, and two ' +
+        'on top of each other in the middle. That is why the seven-circle pattern ' +
+        'fits a cube so neatly.',
+        '<b>About the real one.</b> Our notes mention a &ldquo;Silbury Hill Cube&rdquo; ' +
+        'on 5 July 2009, but Temporary Temples lists a different design there that day. ' +
+        'We have not found a confirmed cube formation, so this one is just geometry.'
       ],
 
       build: function (ctx) {
@@ -566,7 +562,7 @@ window.STUDIES = (function () {
       id: 'lattice',
       title: 'The lattice and its sphere',
       aria: 'A square lattice inside a ring resolves, extrudes into a three-dimensional lattice, and the ring opens into a half sphere shell and then a full sphere enclosing it, before the collinear structure of the lattice is drawn.',
-      lede: 'After the Odstone Barn design — a square lattice block inside a ring. The lattice extrudes into three dimensions and the ring opens into a shell around it. The ring never moves: it turns out to be the equator of the sphere the lattice is inscribed in.',
+      lede: 'Based on the Odstone Barn design, a square grid inside a ring. The grid grows into a 3D block, and the ring turns out to be the middle line of a ball that fits exactly around it.',
       duration: 16000,
       staticP: 0.99,
       layers: ['shellBack', 'lattice', 'shellFront', 'pattern', 'nodes'],
@@ -589,17 +585,12 @@ window.STUDIES = (function () {
         { p: 0.95, t: '49 LINES OF THREE', key: true }
       ],
       notes: [
-        '<b>The sphere is derived, not decorative.</b> The eight corner nodes sit at ' +
-        'distance &radic;3 from the centre, so a sphere of radius &radic;3 passes through ' +
-        'all eight &mdash; it is the lattice\'s circumsphere. The flat design\'s ring has ' +
-        'exactly that radius, which means the ring was already a great circle of that ' +
-        'sphere seen edge-on. Nothing is moved or resized to make this work.',
-        '<b>The pattern layer is computed and asserted.</b> The 27 nodes fall on exactly ' +
-        'four concentric shells &mdash; 1 centre, 6 face centres, 12 edge midpoints, ' +
-        '8 corners &mdash; and they carry <b>49 lines of three collinear nodes</b>, which ' +
-        'matches the closed form (5&sup3; &minus; 3&sup3;)/2. Twenty-seven of those are ' +
-        'axis-aligned and already on screen as lattice edges, so only the 22 diagonals ' +
-        'are drawn. Residuals are readable at <code>STUDIES.lattice.pattern</code>.'
+        '<b>Why the ball fits.</b> The ring in the flat design is exactly the right size ' +
+        'for a ball that touches all eight corners of the block. Nothing was moved or ' +
+        'resized to make it work.',
+        '<b>Hidden lines.</b> The block has 27 points, and you can draw 49 straight lines ' +
+        'that each pass through three of them. The grid already shows 27 of those lines, so ' +
+        'the animation adds the other 22.'
       ],
 
       build: function (ctx) {
@@ -887,7 +878,7 @@ window.STUDIES = (function () {
       id: 'julia',
       title: 'The Stonehenge Julia Set',
       aria: 'Animated reconstruction of the 1996 Stonehenge Julia Set formation: 151 tangent circles traced along a logarithmic spiral, then shown mapping onto itself.',
-      lede: '151 circles, 90 metres, half a kilometre from Stonehenge. A pilot reported clear crop at 5:30pm on 7 July 1996; it was found at 6:15pm. Every circle in it is tangent to its neighbours along a single logarithmic spiral.',
+      lede: '151 circles, 90 metres across, half a kilometre from Stonehenge. A pilot saw clear crop at 5:30pm on 7 July 1996, and the formation was found at 6:15pm. Each circle touches the next along one long spiral.',
       duration: 12000,
       staticP: HOLD_END,
       layers: ['field', 'guide', 'trail', 'circles', 'ghost', 'head'],
@@ -906,13 +897,9 @@ window.STUDIES = (function () {
         { p: 0.96, t: 'MAPS ONTO ITSELF', key: true }
       ],
       notes: [
-        '<b>What is real and what is reconstructed.</b> The formation, the date, the ' +
-        '151-circle count, the 90 m span and the under-45-minute window are from the ' +
-        'research archive. The spiral itself is a <b>reconstruction</b>: centres are ' +
-        'placed on a logarithmic spiral and each radius is a fixed fraction of its ' +
-        'distance from the eye. That one rule makes all 150 adjacent pairs exactly ' +
-        'tangent &mdash; verified to 1.2&times;10<sup>&minus;14</sup> relative error &mdash; ' +
-        'and makes the figure self-similar. It is not a survey tracing of the real crop.'
+        '<b>What is real here.</b> The date, the 151 circles, the 90 m size and the ' +
+        '45 minutes come from our research records. The exact spiral is our own ' +
+        'reconstruction, because we do not have a survey of the real field.'
       ],
 
       build: function (ctx) {

@@ -67,7 +67,7 @@
   z-index:20;
   padding:var(--s-3) 0;
   margin-bottom:var(--s-4);
-  background:linear-gradient(180deg, var(--bg-0) 62%, transparent);
+  background:linear-gradient(180deg, var(--bg-0) calc(100% - 12px), transparent);
 }
 .research-tabs-heading{
   margin:0 0 10px;

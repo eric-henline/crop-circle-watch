@@ -11,7 +11,7 @@
   const day = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
   // The date and the game's name choose the set, so everyone gets the same one that day.
   G.choose = (g, seed) => {
-    const rnd = A.seeded(g.id + seed), pool = g.pool().slice().sort((a, b) => a.id < b.id ? -1 : 1), out = [];
+    const rnd = A.seeded(g.id + seed), pool = g.pool().filter(r => !r.notice).sort((a, b) => a.id < b.id ? -1 : 1), out = [];
     for (let i = 0; i < 6000 && out.length < g.rounds; i++) { const r = pool[Math.floor(rnd() * pool.length)]; if (!out.includes(r) && (i > 4000 || !g.fits || g.fits(r, out))) out.push(r); }
     return out;
   };

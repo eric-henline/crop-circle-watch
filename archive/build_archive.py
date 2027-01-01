@@ -172,7 +172,8 @@ def record(src, kind):
         z = size_in(note)
         o = dict(id=src["id"], name=re.sub(r"\s+%s$" % src["year"], "", src["name"]), year=year, month=m, when=src["when"] or (str(year) if year else ""),
                  place=src["place"], area=src.get("country") or county(src["place"]), uk=0 if src.get("iso") else 1,
-                 lat=round(src["lat"], 4), lon=round(src["lon"], 4), km=src["km"], size=z, sized="note" if z else "", rot=0, crop=crop_in(note))
+                 lat=round(src["lat"], 4), lon=round(src["lon"], 4), km=src["km"], size=z, sized="note" if z else "", rot=0, crop=crop_in(note),
+                 notice=src.get("notice", ""))           # words that go with the picture; the games and the Fieldcraft picker leave these out
     o["glyph"] = src["glyph"]
     if o["glyph"]:
         o.update(FACTS[o["glyph"]][0])

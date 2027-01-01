@@ -51,7 +51,7 @@
   function keep() { CC.commission.keepThis(); gone(); CC.ui.toast('This is your design now.'); }
   function trace() {                             // hand the drawing to the commissions: taped out, scored, dropped any time
     var s = cur, id = 'real:' + s.id, J = CC.commission;
-    if (!J.jobs.some(function (j) { return j.id === id; })) J.jobs.push({ id: id, name: s.name, note: 'The real thing, ' + s.year + '.', objs: [objectFor(s)] });
+    if (!J.jobs.some(function (j) { return j.id === id; })) J.jobs.push({ id: id, name: s.name, note: 'A real formation from ' + s.year + '.', objs: [objectFor(s)] });
     if (CC.reveal3d.drawing) CC.toggle3d(false);
     gone(); CC.load(CC.newDoc(), false);
     J.start(id);
@@ -75,7 +75,7 @@
       sketch.href = '../explore/index.html#draw';
       var fill = function () {
         var words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
-        var hits = F.list.filter(function (s) { var t = (s.name + ' ' + s.place + ' ' + s.year).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
+        var hits = F.list.filter(function (s) { if (s.notice) return false; var t = (s.name + ' ' + s.place + ' ' + s.year).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
         list.textContent = '';
         if (!hits.length) list.append(mk('p', 'nx-small', 'Nothing by that name has a drawing.'));
         hits.slice(0, 120).forEach(function (s) {
@@ -88,7 +88,7 @@
       };
       find.oninput = fill;
       foot.append(sketch, btn('Close', function () { book.hidden = true; }));
-      c.append(mk('h2', null, 'Real formations'), mk('p', 'fc-book-sub', F.list.length + ' drawings from the field map. Pick one to press it into the field.'), find, list, foot);
+      c.append(mk('h2', null, 'Real formations'), mk('p', 'fc-book-sub', F.list.filter(function (s) { return !s.notice; }).length + ' drawings from the field map. Pick one to see it in the field.'), find, list, foot);
       book.append(c); book.onclick = function (e) { if (e.target === book) book.hidden = true; };
       book.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); book.hidden = true; } });
       document.getElementById('ui').append(book); fill();

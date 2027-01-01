@@ -58,7 +58,7 @@
 
     /* ---- top right: reveal and menu ---- */
     var bar = el('div', 'fc-bar fc-panel');
-    var reveal = el('button', 'fc-btn fc-primary', 'Reveal', { type: 'button', title: 'Watch it appear at first light (R)' });
+    var reveal = el('button', 'fc-btn fc-primary', 'Reveal', { type: 'button', title: 'See your design at sunrise (R)' });
     reveal.onclick = function () { CC.reveal.start(); };
     els.menuBtn = el('button', 'fc-btn fc-icon-btn', icon(ICONS.menu) + '<span>Menu</span>', { type: 'button', 'aria-expanded': 'false', 'aria-haspopup': 'menu' });
     els.menuBtn.onclick = function (e) { e.stopPropagation(); UI.toggleMenu(); };
@@ -233,7 +233,7 @@
       ['1 - 9', 'Symmetry folds (1 = off)'], ['M', 'Mirror while drawing'], ['G', 'Snap on/off'], ['T', 'Tractor lines on/off'],
       ['Alt + drag', 'Swap Flatten / Replant'], ['Shift', 'Snap angle / whole metres'],
       ['[ and ]', 'Brush width (Select: order)'], ['Space + drag', 'Pan (or right-drag)'],
-      ['Scroll / pinch', 'Zoom'], ['F', 'Fit the design'], ['R', 'Reveal at first light'], ['D', 'Draw in 3D / top view'], ['X', 'Flip the lay direction'], ['Right-drag (3D)', 'Turn the view'],
+      ['Scroll / pinch', 'Zoom'], ['F', 'Fit the design'], ['R', 'Reveal at sunrise'], ['D', 'Draw in 3D / top view'], ['X', 'Flip the lay direction'], ['Right-drag (3D)', 'Turn the view'],
       ['Cmd/Ctrl + Z', 'Undo (Shift for redo)'], ['Cmd/Ctrl + D', 'Duplicate selection'], ['?', 'This sheet']
     ]);
     els.help.innerHTML = '<div class="fc-help-card fc-panel"><h2>Shortcuts</h2><dl>' +
@@ -388,7 +388,7 @@
     els.freeze.classList.toggle('is-on', !s.timeFlow);
     els.freeze.setAttribute('aria-pressed', String(!s.timeFlow));
     els.freeze.innerHTML = icon(s.timeFlow ? ICONS.pause : ICONS.play) + '<span>' + (s.timeFlow ? 'Freeze time' : 'Time frozen: tap to resume') + '</span>';
-    els.freeze.title = s.timeFlow ? 'Stop time where it is' : 'Let time flow again';
+    els.freeze.title = s.timeFlow ? 'Stop time where it is' : 'Start time again';
     var lt = CC.sun.lighting(s.hour, s.day);
     els.hour.out.textContent = CC.sun.timeName(s.hour);
     els.day.out.textContent = CC.sun.dateName(s.day);

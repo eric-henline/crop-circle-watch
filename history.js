@@ -216,7 +216,7 @@ window.HISTORY = [
     "date": "2025-06-15",
     "title": "Ilchester Star Formation 2025",
     "location": "Near Edmund Hill, Ilchester, Somerset, UK (barley)",
-    "description": "~35 m; central circle with eight evenly spaced tapering sunray arms; intricately alternating-direction lay in center creating woven texture; location kept secret at farmer's request; aerial-only documentation",
+    "description": "About 35 m. A central circle with eight evenly spaced arms that taper like sun rays. In the centre the crop is laid in alternating directions, which looks woven. The farmer asked for the exact place to be kept secret, so it was only photographed from the air.",
     "authenticity": "Unclassified",
     "tags": [
       "UK",
@@ -424,7 +424,7 @@ window.HISTORY = [
       },
       {
         "label": "BBC News",
-        "url": "https://feeds.bbci.co.uk/news/articles/c51y8pjd14ro"
+        "url": "https://www.bbc.co.uk/news/articles/c51y8pjd14ro"
       }
     ],
     "media": [],
@@ -2319,7 +2319,7 @@ window.HISTORY = [
     "date": "2019-07-01",
     "title": "Büren an der Aare Formation",
     "location": "Büren an der Aare, Bern Canton, Switzerland",
-    "description": "~50m diameter; intricate geometric wheat formation; discovered by farmer Hans-Rudolf Wyder; extensively drone-documented; covered by Swiss press; Crop Circle Connector page + Lucy Pringle commentary",
+    "description": "Wheat, about 50 m. A detailed geometric design found by farmer Hans-Rudolf Wyder, filmed many times by drone and covered by the Swiss press.",
     "authenticity": "Unclassified",
     "tags": [
       "Switzerland",
@@ -2376,7 +2376,7 @@ window.HISTORY = [
     "date": "2019-06-18",
     "title": "Blaesheim School Formation",
     "location": "Blaesheim, near Strasbourg, Bas-Rhin, Alsace, France",
-    "description": "Human-made maths exercise by ~60 sixth-grade students and two teachers (Jean Sturm middle school); initially covered as mysterious phenomenon",
+    "description": "Made as a maths project by about 60 sixth-grade pupils and two teachers from the Jean Sturm middle school. It was first reported as a mystery.",
     "authenticity": "Unclassified",
     "tags": [
       "France",
@@ -2957,7 +2957,7 @@ window.HISTORY = [
     "date": "2018-04-20",
     "title": "Nines \"Crop Circle\" (album cover formation)",
     "location": "Wheat field, northern Scotland (exact farm undisclosed)",
-    "description": "~50 m custom diamond/geometric formation commissioned by rapper Nines and drone-photographed by Arcade Aerials for the cover of his album Crop Circle; first of a 2018–2023 three-album series of commissioned formations culminating in the \"Crop Circle World\" festival (2025)",
+    "description": "About 50 m. A geometric design commissioned by the rapper Nines for the cover of his album Crop Circle and photographed by drone by Arcade Aerials. It was the first of several made for his albums between 2018 and 2023, followed by the \"Crop Circle World\" festival in 2025.",
     "authenticity": "Confirmed human-made",
     "tags": [
       "UK",
@@ -3376,6 +3376,36 @@ window.HISTORY = [
     "historical": true
   },
   {
+    "id": "2016-08-27-cooks-plantation-swastika-grid-2016",
+    "formationId": "cooks-plantation-swastika-grid-2016",
+    "date": "2016-08-27",
+    "title": "Cooks Plantation",
+    "location": "Cooks Plantation, nr Beckhampton, Wiltshire, UK",
+    "description": "A swastika with four dots inside a circle about 120 feet across, in one of the last wheat fields still standing that summer. The sign is thousands of years old and stands for good luck in several Asian religions.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "UK",
+      "2016",
+      "video"
+    ],
+    "sourceUrl": "https://temporarytemples.co.uk/project/cooks-plantation-wilts-27th-august-2016",
+    "sourceName": "Temporary Temples — Cooks Plantation 2016",
+    "references": [
+      {
+        "label": "Temporary Temples — Cooks Plantation 2016",
+        "url": "https://temporarytemples.co.uk/project/cooks-plantation-wilts-27th-august-2016"
+      },
+      {
+        "label": "Crop Circle Connector — Cooks Plantation 2016",
+        "url": "https://cropcircleconnector.com/2016/cooks/articles.html"
+      }
+    ],
+    "media": [],
+    "youtubeId": "OpxTb36iAC4",
+    "historical": true,
+    "notice": "This design resembles a symbol that has been associated with hate groups. We include it as part of the historical record. It does not reflect the views or values of Crop Circle Watch."
+  },
+  {
     "id": "2016-08-17-nursteed-farm-metatrons-cube-2016",
     "formationId": "nursteed-farm-metatrons-cube-2016",
     "date": "2016-08-17",
@@ -3662,6 +3692,36 @@ window.HISTORY = [
     "media": [],
     "youtubeId": null,
     "historical": true
+  },
+  {
+    "id": "2015-08-08-ox-drove-sun-wheel-2015",
+    "formationId": "ox-drove-sun-wheel-2015",
+    "date": "2015-08-08",
+    "title": "Ox Drove",
+    "location": "Ox Drove, nr Bowerchalke, Wiltshire, UK",
+    "description": "A twelve-armed wheel about 200 feet across, in ripe wheat. Four bars with small circles and a wide outer ring surround it. Photographers noted how close it is to the Black Sun symbol; others read it as an old sun wheel.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "UK",
+      "2015",
+      "video"
+    ],
+    "sourceUrl": "https://temporarytemples.co.uk/?p=8982",
+    "sourceName": "Temporary Temples",
+    "references": [
+      {
+        "label": "Temporary Temples",
+        "url": "https://temporarytemples.co.uk/?p=8982"
+      },
+      {
+        "label": "Crop Circle Connector",
+        "url": "https://www.cropcircleconnector.com/2015/oxdrove/articles.html"
+      }
+    ],
+    "media": [],
+    "youtubeId": "c0TINnRdSw4",
+    "historical": true,
+    "notice": "This design resembles a symbol that has been associated with hate groups. We include it as part of the historical record. It does not reflect the views or values of Crop Circle Watch."
   },
   {
     "id": "2015-07-27-someren-2015",
@@ -4707,7 +4767,7 @@ window.HISTORY = [
     "date": "2014-07-27",
     "title": "Parkes Hill Plantation Formation",
     "location": "Parkes Hill Plantation, nr Cherington, Gloucestershire, UK",
-    "description": "Wheat formation noted for an exceptionally intricate swirled/tufted/woven ground-lay and a patterned outer border of unclear meaning; aerial by Steve Alexander (Temporary Temples)",
+    "description": "Wheat. Known for very detailed swirled, tufted and woven crop on the ground, and a patterned outer border whose meaning is unclear. Photographed from the air by Steve Alexander.",
     "authenticity": "Unclassified",
     "tags": [
       "UK",
@@ -5219,12 +5279,12 @@ window.HISTORY = [
       "2013",
       "hoax-confirmed"
     ],
-    "sourceUrl": "https://www.jpost.com/national-news/peres-crop-circle",
-    "sourceName": "The Jerusalem Post — Peres crop circle",
+    "sourceUrl": "https://web.archive.org/web/20241010133740/https://www.jpost.com/national-news/peres-crop-circle",
+    "sourceName": "The Jerusalem Post — Peres crop circle (archived copy)",
     "references": [
       {
-        "label": "The Jerusalem Post — Peres crop circle",
-        "url": "https://www.jpost.com/national-news/peres-crop-circle"
+        "label": "The Jerusalem Post — Peres crop circle (archived copy)",
+        "url": "https://web.archive.org/web/20241010133740/https://www.jpost.com/national-news/peres-crop-circle"
       }
     ],
     "media": [],
@@ -6433,7 +6493,7 @@ window.HISTORY = [
       },
       {
         "label": "The Croppie",
-        "url": "https://thecroppie.co.uk/2022/05/03/dear-croppie-has-anyone-been-caught-making-a-crop-circle/"
+        "url": "https://thecroppie.com/2022/05/03/dear-croppie-has-anyone-been-caught-making-a-crop-circle/"
       },
       {
         "label": "Crop Circle Center",
@@ -8155,6 +8215,162 @@ window.HISTORY = [
     "historical": true
   },
   {
+    "id": "2009-04-25-liddington-castle-oilseed-rape-2009",
+    "formationId": "liddington-castle-oilseed-rape-2009",
+    "date": "2009-04-25",
+    "title": "Liddington Castle oilseed rape (Apr 2009)",
+    "location": "Below Liddington Castle, nr Chiseldon, Wiltshire, UK",
+    "description": "Oilseed rape, below Liddington Castle. Design not described. A different formation appeared near here in wheat that July.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "UK",
+      "2009"
+    ],
+    "sourceUrl": "https://web.archive.org/web/20201125195942/http://cropcirclexplorer.com/cropcircleblog/",
+    "sourceName": "Crop Circle Explorer blog (archived copy)",
+    "references": [
+      {
+        "label": "Crop Circle Explorer blog (archived copy)",
+        "url": "https://web.archive.org/web/20201125195942/http://cropcirclexplorer.com/cropcircleblog/"
+      },
+      {
+        "label": "cropcirclesonline.com — 2009 database",
+        "url": "http://www.cropcirclesonline.com/archive/crop-circles-database-2009.htm"
+      }
+    ],
+    "media": [],
+    "youtubeId": null,
+    "historical": true
+  },
+  {
+    "id": "2009-04-24-morgans-hill-seven-circle-triangle-2009",
+    "formationId": "morgans-hill-seven-circle-triangle-2009",
+    "date": "2009-04-24",
+    "title": "Morgan's Hill seven-circle triangle 2009",
+    "location": "Morgan's Hill, nr Devizes, Wiltshire, UK",
+    "description": "Oilseed rape, 308 ft. Seven circles arranged in a triangle. Photographed from the air by Nick Nicholson.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "UK",
+      "2009"
+    ],
+    "sourceUrl": "https://temporarytemples.co.uk/crop-circles/2009-crop-circles",
+    "sourceName": "Temporary Temples — 2009 gallery",
+    "references": [
+      {
+        "label": "Temporary Temples — 2009 gallery",
+        "url": "https://temporarytemples.co.uk/crop-circles/2009-crop-circles"
+      },
+      {
+        "label": "Earthfiles report (repost)",
+        "url": "https://freerepublic.com/focus/chat/2182204/replies?c=572"
+      },
+      {
+        "label": "cropcirclesonline.com UK archive",
+        "url": "http://www.cropcirclesonline.com/archive/crop-circles-archive-united-kingdom.htm"
+      }
+    ],
+    "media": [],
+    "youtubeId": null,
+    "historical": true
+  },
+  {
+    "id": "2009-04-23-rutlands-farm-sunburst-2009",
+    "formationId": "rutlands-farm-sunburst-2009",
+    "date": "2009-04-23",
+    "title": "Rutlands Farm sunburst 2009",
+    "location": "Rutlands Farm, nr Avebury, Wiltshire, UK",
+    "description": "Oilseed rape, 298 ft. A sunburst with 16 points of different lengths and curved tips. Photographed by Charles Mallett.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "UK",
+      "2009"
+    ],
+    "sourceUrl": "https://temporarytemples.co.uk/?p=329",
+    "sourceName": "Temporary Temples — 2009 gallery",
+    "references": [
+      {
+        "label": "Temporary Temples — 2009 gallery",
+        "url": "https://temporarytemples.co.uk/?p=329"
+      },
+      {
+        "label": "Earthfiles report (repost)",
+        "url": "https://freerepublic.com/focus/chat/2182204/replies?c=572"
+      },
+      {
+        "label": "Psychedelic Adventure — 2009 Part 1",
+        "url": "https://www.psychedelicadventure.net/2009/05/crop-circles-2009-season-part-1.html"
+      }
+    ],
+    "media": [],
+    "youtubeId": null,
+    "historical": true
+  },
+  {
+    "id": "2009-04-19-west-kennett-long-barrow-oilseed-rape-2009",
+    "formationId": "west-kennett-long-barrow-oilseed-rape-2009",
+    "date": "2009-04-19",
+    "title": "West Kennett Long Barrow oilseed rape 2009",
+    "location": "West Kennett Long Barrow, nr Avebury, Wiltshire, UK",
+    "description": "Oilseed rape. The second formation of 2009. Photographed by Lucy Pringle. Design not described.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "UK",
+      "2009"
+    ],
+    "sourceUrl": "https://temporarytemples.co.uk/?p=329",
+    "sourceName": "Temporary Temples — 2009 gallery",
+    "references": [
+      {
+        "label": "Temporary Temples — 2009 gallery",
+        "url": "https://temporarytemples.co.uk/?p=329"
+      },
+      {
+        "label": "Crop Circle Explorer blog (archived copy)",
+        "url": "https://web.archive.org/web/20201125195942/http://cropcirclexplorer.com/cropcircleblog/"
+      },
+      {
+        "label": "Cosmic Crop Circles — 2009",
+        "url": "https://cosmiccropcircles.blogspot.com/p/2009_11.html"
+      }
+    ],
+    "media": [],
+    "youtubeId": null,
+    "historical": true
+  },
+  {
+    "id": "2009-04-14-the-ridgeway-oilseed-rape-2009",
+    "formationId": "the-ridgeway-oilseed-rape-2009",
+    "date": "2009-04-14",
+    "title": "The Ridgeway oilseed rape 2009",
+    "location": "The Ridgeway, nr Avebury, Wiltshire, UK",
+    "description": "Oilseed rape. The first UK formation of 2009. Earthfiles called it large and elaborate, but we have no description of the design. Photographed from the air by Lucy Pringle.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "UK",
+      "2009"
+    ],
+    "sourceUrl": "https://temporarytemples.co.uk/?p=329",
+    "sourceName": "Temporary Temples — 2009 gallery",
+    "references": [
+      {
+        "label": "Temporary Temples — 2009 gallery",
+        "url": "https://temporarytemples.co.uk/?p=329"
+      },
+      {
+        "label": "WCCSG 2009 review",
+        "url": "https://grahamhancock.com/wccsg1"
+      },
+      {
+        "label": "Crop Circle Explorer blog (archived copy)",
+        "url": "https://web.archive.org/web/20201125195942/http://cropcirclexplorer.com/cropcircleblog/"
+      }
+    ],
+    "media": [],
+    "youtubeId": null,
+    "historical": true
+  },
+  {
     "id": "2008-11-15-niedernjesa-mustard-2008",
     "formationId": "niedernjesa-mustard-2008",
     "date": "2008-11-15",
@@ -8267,7 +8483,7 @@ window.HISTORY = [
     "date": "2008-08-15",
     "title": "Etchilhampton \"Celtic Cross\"",
     "location": "Etchilhampton Hill, nr Devizes, Wiltshire, UK",
-    "description": "Large cruciform shape containing ~10 S-like spiral/knotwork elements; over 8 tramlines wide and roughly twice that in length; culminating formation of the 2008 UK season",
+    "description": "A large cross filled with about ten S-shaped spirals and knots. More than eight tramlines wide and about twice as long. The last formation of the 2008 UK season.",
     "authenticity": "Unclassified",
     "tags": [
       "UK",
@@ -9500,12 +9716,12 @@ window.HISTORY = [
       "2006",
       "hoax-confirmed"
     ],
-    "sourceUrl": "https://lug.oregonstate.edu/blog/firefox/",
-    "sourceName": "OSU Linux Users Group — Behind the Firefox Crop Circle",
+    "sourceUrl": "https://web.archive.org/web/20240729183826/https://lug.oregonstate.edu/blog/firefox/",
+    "sourceName": "OSU Linux Users Group — Behind the Firefox Crop Circle (archived copy)",
     "references": [
       {
-        "label": "OSU Linux Users Group — Behind the Firefox Crop Circle",
-        "url": "https://lug.oregonstate.edu/blog/firefox/"
+        "label": "OSU Linux Users Group — Behind the Firefox Crop Circle (archived copy)",
+        "url": "https://web.archive.org/web/20240729183826/https://lug.oregonstate.edu/blog/firefox/"
       },
       {
         "label": "Firefox Crop Circle project site",
@@ -10508,7 +10724,7 @@ window.HISTORY = [
     "date": "2005-05-25",
     "title": "Horb am Neckar Pictogram",
     "location": "Nr. Horb am Neckar, Baden-Württemberg, Germany",
-    "description": "75 m long wheat pictogram; striking copy of the 1990 East Field (Alton Barnes) formation; assessed as man-made by Andreas Müller (post-holes found at circle centres)",
+    "description": "Wheat, 75 m long. A close copy of the 1990 East Field pictogram at Alton Barnes. Andreas Müller judged it man-made after finding post holes at the centres of the circles.",
     "authenticity": "Unclassified",
     "tags": [
       "Germany",
@@ -12046,7 +12262,7 @@ window.HISTORY = [
     "date": "2000-07-15",
     "title": "East Kennett \"Heart\" (Venus Orbit)",
     "location": "East Kennett, nr Avebury, Wiltshire, UK",
-    "description": "Heart-shaped outline interpreted by researchers as a plot of Venus's apparent orbital path relative to Earth over a single 1.6-year synodic cycle — a checkable astronomical claim rather than abstract sacred geometry",
+    "description": "Heart-shaped outline. Some researchers read it as the path Venus appears to take around Earth over 1.6 years.",
     "authenticity": "Unclassified",
     "tags": [
       "UK",
@@ -12452,20 +12668,15 @@ window.HISTORY = [
     "date": "1999-08-01",
     "title": "Gipsy Lane, Cheesefoot Head 1999",
     "location": "Gipsy Lane, nr Cheesefoot Head, Hampshire, UK",
-    "description": "Named in Andy Thomas's season review. Design not described.",
+    "description": "Named in Andy Thomas's season review. Design not described. Reported in Andy Thomas, NEXUS Oct–Nov 1999.",
     "authenticity": "Unclassified",
     "tags": [
       "UK",
       "1999"
     ],
-    "sourceUrl": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf",
+    "sourceUrl": "",
     "sourceName": "Andy Thomas, NEXUS Oct–Nov 1999",
-    "references": [
-      {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
-      }
-    ],
+    "references": [],
     "media": [],
     "youtubeId": null,
     "historical": true
@@ -12553,20 +12764,15 @@ window.HISTORY = [
     "date": "1999-07-23",
     "title": "Wimpole Hall 1999",
     "location": "Wimpole Hall, nr Great Eversdon, Cambridgeshire, UK",
-    "description": "One of the few 1999 formations outside the southern counties. Photographed by Russell Stannard. Another site gives 31 July.",
+    "description": "One of the few 1999 formations outside the southern counties. Photographed by Russell Stannard. Another site gives 31 July. Reported in Andy Thomas, NEXUS Oct–Nov 1999.",
     "authenticity": "Unclassified",
     "tags": [
       "UK",
       "1999"
     ],
-    "sourceUrl": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf",
+    "sourceUrl": "",
     "sourceName": "Andy Thomas, NEXUS Oct–Nov 1999",
-    "references": [
-      {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
-      }
-    ],
+    "references": [],
     "media": [],
     "youtubeId": null,
     "historical": true
@@ -12583,13 +12789,9 @@ window.HISTORY = [
       "UK",
       "1999"
     ],
-    "sourceUrl": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf",
-    "sourceName": "Andy Thomas, NEXUS Oct–Nov 1999",
+    "sourceUrl": "https://temporarytemples.co.uk/?p=363",
+    "sourceName": "Temporary Temples 1999 gallery",
     "references": [
-      {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
-      },
       {
         "label": "Temporary Temples 1999 gallery",
         "url": "https://temporarytemples.co.uk/?p=363"
@@ -12683,13 +12885,9 @@ window.HISTORY = [
       "UK",
       "1999"
     ],
-    "sourceUrl": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf",
-    "sourceName": "Andy Thomas, NEXUS Oct–Nov 1999",
+    "sourceUrl": "https://temporarytemples.co.uk/?p=363",
+    "sourceName": "Temporary Temples 1999 gallery",
     "references": [
-      {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
-      },
       {
         "label": "Temporary Temples 1999 gallery",
         "url": "https://temporarytemples.co.uk/?p=363"
@@ -12760,10 +12958,6 @@ window.HISTORY = [
       {
         "label": "Temporary Temples 1999 gallery",
         "url": "https://temporarytemples.co.uk/?p=363"
-      },
-      {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
       }
     ],
     "media": [],
@@ -12878,10 +13072,6 @@ window.HISTORY = [
         "url": "https://circlemakers.org/totc99.html"
       },
       {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
-      },
-      {
         "label": "Temporary Temples 1999 gallery",
         "url": "https://temporarytemples.co.uk/?p=363"
       }
@@ -12915,8 +13105,8 @@ window.HISTORY = [
         "url": "http://www.ufology.patrickgross.org/htm/crophoeven.htm"
       },
       {
-        "label": "FGK archive — Haselhoff, Report on Pulvinus Length Measurements, Hoeven Crop Circles (1999)",
-        "url": "http://archiv.fgk.org/99/Berichte/Hoeven99/index.shtml"
+        "label": "FGK archive — Haselhoff, Report on Pulvinus Length Measurements, Hoeven Crop Circles (1999) (archived copy)",
+        "url": "https://web.archive.org/web/20231130045833/http://archiv.fgk.org/99/Berichte/Hoeven99/index.shtml"
       }
     ],
     "media": [],
@@ -12985,10 +13175,6 @@ window.HISTORY = [
       {
         "label": "Temporary Temples 1999 gallery",
         "url": "https://temporarytemples.co.uk/?p=363"
-      },
-      {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
       }
     ],
     "media": [],
@@ -13115,10 +13301,6 @@ window.HISTORY = [
       {
         "label": "Temporary Temples 1999 gallery",
         "url": "https://temporarytemples.co.uk/?p=363"
-      },
-      {
-        "label": "Andy Thomas, NEXUS Oct–Nov 1999",
-        "url": "https://archive.org/download/nexus-magazine-first-issue-1987-mar-2008-oct-2014-nov-2016/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016.rar/NEXUS%20Magazine%20-%20First%20Issue%201987%20-%20Mar%202008%2C%20Oct%202014%20-%20Nov%202016%2FNEXUS%20First%20Issue%201987%20-%20March%202008%20Individual%20Sections%2F606.CropCircles1999.pdf"
       }
     ],
     "media": [],
@@ -15515,6 +15697,30 @@ window.HISTORY = [
     "historical": true
   },
   {
+    "id": "1996-07-17-chehalis-thought-bubble-chain-1996",
+    "formationId": "chehalis-thought-bubble-chain-1996",
+    "date": "1996-07-17",
+    "title": "Chehalis Thought-Bubble Chain (1996)",
+    "location": "Chehalis, Lewis County, Washington, USA",
+    "description": "Wheat, about 700 ft. A chain of circles like a thought bubble. The largest holds a flower pattern, and five of the six smaller rings each have a little circle inside.",
+    "authenticity": "Unclassified",
+    "tags": [
+      "USA",
+      "1996"
+    ],
+    "sourceUrl": "https://iccra.org/bystate/Washington/ICCRA%20-%20WA%20-%20Chehalis,%20Lewis%20County%20(July%2017,%201996).html",
+    "sourceName": "ICCRA — Chehalis 1996",
+    "references": [
+      {
+        "label": "ICCRA — Chehalis 1996",
+        "url": "https://iccra.org/bystate/Washington/ICCRA%20-%20WA%20-%20Chehalis,%20Lewis%20County%20(July%2017,%201996).html"
+      }
+    ],
+    "media": [],
+    "youtubeId": null,
+    "historical": true
+  },
+  {
     "id": "1996-07-14-etna-troy-columbia-city-dumbbell-1996",
     "formationId": "etna-troy-columbia-city-dumbbell-1996",
     "date": "1996-07-14",
@@ -15711,8 +15917,8 @@ window.HISTORY = [
         "url": "https://temporarytemples.co.uk/crop-circles/1996-crop-circles/1996_06_17_east-field-alton-barnes-wiltshire-barley-35mm-neg"
       },
       {
-        "label": "Crop Circle Research — Enigma Issue 9: 1996 Crop Circle Update",
-        "url": "http://www.cropcircleresearch.com/articles/e009-96update.html"
+        "label": "Crop Circle Research — Enigma Issue 9: 1996 Crop Circle Update (archived copy)",
+        "url": "https://web.archive.org/web/20230601201837/http://www.cropcircleresearch.com/articles/e009-96update.html"
       }
     ],
     "media": [],
@@ -15914,6 +16120,31 @@ window.HISTORY = [
     "historical": true
   },
   {
+    "id": "1996-03-09-laguna-canyon-glyphs-1996",
+    "formationId": "laguna-canyon-glyphs-1996",
+    "date": "1996-03-09",
+    "title": "Laguna Canyon Glyphs (1996)",
+    "location": "Toll-road embankment, Laguna Canyon, Laguna Beach, Orange County, California, USA",
+    "description": "Three separate designs in grass and weeds on a road embankment, about 230 ft long in all. People reported balls of light, and researcher W. C. Levengood reported changes in the plants. There was also a claim that people protesting against the toll road made it, but nobody has confirmed that.",
+    "authenticity": "Contested",
+    "tags": [
+      "USA",
+      "1996",
+      "contested"
+    ],
+    "sourceUrl": "https://www.iccra.org/bystate/California/ICCRA%20-%20CA%20-%20Laguna%20Canyon,%20Laguna%20Beach,%20Orange%20County%20(March%209,%201996).html",
+    "sourceName": "ICCRA — Laguna Canyon 1996",
+    "references": [
+      {
+        "label": "ICCRA — Laguna Canyon 1996",
+        "url": "https://www.iccra.org/bystate/California/ICCRA%20-%20CA%20-%20Laguna%20Canyon,%20Laguna%20Beach,%20Orange%20County%20(March%209,%201996).html"
+      }
+    ],
+    "media": [],
+    "youtubeId": null,
+    "historical": true
+  },
+  {
     "id": "1995-08-24-culsalmond-circle-1995",
     "formationId": "culsalmond-circle-1995",
     "date": "1995-08-24",
@@ -15933,8 +16164,8 @@ window.HISTORY = [
         "url": "https://oldcropcircles.weebly.com/uk-circles.html"
       },
       {
-        "label": "Vision of Britain — Culsalmond",
-        "url": "https://www.visionofbritain.org.uk/place/16488"
+        "label": "Vision of Britain — Culsalmond (archived copy)",
+        "url": "https://web.archive.org/web/20191112233531/http://visionofbritain.org.uk/place/16488"
       }
     ],
     "media": [],
@@ -16952,7 +17183,7 @@ window.HISTORY = [
       },
       {
         "label": "The Croppie — Video: Julian Richardson Interview",
-        "url": "https://thecroppie.co.uk/2022/03/31/video-julian-richardson-interview/"
+        "url": "https://thecroppie.com/2022/03/31/video-julian-richardson-interview/"
       },
       {
         "label": "The Croppie — Ten Game Changing Crop Circles",
@@ -17060,12 +17291,12 @@ window.HISTORY = [
         "url": "https://www.bltresearch.com/plantab.php"
       },
       {
-        "label": "BLT Research — Magnetic Material in Soils",
-        "url": "http://mail.bltresearch.com/magnetic.php"
+        "label": "BLT Research — Magnetic Material in Soils (archived copy)",
+        "url": "https://web.archive.org/web/20261216172522/http://www.bltresearch.com/magnetic.php"
       },
       {
-        "label": "Crop Circle Research — Enigma Issue 2: 1993 Crop Circle Diagrams",
-        "url": "http://www.cropcircleresearch.com/articles/e002-1993.html"
+        "label": "Crop Circle Research — Enigma Issue 2: 1993 Crop Circle Diagrams (archived copy)",
+        "url": "https://web.archive.org/web/20210517132629/https://www.cropcircleresearch.com/articles/e002-1993.html"
       }
     ],
     "media": [],
@@ -18041,7 +18272,7 @@ window.HISTORY = [
       },
       {
         "label": "Isaac Koi archive — 1991.09.09 Doug and Dave article",
-        "url": "https://www.isaackoi.com/ufo/19910909-doug-and-dave-article.html"
+        "url": "https://isaackoi.com/ufo-history/ufo/19910909-doug-and-dave-article/"
       },
       {
         "label": "The Seattle Times — Crop Circles Were Made by Supernatural Forces. Named Doug and Dave.",
@@ -19243,8 +19474,8 @@ window.HISTORY = [
         "url": "http://bltresearch.com/published/anatomical.php"
       },
       {
-        "label": "Crop Circle Research — BLT Research Team Inc.",
-        "url": "https://www.cropcircleresearch.com/articles/blt.html"
+        "label": "Crop Circle Research — BLT Research Team Inc. (archived copy)",
+        "url": "https://web.archive.org/web/20230601191301/http://www.cropcircleresearch.com/articles/blt.html"
       }
     ],
     "media": [],
@@ -19354,8 +19585,8 @@ window.HISTORY = [
         "url": "http://bltresearch.com/published/anatomical.php"
       },
       {
-        "label": "Crop Circle Research — BLT Research Team Inc.",
-        "url": "https://www.cropcircleresearch.com/articles/blt.html"
+        "label": "Crop Circle Research — BLT Research Team Inc. (archived copy)",
+        "url": "https://web.archive.org/web/20230601191301/http://www.cropcircleresearch.com/articles/blt.html"
       }
     ],
     "media": [],
@@ -19473,8 +19704,8 @@ window.HISTORY = [
         "url": "http://bltresearch.com/published/anatomical.php"
       },
       {
-        "label": "Crop Circle Research — BLT Research Team Inc.",
-        "url": "https://www.cropcircleresearch.com/articles/blt.html"
+        "label": "Crop Circle Research — BLT Research Team Inc. (archived copy)",
+        "url": "https://web.archive.org/web/20230601191301/http://www.cropcircleresearch.com/articles/blt.html"
       }
     ],
     "media": [],
@@ -19817,8 +20048,8 @@ window.HISTORY = [
         "url": "https://www.colinandrews.net/CheesefootHead-PatDelgado.html"
       },
       {
-        "label": "Paul Vigay — Operation White Crow",
-        "url": "https://www.cropcircleresearch.com/articles/whitecrow.html"
+        "label": "Paul Vigay — Operation White Crow (archived copy)",
+        "url": "https://web.archive.org/web/20230925235352/http://cropcircleresearch.com/articles/whitecrow.html"
       },
       {
         "label": "Manistre, Crop Circles: A Beginner's Guide (PDF)",
@@ -19841,12 +20072,12 @@ window.HISTORY = [
       "UK",
       "1988"
     ],
-    "sourceUrl": "https://www.cropcircleresearch.com/articles/theorems.html",
-    "sourceName": "Crop Circle Research — Hawkins Theorems",
+    "sourceUrl": "https://web.archive.org/web/20231207213122/http://www.cropcircleresearch.com/articles/theorems.html",
+    "sourceName": "Crop Circle Research — Hawkins Theorems (archived copy)",
     "references": [
       {
-        "label": "Crop Circle Research — Hawkins Theorems",
-        "url": "https://www.cropcircleresearch.com/articles/theorems.html"
+        "label": "Crop Circle Research — Hawkins Theorems (archived copy)",
+        "url": "https://web.archive.org/web/20231207213122/http://www.cropcircleresearch.com/articles/theorems.html"
       },
       {
         "label": "Science News — Theorems in Wheat Fields",
@@ -19981,8 +20212,8 @@ window.HISTORY = [
         "url": "https://www.mint.ca/en/shop/coins/2024/pure-silver-glow-in-the-dark-coin-canadas-unexplained-phenomena-the-langenburg-event"
       },
       {
-        "label": "Town of Langenburg — UFO sightings",
-        "url": "https://langenburg.ca/p/ufo-sightings"
+        "label": "Town of Langenburg — UFO sightings (archived copy)",
+        "url": "https://web.archive.org/web/20260817194111/https://www.langenburg.ca/p/ufo-sightings"
       }
     ],
     "media": [],

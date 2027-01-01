@@ -33,7 +33,7 @@
     const got = A.common(rows).filter(c => c.share - c.base >= 0.1), pc = x => Math.round(x * 100) + '%';
     if (!got.length) { s.append(el('p', { class: 'dim' }, 'Nothing stands out: no place, month, crop or symmetry is much commoner here than in the whole archive.')); return; }
     s.append(el('table', { class: 'ex-common' }, el('thead', {}, el('tr', {}, ['', 'Most of these', 'Here', 'Whole archive'].map(t => el('th', { scope: 'col' }, t)))), el('tbody', {}, got.map(c => el('tr', {}, el('th', { scope: 'row' }, c.field.label), el('td', {}, c.field.text(c.value)), el('td', {}, c.n + ' of ' + c.of + ' (' + pc(c.share) + ')'), el('td', {}, pc(c.base)))))),
-      el('p', { class: 'dim' }, 'Counted only where the fact is known.' + (rows.length < 12 ? ' With so few, a difference here can easily be chance.' : ' You chose this set, so a difference shows what you picked, not why the formations appeared.')));
+      el('p', { class: 'dim' }, 'Counted only where the fact is known.' + (rows.length < 12 ? ' With so few, a difference here can easily be chance.' : ' You picked these yourself, so a difference may just come from your choices.')));
   } });
 
   /* 3. two laid over each other, turned to fit */

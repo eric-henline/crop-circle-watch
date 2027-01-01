@@ -89,7 +89,7 @@
   CC.registerAction({ id: 'new', label: 'Clear', dock: true, run: function () {
     if (!CC.doc.objects.length) return;
     CC.checkpoint(); CC.doc = CC.newDoc(); CC.select([]); CC.changed();
-    CC.ui.toast('Fresh crop. Undo brings your design back.');
+    CC.ui.toast('Field cleared. Undo brings your design back.');
   } });
   CC.registerAction({ id: 'fit', label: 'Fit', dock: true, hint: 'F', run: function () { fitView(); } });
   CC.registerAction({ id: 'png', label: 'Save picture (PNG)', run: exportPNG });
@@ -162,7 +162,7 @@
     if (t > 8.6 && !reveal.captioned) {
       reveal.captioned = true;
       var n = CC.doc.objects.length;
-      CC.ui.caption(n ? 'Found at first light.' : 'An untouched field. For now.');
+      CC.ui.caption(n ? 'Your crop circle at sunrise.' : 'Nothing here yet. Draw something first.');
     }
   };
 

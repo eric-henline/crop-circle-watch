@@ -1395,6 +1395,13 @@ body.compact .brand-text h1,
   color:var(--text-0);
 }
 
+/* A short word from us about the design itself (history.js `notice`). */
+.card-notice{
+  margin:0; padding-left:10px;
+  border-left:2px solid var(--accent-dim);
+  font-size:12.5px; line-height:1.5; color:var(--text-1);
+}
+
 /* Other names the same formation was reported under — see data.js `aliases`.
    Sits directly under the title, deliberately quiet: it's provenance, not a
    second headline. */

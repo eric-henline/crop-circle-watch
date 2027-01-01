@@ -989,7 +989,7 @@
     // this key sits at the far right, where an overrun is clipped rather than
     // wrapped.
     side.appendChild(el('text', { x: 0, y: sy + 6, 'class': 'r-map-key' },
-      'area ∝ records at that spot'));
+      'bigger = more formations'));
     side.appendChild(el('text', { x: 0, y: sy + 19, 'class': 'r-map-key' },
       'key at 1× · grows with zoom'));
     sy += 39;
@@ -1532,13 +1532,12 @@
       var n = map.render(filterFor());
       readout.textContent = mode === 'all' ? '—' : String(year);
       caption.textContent = mode === 'all'
-        ? 'Showing the whole archive at once: every geolocated formation in ' +
-          'Wiltshire and the country around it, regardless of date.'
+        ? 'Showing every formation we have a location for in and around Wiltshire, from every year.'
         : mode === 'upto'
-          ? 'The archive as it stood at the end of ' + year + ': ' + fmt(n) +
-            ' formation' + (n === 1 ? '' : 's') + ' recorded up to that point.'
-          : 'Formations recorded in ' + year + ' alone' +
-            (n === 0 ? ', none in this frame.' : ': ' + fmt(n) + '.');
+          ? 'Everything recorded up to the end of ' + year + ': ' + fmt(n) +
+            ' formation' + (n === 1 ? '' : 's') + '.'
+          : 'Formations recorded in ' + year +
+            (n === 0 ? ': none in this part of the map.' : ': ' + fmt(n) + '.');
     }
 
     function setMode(m) {
@@ -2205,7 +2204,7 @@
     { id: 'time', label: 'Time & season', build: buildTime },
     { id: 'geometry', label: 'Geometry & scale', build: buildGeometry },
     { id: 'evidence', label: 'Evidence', build: buildEvidence },
-    { id: 'hypotheses', label: 'Hypotheses', build: buildHypotheses }
+    { id: 'hypotheses', label: 'Ideas', build: buildHypotheses }
   ];
 
   function buildGeography() {
@@ -2227,57 +2226,44 @@
 
     if (g.points && g.points.length) {
       out.push(card({
-        kicker: 'Spatial',
-        title: 'Every geolocated formation, on one map',
+        kicker: 'World map',
+        title: 'Every formation on one map',
         chart: worldMap(g.points),
         legend: complexityKey(),
-        reading: 'All ' + fmt(g.points.length) + ' geolocated formations, shaded by ' +
-          'complexity score and sized by how many records share the coordinate. ' +
-          'The phenomenon is reported on five continents, but the map makes the ' +
-          'real shape of the record obvious: almost everything worth looking at ' +
-          'is inside the amber box, and the box is smaller than the dot marking ' +
-          'it. Outside southern England the archive thins to a scatter: a few ' +
-          'dozen formations spread across the Netherlands, Germany, Italy, ' +
-          'Canada and Australia, most of them isolated single events rather than ' +
-          'the repeat seasons that define the English record. The engine ' +
-          'currently resolves ' + fmt(m.clusters) + ' distinct spatial clusters ' +
-          'worldwide, and the great majority of them are within an hour\'s drive ' +
-          'of each other.'
+        reading: 'This map shows all ' + fmt(g.points.length) + ' formations we have a location for. ' +
+          'The shading shows how complex each design is, and a bigger dot means ' +
+          'several formations share that spot. By far the biggest group is inside ' +
+          'the amber box in southern England. The rest are spread across Europe, ' +
+          'North America and other parts of the world. Altogether they fall into ' +
+          fmt(m.clusters) + ' groups.'
       }));
 
       out.push(card({
-        kicker: 'The heartland',
-        title: 'Wiltshire, field by field',
+        kicker: 'Wiltshire',
+        title: 'A closer look at Wiltshire',
         block: wiltshireMapBlock(g.points),
         legend: complexityKey(),
-        reading: 'This is the box from the world map, opened up. Every formation ' +
-          'is plotted against the things that actually surround it: the neolithic ' +
-          'and iron-age monuments in amber, the chalk hill figures in violet, the ' +
-          'downland high points in green, and the towns in grey. The pattern that ' +
-          'emerges is not "Wiltshire" so much as a corridor: the Marlborough ' +
-          'Downs and the Vale of Pewsey, roughly twenty miles of chalk running ' +
-          'east from Avebury, with the Avebury complex itself sitting in the ' +
-          'thickest part of it. Stonehenge, which is what most people picture, ' +
-          'is comparatively quiet. ' +
-          'Use the time control to watch the record accumulate. That view ' +
-          'separates two readings of this cluster that the static map cannot: a ' +
-          'landscape that genuinely draws formations, or a landscape that ' +
-          'acquired a dense population of researchers and cameras around 1990 and ' +
-          'has been watched more closely than anywhere else on earth ever since. ' +
-          'Symbols sized larger than one record mark coordinates shared by ' +
-          'several formations, usually a village- or site-level fix rather than ' +
-          'a surveyed one, a limit of the dataset rather than a finding. Hover ' +
-          'anything for the names behind it.'
+        reading: 'This is the amber box from the world map, up close. Ancient ' +
+          'monuments are amber, chalk hill figures are violet, high points on the ' +
+          'downs are green and towns are grey. Most formations sit in a strip about ' +
+          'twenty miles long, across the Marlborough Downs and the Vale of Pewsey, ' +
+          'and the busiest part is around Avebury. Stonehenge is much quieter. ' +
+          'Move the time control to watch the map fill up year by year. One possible ' +
+          'reason for the cluster is that crop circles really do favour this area. ' +
+          'Another is that many researchers and photographers have been based here ' +
+          'since about 1990, so more of them get spotted. A bigger symbol means ' +
+          'several formations share one location, usually because the report only ' +
+          'named a village or site. Hover over anything to see its name.'
       }));
     }
 
 
     out.push(card({
-      kicker: 'Distribution',
+      kicker: 'Countries',
       title: 'Where formations are reported',
       hero: {
         value: pct(m.ukPct),
-        unit: 'of all recorded formations are in the UK',
+        unit: 'of formations are in the UK',
         delta: null
       },
       chart: barsH(g.countries, {
@@ -2285,21 +2271,20 @@
         labelWidth: 150,
         unit: 'formations'
       }),
-      reading: 'The archive is heavily UK-weighted, and that is a fact about the ' +
-        'record rather than necessarily about the phenomenon: the UK has the ' +
-        'densest reporting infrastructure, the longest-running documentation ' +
-        'groups, and the most active aerial photographers. Countries in the ' +
-        '"Other" bucket each contribute fewer than eleven formations.',
+      reading: 'Most of our records come from the UK. That may be because more ' +
+        'people look for crop circles there: it has the longest-running research ' +
+        'groups and the most aerial photographers. Each country under "Other" has ' +
+        'fewer than eleven formations.',
       table: tableView(['Country', 'Formations'],
         g.countries.map(function (d) { return [d.label, d.value]; }))
     }));
 
     out.push(card({
-      kicker: 'Concentration',
-      title: 'Within the UK, one county dominates',
+      kicker: 'Counties',
+      title: 'Most UK formations are in Wiltshire',
       hero: {
         value: pct(m.wiltshirePct),
-        unit: 'of the entire archive is Wiltshire alone',
+        unit: 'of all formations are in Wiltshire',
         delta: deltaChip(R.deltas.wiltshirePct, 'pp')
       },
       chart: barsH(g.ukRegions, {
@@ -2307,18 +2292,17 @@
         labelWidth: 150,
         unit: 'formations'
       }),
-      reading: 'Wiltshire accounts for more formations than every non-UK country ' +
-        'combined. The county sits on chalk downland with large open fields and ' +
-        'a dense concentration of neolithic monuments, and it is also where ' +
-        'nearly all dedicated crop circle researchers are based, so observation ' +
-        'effort and formation count are hard to separate here.',
+      reading: 'Wiltshire has far more formations than any country outside the UK. ' +
+        'It has big open fields on chalk hills and lots of ancient ' +
+        'monuments. Most crop circle researchers are based there too, so it is hard ' +
+        'to tell how much of this comes down to more people looking.',
       table: tableView(['County', 'Formations'],
         g.ukRegions.map(function (d) { return [d.label, d.value]; }))
     }));
 
     var near = g.nearAncientSite;
     out.push(card({
-      kicker: 'Proximity',
+      kicker: 'Ancient sites',
       title: 'Distance to the nearest ancient site',
       chart: null,
       hero: {
@@ -2326,13 +2310,12 @@
         unit: 'appear near a known ancient site',
         delta: deltaChip(R.deltas.nearSitePct, 'pp')
       },
-      reading: 'Of ' + fmt(near.near + near.far) + ' formations, ' + fmt(near.near) +
-        ' fall within the engine\'s "near ancient site" threshold and ' + fmt(near.far) +
-        ' do not. The difference in mean distance tests as statistically significant ' +
-        '(t = ' + fmt(near.tStat, 2) + ', p = ' + fmt(near.pValue, 4) + '), which is ' +
-        'the strongest geographic signal in the dataset, though proximity to ' +
-        'monuments and proximity to Wiltshire chalk downland are themselves ' +
-        'correlated, so this is not yet an independent finding.'
+      reading: 'Out of ' + fmt(near.near + near.far) + ' formations, ' + fmt(near.near) +
+        ' count as near an ancient site and ' + fmt(near.far) + ' do not. The gap ' +
+        'between the two groups is bigger than chance would normally give ' +
+        '(t = ' + fmt(near.tStat, 2) + ', p ' + (near.pValue < 0.0001 ? '< 0.0001' : '= ' + fmt(near.pValue, 4)) + '), and it is ' +
+        'the strongest location pattern we have found. Wiltshire has lots of ' +
+        'monuments and lots of crop circles, though, so the two may simply go together.'
     }));
 
     out[out.length - 1].insertBefore(
@@ -2340,7 +2323,7 @@
         { label: 'Near a site', value: fmt(near.near), sub: 'formations' },
         { label: 'Not near', value: fmt(near.far), sub: 'formations' },
         { label: 'Mean distance', value: fmt(near.meanDistKm, 2), sub: 'km to nearest site' },
-        { label: 'Significance', value: 'p ' + fmt(near.pValue, 3), sub: 't = ' + fmt(near.tStat, 2) }
+        { label: 'Significance', value: near.pValue < 0.001 ? 'p < 0.001' : 'p ' + fmt(near.pValue, 3), sub: 't = ' + fmt(near.tStat, 2) }
       ]),
       out[out.length - 1].querySelector('.r-reading')
     );
@@ -2354,14 +2337,11 @@
           color: 'var(--cat-2)',
           format: function (v) { return fmt(v) + (v === 1 ? ' formation' : ' formations'); }
         }),
-        reading: 'Only ' + pct(s.namedSitePct) + ' of records name the monument they ' +
-          'sit beside, so this is a ranking within a small, self-selected slice. ' +
-          'The records that name a site are disproportionately the famous ones. ' +
-          'Read it as "which sites researchers write down", not as a league table ' +
-          'of monument attraction. The Avebury complex (Silbury Hill, Avebury ' +
-          'itself, the West Kennett barrow, the Hackpen horse) accounts for most ' +
-          'of the top of this list, and those are all within a few miles of each ' +
-          'other on the same stretch of Wiltshire chalk.',
+        reading: 'Only ' + pct(s.namedSitePct) + ' of records name a nearby monument, ' +
+          'and they tend to name the famous ones. So this list shows which sites ' +
+          'people mention most. Many of the top ones are around Avebury: Silbury ' +
+          'Hill, Avebury itself, the West Kennett barrow and the Hackpen horse are ' +
+          'all within a few miles of each other.',
         table: tableView(['Site', 'Formations'],
           s.ancientSites.map(function (d) { return [d.label, d.value]; }))
       }));
@@ -2369,21 +2349,19 @@
 
     if (s && s.repeatFields && s.repeatFields.length) {
       out.push(card({
-        kicker: 'Repetition',
-        title: 'Fields that get hit more than once',
+        kicker: 'Repeat places',
+        title: 'Places with more than one formation',
         hero: {
           value: fmt(s.repeatFieldTotal),
-          unit: 'locations carry more than one formation',
+          unit: 'places have had more than one formation',
           delta: null
         },
         block: rankList(s.repeatFields, { color: 'var(--seq-3)', format: function (v) { return fmt(v) + '×'; } }),
-        reading: 'Recurrence at a single named location is one of the few patterns ' +
-          'in the archive that a purely random process would not produce, but it ' +
-          'is also exactly what you would expect from a small number of ' +
-          'well-watched, easily-accessed fields near the roads researchers drive. ' +
-          'Note too that some entries here are generic ("Barley field", "Wheat ' +
-          'plantation") rather than real place names: those are a data-quality ' +
-          'artifact of sparse location detail, not a site that keeps recurring.',
+        reading: 'Chance alone would not normally put this many formations in the ' +
+          'same places. But some fields are easy to reach and close to roads that ' +
+          'researchers use, so new formations there are more likely to be noticed. ' +
+          'A few entries, like "Barley field" and "Wheat plantation", are ' +
+          'descriptions from reports that did not name the place.',
         table: tableView(['Location', 'Formations'],
           s.repeatFields.map(function (d) { return [d.label, d.value]; }))
       }));
@@ -2396,8 +2374,8 @@
     var t = R.time, out = [];
 
     out.push(card({
-      kicker: 'Seasonality',
-      title: 'Formations follow the harvest',
+      kicker: 'Time of year',
+      title: 'Summer is crop circle season',
       hero: {
         value: pct(t.summerPct),
         unit: 'of all formations appear June–August',
@@ -2406,18 +2384,12 @@
       chart: seasonClock(t.perMonth, {
         ariaLabel: 'Formations by month of year, plotted on a 12-month dial'
       }),
-      reading: 'This is the least mysterious pattern in the archive and the most ' +
-        'important one to state plainly: formations appear when there is standing ' +
-        'crop tall enough to lay down. The season opens as winter wheat reaches ' +
-        'height and closes at harvest. Any explanation, human or otherwise, has ' +
-        'to operate inside that window, so seasonality discriminates between ' +
-        'hypotheses far less than it first appears to. ' +
-        'The dial is used rather than a column chart because the year is a loop, ' +
-        'not a line: on bars, December and January sit at opposite ends of the ' +
-        'plot despite being consecutive weeks of the same season. Here the ' +
-        'archive collapses into a single lobe pointing at high summer, and the ' +
-        'five months from October to February are close to flat against the ' +
-        'centre.',
+      reading: 'Crop circles need crops tall enough to flatten. The season ' +
+        'starts when the winter wheat has grown and ends at harvest. That is true ' +
+        'whoever or whatever makes them, so the timing does not tell us much about ' +
+        'the cause. The chart is round because the year is: December sits next to ' +
+        'January. The big bulge is high summer, and very little happens from ' +
+        'October to February.',
       table: tableView(['Month', 'Formations'],
         t.perMonth.map(function (d) { return [d.label, d.value]; }))
     }));
@@ -2431,12 +2403,11 @@
           unit: 'formations',
           stroke: 'var(--seq-4)'
         }),
-        reading: 'The record rises sharply through the 1990s, the period when crop ' +
-          'circles became a mass-media subject and dedicated documentation groups ' +
-          'formed, then settles. Read this as a curve of documentation effort at ' +
-          'least as much as one of formation frequency: the archive can only ' +
-          'contain what somebody recorded. The apparent fall in the most recent ' +
-          'year is normally just the current season still being incomplete.',
+        reading: 'Reports climbed quickly in the 1990s, when crop circles were ' +
+          'all over the news and research groups were starting up, and then levelled ' +
+          'off. The chart counts reports, so a busy year may partly mean more people ' +
+          'were looking. The latest year usually looks low because it has not ' +
+          'finished yet.',
         table: tableView(['Year', 'Formations'],
           t.perYear.map(function (d) { return [d.label, d.value]; }))
       }));
@@ -2445,8 +2416,8 @@
     var e = R.eras || {};
     if (e.monthByDecade && e.monthByDecade.length) {
       out.push(card({
-        kicker: 'Season shape',
-        title: 'Has the season itself moved?',
+        kicker: 'Season',
+        title: 'Has the season changed?',
         chart: heatmap(e.monthByDecade, e.monthNames, {
           ariaLabel: 'Formations by month, one row per decade, each row shaded against its own peak'
         }),
@@ -2457,17 +2428,13 @@
           { label: '', color: 'var(--seq-4)' },
           { label: 'row peak', color: 'var(--seq-5)' }
         ]),
-        reading: 'Each row is one decade, shaded against its own busiest month ' +
-          'rather than against the whole archive: the decades hold very ' +
-          'different record counts, so a shared scale would render the thin rows ' +
-          'blank and tell you nothing. Only decades with at least five ' +
-          'month-dated records appear at all, which is why the record starts here ' +
-          'in the 1990s rather than in the 1970s. What this asks is whether the ' +
-          'shape of the season has shifted. It broadly has not: the July–August ' +
-          'core sits in the middle of every row. What ' +
-          'does change is the spread: later decades carry more non-summer ' +
-          'entries, which most likely tracks the archive picking up southern ' +
-          'hemisphere and out-of-season reports rather than the season widening.',
+        reading: 'Each row is a decade, and the strongest colour marks that ' +
+          'decade\'s busiest month. Every row has its own scale, so you can compare ' +
+          'decades with very different totals. We only show decades with at least ' +
+          'five formations dated to the month, which is why it starts in the 1990s. ' +
+          'July was the busiest month in the 1990s and 2000s. Since 2010 it has ' +
+          'been June. More formations also turn up outside summer now, which may ' +
+          'be because we have more reports from other countries.',
         table: tableView(['Decade'].concat(e.monthNames),
           e.monthByDecade.map(function (r) { return [r.label].concat(r.values); }))
       }));
@@ -2476,7 +2443,7 @@
     if (e.decades && e.decades.length > 2) {
       out.push(card({
         kicker: 'By decade',
-        title: 'Every headline number, cut by era',
+        title: 'How the numbers change by decade',
         block: sparkGrid([
           {
             label: 'Records per decade', color: 'var(--cat-3)', xName: 'decade',
@@ -2499,19 +2466,14 @@
             format: function (v) { return pct(v); }
           }
         ]),
-        reading: 'The archive\'s single-number statistics are averages over three ' +
-          'and a half centuries of very unevenly distributed records, so it is ' +
-          'worth seeing what they look like decade by decade. Only decades ' +
-          'holding at least ten records are plotted. A percentage over three ' +
-          'formations is noise wearing the costume of a trend. Two things stand ' +
-          'out. Mean complexity and the sacred-geometry rate both peak in the ' +
-          '1990s and drift down afterwards, the opposite of the popular claim ' +
-          'that formations have grown more elaborate, and consistent with the ' +
-          'flat regression on the Geometry tab. And the UK share swings hard: ' +
-          'high in the 1990s, down through the 2010s as European and North ' +
-          'American reporting picked up, then back up in the 2020s, which is far ' +
-          'more likely to be about who is currently documenting than about where ' +
-          'formations are appearing. Each panel is on its own scale.',
+        reading: 'These charts show each decade with at least ten records, ' +
+          'because smaller groups can swing a lot by chance. Average complexity ' +
+          'and the share with sacred geometry both peaked in the 1990s and have ' +
+          'slipped a little since. Many people think formations keep getting more ' +
+          'elaborate, but these records do not show that. The UK share was high in ' +
+          'the 1990s, fell through the 2010s as more reports came in from Europe ' +
+          'and North America, and rose again in the 2020s. That probably depends ' +
+          'on who is sending in reports. Each chart has its own scale.',
         table: tableView(['Decade', 'Records', 'Mean complexity', 'Sacred geometry', 'UK share', 'Mean diameter'],
           e.decades.map(function (d) {
             return [d.label, d.n, fmt(d.meanComplexity, 2), pct(d.sgPct), pct(d.ukPct),
@@ -2525,6 +2487,8 @@
 
   function buildGeometry() {
     var g = R.geometry, out = [];
+    // the export uses code names: "fractal_julia_set" reads as "Fractal Julia set"
+    g.types.forEach(function (d) { var t = d.label.replace(/_/g, ' ').replace('julia', 'Julia'); d.label = t.charAt(0).toUpperCase() + t.slice(1); });
     var tr = g.complexityTrend || {};
 
     out.push(card({
@@ -2532,7 +2496,7 @@
       title: 'Most formations are simple',
       hero: {
         value: fmt(g.meanComplexity, 2),
-        unit: 'mean complexity score, out of 10',
+        unit: 'average complexity score, out of 10',
         delta: deltaChip(R.deltas.meanComplexity, '', { digits: 2 })
       },
       chart: barsV(g.complexity, {
@@ -2540,45 +2504,39 @@
         unit: 'formations',
         fill: 'var(--seq-3)'
       }),
-      reading: 'The distribution is strongly weighted toward the low end: the ' +
-        'archive is mostly plain circles and simple rings. The elaborate ' +
-        'fractal and pictogram formations that dominate public perception of the ' +
-        'subject are a small minority of the actual record, which is worth ' +
-        'holding onto when assessing any explanation built on the complex ones.',
+      reading: 'Most formations are plain circles and simple rings. The elaborate ' +
+        'fractals and pictograms that people tend to picture are a small part of ' +
+        'the full list.',
       table: tableView(['Complexity score', 'Formations'],
         g.complexity.map(function (d) { return [d.label, d.value]; }))
     }));
 
     out.push(card({
-      kicker: 'Form',
-      title: 'Geometric type breakdown',
+      kicker: 'Shapes',
+      title: 'Types of design',
       chart: barsH(g.types, {
         ariaLabel: 'Formations by geometric type',
         labelWidth: 190,
         unit: 'formations'
       }),
-      reading: 'Simple circles outnumber every other form several times over. ' +
-        'The named categories below them (pictograms, fractal spirals, ' +
-        'triangular constructions) are where the archive\'s more structurally ' +
-        'interesting cases sit.',
+      reading: 'Simple circles are by far the most common. Pictograms, fractal ' +
+        'spirals, triangles and other shapes make up the rest.',
       table: tableView(['Geometric type', 'Formations'],
         g.types.map(function (d) { return [d.label, d.value]; }))
     }));
 
     out.push(card({
-      kicker: 'Encoded features',
-      title: 'Mathematical structure in the record',
+      kicker: 'Features',
+      title: 'Maths and symbols in the designs',
       chart: barsH(g.encoded, {
         ariaLabel: 'Count of formations flagged with each encoded feature',
         labelWidth: 170,
         colorByIndex: true,
         unit: 'formations'
       }),
-      reading: 'Counts of formations the engine has flagged as containing each ' +
-        'feature. These flags come from the source records and the engine\'s own ' +
-        'scoring rather than from independent re-measurement, so treat them as ' +
-        'a research index (a list of where to look) rather than as verified ' +
-        'mathematical claims about each formation.',
+      reading: 'This counts formations tagged with each feature. The tags come ' +
+        'from the original reports and our own scoring. Nobody has re-measured the ' +
+        'formations to check them, so use them as a starting point.',
       table: tableView(['Feature', 'Formations'],
         g.encoded.map(function (d) { return [d.label, d.value]; }))
     }));
@@ -2586,18 +2544,16 @@
     out.push(card({
       kicker: 'Trend',
       title: 'Are formations getting more complex over time?',
-      reading: 'Not detectably. Fitting complexity against year gives a slope of ' +
-        fmt(tr.slopePerYear, 4) + ' points per year with R² = ' + fmt(tr.r2, 3) +
-        ' and p = ' + fmt(tr.pValue, 3) + '. An R² that low means year explains ' +
-        'essentially none of the variation in complexity, and the p-value gives ' +
-        'no grounds to reject chance. The popular narrative that formations have ' +
-        'grown steadily more elaborate is not supported by this dataset.'
+      reading: 'Not that we can see. We compared complexity with year and found a ' +
+        'slope of ' + fmt(tr.slopePerYear, 4) + ' points per year (R² = ' + fmt(tr.r2, 3) +
+        ', p = ' + fmt(tr.pValue, 3) + '). In plain terms, knowing the year tells you ' +
+        'almost nothing about how complex a formation will be.'
     }));
 
     out[out.length - 1].insertBefore(
       tiles([
         { label: 'Slope', value: fmt(tr.slopePerYear, 4), sub: 'complexity / year' },
-        { label: 'R²', value: fmt(tr.r2, 3), sub: 'variance explained' },
+        { label: 'R²', value: fmt(tr.r2, 3), sub: 'how much the year explains' },
         { label: 'p-value', value: fmt(tr.pValue, 3), sub: tr.pValue > 0.05 ? 'not significant' : 'significant' },
         { label: 'Mean diameter', value: fmt(g.meanDiameterM, 1), sub: 'metres' }
       ]),
@@ -2614,11 +2570,11 @@
 
     if (sc && sc.buckets) {
       out.push(card({
-        kicker: 'Scale',
-        title: 'How big are these things',
+        kicker: 'Size',
+        title: 'How big are they?',
         hero: {
           value: fmt(sc.medianDiameterM, 0) + ' m',
-          unit: 'median diameter, across the ' + fmt(sc.reported) + ' records that state one',
+          unit: 'middle size, from the ' + fmt(sc.reported) + ' records that give a size',
           delta: null
         },
         // Prefer the real distribution when the export carries per-formation
@@ -2633,30 +2589,23 @@
               unit: 'formations',
               fill: 'var(--seq-3)'
             }),
-        reading: 'Every formation that reports a size, plotted as its own dot. ' +
-          'Bands would tell you how many fall between 100 and 200 m, but the ' +
-          'question a reader actually has is what the spread looks like, and only ' +
-          'this shows it. A crop formation is a large object: the median is ' +
-          fmt(sc.medianDiameterM, 0) + ' metres across and the largest on record ' +
-          'runs to ' + fmt(sc.maxDiameterM, 0) + ' m, roughly five football pitches ' +
-          'end to end. The shape is a dense bank under 150 m with a long thin ' +
-          'tail to the right, and the two rules make the consequence visible: the ' +
-          'mean (' + fmt(sc.meanDiameterM, 1) + ' m) sits well above the median ' +
-          'because a handful of giants drag it there. The caveat is ' +
-          'large: only ' + pct(sc.reportedPct) + ' of records state a diameter at ' +
-          'all, and reports that bother to measure are biased toward the ' +
-          'impressive ones, so the true archive-wide median is probably lower ' +
-          'than this figure.',
+        reading: 'Each dot is one formation with a reported size. The middle one ' +
+          'is ' + fmt(sc.medianDiameterM, 0) + ' metres across, and the largest is ' +
+          fmt(sc.maxDiameterM, 0) + ' m, roughly five football pitches end to end. ' +
+          'Most are under 150 m. A few giants pull the average up to ' +
+          fmt(sc.meanDiameterM, 1) + ' m. Only ' + pct(sc.reportedPct) + ' of records ' +
+          'give a size, and big formations are more likely to be measured, so the ' +
+          'usual size is probably smaller than this.',
         table: tableView(['Diameter band', 'Formations'],
           sc.buckets.map(function (d) { return [d.label, d.value]; }))
       }));
 
       out[out.length - 1].insertBefore(
         tiles([
-          { label: 'Median', value: fmt(sc.medianDiameterM, 0) + ' m', sub: 'across the reported subset' },
-          { label: 'Mean', value: fmt(sc.meanDiameterM, 1) + ' m', sub: 'pulled up by the tail' },
+          { label: 'Median', value: fmt(sc.medianDiameterM, 0) + ' m', sub: 'of those with a size' },
+          { label: 'Mean', value: fmt(sc.meanDiameterM, 1) + ' m', sub: 'pulled up by a few giants' },
           { label: 'Largest', value: fmt(sc.maxDiameterM, 0) + ' m', sub: 'on record' },
-          { label: 'Reported', value: pct(sc.reportedPct), sub: 'of records state a size' }
+          { label: 'Reported', value: pct(sc.reportedPct), sub: 'of records give a size' }
         ]),
         out[out.length - 1].querySelector('.r-reading')
       );
@@ -2664,8 +2613,8 @@
 
     if (sc && sc.byComplexity && sc.byComplexity.length > 2) {
       out.push(card({
-        kicker: 'Size vs complexity',
-        title: 'Do the elaborate ones get bigger?',
+        kicker: 'Size and complexity',
+        title: 'Are complex designs bigger?',
         chart: barsH(sc.byComplexity.map(function (d) {
           return { label: 'complexity ' + d.label, value: d.value };
         }), {
@@ -2674,13 +2623,10 @@
           unit: 'm mean diameter',
           valueFormat: function (v) { return fmt(v, 0) + ' m'; }
         }),
-        reading: 'Mean diameter within each complexity band. Size and complexity do ' +
-          'rise together across the low end, which is close to a tautology: you ' +
-          'cannot fit a fifty-element fractal into a twelve-metre circle. The ' +
-          'more interesting part is the top: the most elaborate formations are ' +
-          'not the largest ones. Whatever the elaborate designs cost to produce, ' +
-          'it is evidently not paid for in ground area. Band counts are small at ' +
-          'both extremes. Hover each bar for the sample behind it.',
+        reading: 'On average, yes. The most complex designs are also the largest, and ' +
+          'the very simplest are the smallest, though it is not a steady climb in ' +
+          'between. Some groups only have a few formations. Hover over a bar to ' +
+          'see how many.',
         table: tableView(['Complexity band', 'Mean diameter (m)', 'Records with a size'],
           sc.byComplexity.map(function (d) { return [d.label, fmt(d.value, 1), d.n]; }))
       }));
@@ -2688,7 +2634,7 @@
 
     if (sc && sc.largest && sc.largest.length) {
       out.push(card({
-        kicker: 'Extremes',
+        kicker: 'Largest',
         title: 'The largest formations on record',
         block: rankList(sc.largest.map(function (d) {
           return {
@@ -2697,12 +2643,9 @@
             sub: d.where + (d.year ? ' · ' + d.year : '') + ' · complexity ' + d.complexity + '/10'
           };
         }), { colorByIndex: true, format: function (v) { return fmt(v, 0) + ' m'; } }),
-        reading: 'The eight biggest by stated diameter. These are the formations ' +
-          'that carry the argument in both directions: big enough that the ' +
-          'overnight-construction claim gets genuinely demanding, and famous ' +
-          'enough that they are also the ones most likely to have had their ' +
-          'dimensions inflated in the retelling. Every figure here is as-reported; ' +
-          'none has been independently re-surveyed for this archive.',
+        reading: 'These are the eight largest by reported size. We have not been ' +
+          'able to check the measurements, and sizes of famous formations can grow ' +
+          'as the story gets retold.',
         table: tableView(['Formation', 'Where', 'Year', 'Diameter (m)', 'Complexity'],
           sc.largest.map(function (d) {
             return [d.name, d.where, d.year || '—', fmt(d.diameterM, 0), d.complexity];
@@ -2727,11 +2670,11 @@
     var COLORS = ['var(--cat-2)', 'var(--cat-1)', 'var(--cat-3)', 'var(--div-mid)'];
 
     out.push(card({
-      kicker: 'Verdicts',
-      title: 'What the record has actually been ruled on',
+      kicker: 'Who made them',
+      title: 'What we know about who made them',
       hero: {
         value: fmt(a.assessed),
-        unit: 'of ' + fmt(a.total) + ' formations carry an evidence verdict',
+        unit: 'of ' + fmt(a.total) + ' formations have been assessed',
         delta: null
       },
       chart: unitChart(a.counts.map(function (d, i) {
@@ -2740,21 +2683,13 @@
       legend: legend(a.counts.map(function (d, i) {
         return { label: d.label + ': ' + fmt(d.value), color: COLORS[i] };
       })),
-      reading: 'One square per formation, so the picture is a count rather than a ' +
-        'proportion, which matters here, because the proportion is the ' +
-        'misleading half. Each record in the research index carries one of four ' +
-        'verdicts, assigned by the daily research agent from the sourcing it ' +
-        'found. The honest headline is the grey field: ' + fmt(a.counts[3].value) + ' records ' +
-        'are still unassessed, so every ratio drawn from this chart is a ratio ' +
-        'over the ' + fmt(a.assessed) + ' that have been looked at. Within that ' +
-        'assessed set, ' + fmt(a.humanMade) + ' are confirmed human-made (a ' +
-        'hoaxer confession, a documented competition, or an admitted marketing ' +
-        'stunt), against ' + fmt(a.unexplained) + ' with physical anomaly evidence ' +
-        'and no claimant, and ' + fmt(a.contested) + ' where credible people ' +
-        'disagree. Note which way the selection bias runs: a formation gets ' +
-        'assessed because something about it drew attention, so the assessed set ' +
-        'over-represents both confessions and anomalies relative to the quiet ' +
-        'majority.',
+      reading: 'Each square is one formation. The grey ones, ' + fmt(a.counts[3].value) +
+        ' of them, have not been assessed yet. Of the ' + fmt(a.assessed) + ' that have, ' +
+        fmt(a.humanMade) + ' are confirmed as made by people: someone admitted it, or ' +
+        'it was for a competition or an advert. Another ' + fmt(a.unexplained) + ' have ' +
+        'unusual physical evidence and nobody has claimed them, and people still ' +
+        'disagree about ' + fmt(a.contested) + '. Formations that get a lot of attention ' +
+        'are more likely to be assessed, so these numbers may not match the rest.',
       table: tableView(['Verdict', 'Formations', 'Share of archive'],
         a.counts.map(function (d) {
           return [d.label, d.value, fmt(100 * d.value / (a.total || 1), 1) + '%'];
@@ -2764,8 +2699,8 @@
     if (ev.mediaCoverage && ev.mediaCoverage.length) {
       var known = ev.mediaCoverage.filter(function (d) { return d.label !== 'unknown'; });
       out.push(card({
-        kicker: 'Attention',
-        title: 'Fame and complexity do not line up',
+        kicker: 'In the news',
+        title: 'The famous ones are not always the most complex',
         chart: barsH(known.map(function (d) {
           return { label: d.label + ' coverage', value: d.meanComplexity };
         }), {
@@ -2775,17 +2710,12 @@
           unit: 'mean complexity',
           valueFormat: function (v) { return fmt(v, 2); }
         }),
-        reading: 'Mean complexity within each media-coverage tier, across the ' +
-          fmt(ev.knownCoverage) + ' records whose coverage is known. If publicity ' +
-          'tracked how remarkable a formation is, this would be a staircase. It ' +
-          'is not: the "medium coverage" tier carries the highest mean complexity ' +
-          'in the archive, well above the very-high-coverage tier. The likeliest ' +
-          'reading is that heavy coverage attaches to formations that are ' +
-          'accessible, photogenic and near a famous monument, which is not the ' +
-          'same property as being structurally elaborate, and that the archive\'s ' +
-          'coverage field is itself a coarse after-the-fact judgment. Either way, ' +
-          'the formations the public knows are not the formations the data finds ' +
-          'most interesting.',
+        reading: 'This compares news coverage with complexity for the ' +
+          fmt(ev.knownCoverage) + ' formations where we know how much coverage they ' +
+          'got. The ones with medium coverage are the most complex on average, ahead ' +
+          'of the ones with the most coverage. That may be because the press prefers ' +
+          'formations that are easy to visit, look good in photos or sit near a ' +
+          'famous monument. The coverage levels are rough estimates.',
         table: tableView(['Coverage', 'Formations', 'Mean complexity', 'Sacred geometry'],
           ev.mediaCoverage.map(function (d) {
             return [d.label, d.value, fmt(d.meanComplexity, 2), pct(d.sgPct)];
@@ -2802,8 +2732,8 @@
 
     if (ev.flagPct && ev.flagPct.length) {
       out.push(card({
-        kicker: 'Anomaly flags',
-        title: 'How common each claimed feature actually is',
+        kicker: 'Features',
+        title: 'How common is each feature?',
         chart: barsH(ev.flagPct, {
           ariaLabel: 'Share of the archive flagged with each encoded feature',
           labelWidth: 170,
@@ -2811,14 +2741,12 @@
           unit: '% of archive',
           valueFormat: function (v) { return fmt(v, 1) + '%'; }
         }),
-        reading: 'The same features the Geometry tab counts, expressed as a share ' +
-          'of the whole archive rather than as raw totals, which changes how ' +
-          'they read. Sacred geometry is flagged on about a fifth of the record; ' +
-          'everything else is a thin minority, and the two features most often ' +
-          'cited as evidence of encoded intent, binary messages and Fibonacci ' +
-          'sequences, together account for under five per cent. These flags come ' +
-          'from source records and the engine\'s scoring, not from independent ' +
-          're-measurement, so they mark where to look rather than what is true.',
+        reading: 'These are the same features as on the Geometry tab, shown as a ' +
+          'share of all formations. About a fifth are tagged with sacred geometry, ' +
+          'and everything else is less common. Binary messages and Fibonacci ' +
+          'sequences together make up less than five per cent. The tags come from ' +
+          'the original reports and our own scoring, and nobody has re-measured the ' +
+          'formations to check them.',
         table: tableView(['Feature', '% of archive'],
           ev.flagPct.map(function (d) { return [d.label, fmt(d.value, 1) + '%']; }))
       }));
@@ -2834,17 +2762,14 @@
     }, hy.current[0] || {});
 
     out.push(card({
-      kicker: 'Current standing',
-      title: 'Confidence by hypothesis',
+      kicker: 'Right now',
+      title: 'How well does each idea fit?',
       chart: confidenceBars(hy.current, hy.scaleMax),
-      reading: 'These are the analytics engine\'s confidence ratings for each ' +
-        'candidate explanation, scored from the evidence currently in the ' +
-        'archive. The leading position, ' + (leading.name || 'none') + ', is not a ' +
-        'claim that the question is settled; it reflects that a record containing ' +
-        'both documented human-made formations and unexplained cases is better ' +
-        'described by a mixed model than by any single cause. Confidence here ' +
-        'means "how well the evidence supports this", not "how likely this is to ' +
-        'be true".',
+      reading: 'We score each possible explanation by how well it fits the ' +
+        'records we have. The highest right now is ' + (leading.name || 'none') + '. ' +
+        'Some formations are known to be made by people and others are still ' +
+        'unexplained, so a mix of causes fits best. The scores show how much ' +
+        'support each idea has so far. The question is still open.',
       table: tableView(['Hypothesis', 'Confidence', 'Score'],
         hy.current.map(function (d) { return [d.id + ' ' + d.name, d.label || '—', (d.score == null ? '—' : d.score + '/' + hy.scaleMax)]; }))
     }));
@@ -2898,16 +2823,14 @@
 
       out.push(card({
         kicker: 'Over time',
-        title: 'How confidence has shifted',
+        title: 'How the scores have changed',
         chart: svg,
         legend: legend(hy.current.map(function (hyp, i) {
           return { label: hyp.id + ' ' + hyp.name, color: catVar(i) };
         })),
-        reading: 'Each line tracks one hypothesis across the weekly analysis runs. ' +
-          'The large step change corresponds to the dataset roughly quadrupling ' +
-          'in size. When the archive grew from the seed set to the full research ' +
-          'record, several ratings moved at once. Stability since then reflects a ' +
-          'settled dataset, not a settled question.',
+        reading: 'Each line follows one idea from week to week. The big jump is ' +
+          'when the archive grew to about four times its size and several scores ' +
+          'moved at once. They have been steady since then.',
         table: tableView(['Week'].concat(hy.current.map(function (x) { return x.id; })),
           hist.map(function (r) { return [r.week].concat(r.scores); }))
       }));
@@ -2973,9 +2896,7 @@
   function init() {
     if (!R) {
       elFeed.innerHTML =
-        '<p class="r-reading">Research data hasn\'t been generated yet. Run ' +
-        '<code>python3 analytics/export_research_json.py</code> to build ' +
-        '<code>research.js</code>.</p>';
+        '<p class="r-reading">The research data did not load. Check your connection and reload the page.</p>';
       return;
     }
 

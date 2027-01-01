@@ -9,7 +9,7 @@
     el.innerHTML = '<div class="nx-walk-bar fc-panel"><span class="nx-where" aria-live="off"></span>' +
       '<button type="button" class="fc-btn" data-do="up">See it from above</button><button type="button" class="fc-btn" data-do="out">Stop walking</button></div>' +
       '<div class="nx-mini fc-panel"><canvas width="320" height="320" role="img" aria-label="Where you are in the design"></canvas></div>' +
-      '<p class="nx-keys fc-panel">' + (matchMedia('(pointer: coarse)').matches ? 'Drag to look around.' : 'Drag to look. W A S D or arrow keys to walk, Shift to hurry.') + '</p>' +
+      '<p class="nx-keys fc-panel">' + (matchMedia('(pointer: coarse)').matches ? 'Drag to look around.' : 'Drag to look. W A S D or arrow keys to walk, Shift to go faster.') + '</p>' +
       '<button type="button" class="nx-go fc-btn fc-panel" data-do="go">Hold to walk</button>';
     document.getElementById('ui').appendChild(el);
     map = el.querySelector('canvas');

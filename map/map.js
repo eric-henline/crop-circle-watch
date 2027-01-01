@@ -335,7 +335,7 @@
     text('cardMeta', [r.when, r.place].filter(Boolean).join(' · '));
     $('cardBadge').textContent = r.grid ? 'Published grid ref, not checked' : 'General location only'; $('cardBadge').className = 'fm-badge general';
     var said = r.note.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, ''), long = said.length > 170;      // the notes carry a little markdown
-    text('cardNote', long ? '' : said); text('cardMore', long ? said : ''); text('cardBig', '');
+    text('cardNote', long ? '' : said); text('cardMore', long ? said : ''); text('cardNotice', r.notice || ''); text('cardBig', '');
     text('cardHow', 'What we know');
     text('cardRot', (r.grid ? 'The spot is the grid ref printed in the report, ' + r.grid + '. We have not checked it against satellite pictures; the ones we checked were 22 to 56 m off.' : r.iso && r.km > 100 ? 'We only know the place by name, not the field, so the map shows the whole country. The blue dot is ' + (r.km > 10 ? 'only a rough middle' : 'the place named') + '.' : 'We do not know which field it was in. The ring is ' + (r.km > 10 ? 'the wider area' : 'about ' + r.km + ' km around the place') + ' named in the report.') +
       (r.glyph ? ' The drawing is not to scale here, and its angle on the ground is not known.' : ' There is no reliable drawing of it yet.'));

@@ -284,7 +284,7 @@ kbd { font: 500 10px/1 var(--f-ui); color: var(--ink-3); padding: 2px 4px; borde
 .fc-help-card.fc-panel, .fc-book-card.fc-panel { background: var(--glass-deep); }
 .fc-book-card { padding: 22px 24px 18px; width: min(640px, calc(100vw - 28px)); max-height: calc(100vh - 40px); overflow-y: auto; box-sizing: border-box; }
 .fc-book-sub { margin: 0 0 16px; font: 400 14px/1.45 var(--f-ui); color: var(--ink-2); }
-.fc-book-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.fc-book-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
 .fc-job { appearance: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 10px;
   border: 1px solid var(--rule); border-radius: 9px; background: transparent; color: var(--ink); font: inherit; }
 .fc-job:hover { background: var(--paper-2); }
@@ -297,6 +297,9 @@ kbd { font: 500 10px/1 var(--f-ui); color: var(--ink-3); padding: 2px 4px; borde
 .fc-stars { display: inline-flex; gap: 3px; }
 .fc-stars i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--rule-strong); box-sizing: border-box; }
 .fc-stars i.is-on { background: var(--stamp); border-color: var(--stamp); }
+.fc-book-level { grid-column: 1 / -1; margin: 8px 0 0; font: 600 13px/1.3 var(--f-ui); color: var(--ink-2); }
+.fc-book-level:first-child { margin-top: 0; }
+@media (max-width: 520px) { .fc-book-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fc-book-foot { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* the brief for the commission in hand */
@@ -396,7 +399,7 @@ kbd { font: 500 10px/1 var(--f-ui); color: var(--ink-3); padding: 2px 4px; borde
   .fc-crops { grid-template-columns: 1fr 1fr 1fr; }
   .fc-crop:last-child:nth-child(odd) { grid-column: auto; }
   .fc-hint { top: 118px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 20px); }
-  .fc-brief { top: 112px; left: 10px; right: 10px; width: auto; padding: 8px 11px; display: grid;
+  .fc-brief { top: 122px; left: 10px; right: 10px; width: auto; padding: 8px 11px; display: grid;
     grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 5px; }
   .fc-brief[hidden] { display: none; }
   .fc-brief-k, .fc-brief-n { display: none; }

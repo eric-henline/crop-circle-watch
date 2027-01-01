@@ -44,7 +44,7 @@
   });
   CC.registerCrop({
     id: 'rape', kind: 2, label: 'Oilseed rape', swatch: '#e9cf2a',
-    note: 'Flowering yellow. The season opens here.', when: 'April to May', season: [95, 150, 125],
+    note: 'Yellow flowers. The first crop of the season.', when: 'April to May', season: [95, 150, 125],
     sound: { swish: 1700, q: 1.1, crackF: 1300, crack: 7, crackDur: 0.06, pop: 0.6, thud: 95, hiss: 0.1, wind: 2200 },   // green, juicy snaps and squeaks
     height: 1.4, spacing: 0.12, headLen: 0.06, headW: 0.016, stalkW: 0.012,
     canopy0: [0.18, 0.27, 0.07], canopy1: [0.80, 0.73, 0.12], head: [1.00, 0.88, 0.16],

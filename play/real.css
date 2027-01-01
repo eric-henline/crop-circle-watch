@@ -39,7 +39,7 @@
 }
 @media (pointer: coarse) { .nx-go { position: absolute; right: 14px; bottom: 26px; display: flex; min-height: 52px; touch-action: none; user-select: none; -webkit-user-select: none; } .nx-keys { display: none; } }
 @media (max-width: 600px) {
-  .fc-brief.nx-card { display: flex; width: auto; } .fc-brief.nx-card[hidden], 
+  .fc-brief.nx-card { display: flex; width: auto; } .fc-brief.nx-card[hidden] { display: none; }
   .nx-walk-bar { left: 10px; right: 10px; flex-wrap: wrap; } .nx-where { flex: 1 1 100%; }
   .nx-mini canvas { width: 116px; height: 116px; }
 }
