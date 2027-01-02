@@ -15,9 +15,18 @@
    ==========================================================================
  */
 window.SOCIAL_FEED = {
-  "fetchedAt": "2027-01-01T15:02:28Z",
+  "fetchedAt": "2027-01-02T14:58:44Z",
   "source": "bluesky",
   "posts": [
+    {
+      "platform": "bluesky",
+      "url": "https://bsky.app/profile/dinosaurbob.bsky.social/post/3n62zbu4d7c2x",
+      "author": "Dinosaur Bob",
+      "handle": "@dinosaurbob.bsky.social",
+      "text": "You know who’s behind the car bombing of Darya Dugina? Bellingcat. JFK assassination? Bellingcat. The Stonehenge Crop circles? That’s right, Bellingcat.",
+      "postedAt": "2027-01-01T20:16:11.257000Z",
+      "likes": 2
+    },
     {
       "platform": "bluesky",
       "url": "https://bsky.app/profile/zzzyzzyva.bsky.social/post/3n5t5rdgrcv2h",
@@ -80,15 +89,6 @@ window.SOCIAL_FEED = {
       "text": "🛸 Transmission intercepted...\nCurrently broadcasting: Eltjo Haselhoff - Deepening Complexity of Crop Circles - 2001-12-17 - Coast to Coast AM with Art Bell\n\n👽 Tune in now: https://nyeug.com\n\n#NowPlaying #ArtBell #UFO #HighStrangeness #C2CAM",
       "postedAt": "2026-12-27T10:03:45.652109Z",
       "likes": 0
-    },
-    {
-      "platform": "bluesky",
-      "url": "https://bsky.app/profile/forgeandpressco.com/post/3n5m6cjb5sc2i",
-      "author": "Forge & Press Co.",
-      "handle": "@forgeandpressco.com",
-      "text": "8 crop-circle coasters + a UFO caddy with a glowing tractor beam and a mid-abduction cow. Free files: printables.com/model/1969729 #3dprinting #UFO #coasters",
-      "postedAt": "2026-12-26T22:36:06.069000Z",
-      "likes": 1
     }
   ]
 };
