@@ -272,6 +272,28 @@ elif find "$REPO_DIR/.git" -name "*.lock" -type f 2>/dev/null | grep -q .; then
   echo "Pre-flight: git is running — leaving its lock files alone" >> "$LOG"
 fi
 
+# ---- Push mode: save what the cloud scan wrote ------------------------------
+# The cloud task edits data.js and scan_rejected_log.md but should not run git:
+# its sandbox cannot delete the lock files git leaves, and on 2026-12-19 a run
+# hung for good on a "delete files?" prompt because of one. So the commit is
+# made here. Only when lastScan differs from the committed one, i.e. a scan
+# really ran: edits someone is still making by hand are left alone. A data.js
+# that does not parse is never committed.
+if [ "$SCAN_MODE" != "full" ] && command -v node &>/dev/null; then
+  last_scan() { sed -n 's/.*lastScan: *"\([^"]*\)".*/\1/p' | head -1; }
+  SCAN_NEW="$(last_scan < data.js)"; SCAN_OLD="$(git show HEAD:data.js 2>/dev/null | last_scan)"
+  if [ -n "$SCAN_NEW" ] && [ "$SCAN_NEW" != "$SCAN_OLD" ]; then
+    if ! node --check data.js >> "$LOG" 2>&1; then
+      echo "ERROR: data.js does not parse; the scan of $SCAN_NEW was not committed" | tee -a "$LOG" "$ERRLOG" >/dev/null
+      "$REPO_DIR/notify_failure.sh" "Crop Circle Watch: scan not saved" "data.js has a mistake in it, see scan_log.txt"
+    elif git commit -q -m "Scan ${SCAN_NEW%%T*}" -- data.js scan_rejected_log.md >> "$LOG" 2>&1; then
+      echo "Push mode: committed the scan of $SCAN_NEW" >> "$LOG"
+    else
+      echo "WARNING: could not commit the scan of $SCAN_NEW" >> "$LOG"
+    fi
+  fi
+fi
+
 # ---- Push mode: save the refreshed Bluesky feed -----------------------------
 # Commit by pathspec, so nothing else a human has staged is swept in. The
 # pre-commit hook allows social.js in unattended commits.
@@ -281,6 +303,15 @@ if [ "$SCAN_MODE" != "full" ] && ! git diff --quiet -- social.js 2>/dev/null; th
   else
     echo "WARNING: could not commit social.js" >> "$LOG"
   fi
+fi
+
+# ---- Push mode: bring in the cloud scan from GitHub -------------------------
+# The daily scan runs in the cloud and GitHub publishes it
+# (.github/workflows/take-scan.yml), so master there is usually ahead of this
+# Mac. Without this step the push below would be refused.
+if [ "$SCAN_MODE" != "full" ] && ! "$REPO_DIR/sync_from_github.sh" >> "$LOG" 2>&1; then
+  echo "ERROR: could not bring in GitHub's changes (see scan_log.txt)" | tee -a "$LOG" "$ERRLOG" >/dev/null
+  "$REPO_DIR/notify_failure.sh" "Crop Circle Watch: sync failed" "This Mac's copy and GitHub's do not fit together, see scan_log.txt"
 fi
 
 # ---- Push mode: rebuild the RSS/Atom feed from data.js ----------------------

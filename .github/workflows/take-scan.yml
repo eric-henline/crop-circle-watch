@@ -1,0 +1,33 @@
+# Publishes the daily cloud scan after checking it (tools/take_scan.sh).
+# Runs on a timer, not on the scan's push: a push would use the copy of this
+# file on the scan's own branch, a timer always uses the one on master.
+name: Take in the daily scan
+on:
+  schedule:
+    - cron: '35 10-17 * * *'   # hourly, about 3:35 to 10:35 AM Pacific
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: take-scan
+jobs:
+  take:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+      - id: take
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/take_scan.sh
+      # A push made by a workflow does not rebuild the site by itself.
+      - if: always() && steps.take.outputs.took == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
